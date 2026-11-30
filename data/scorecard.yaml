@@ -2,7 +2,7 @@ forecast: 2026-11-03T091024Z.json
 forecast_generated: '2026-11-03T09:10:24Z'
 deadline: '2026-11-03T10:00:00Z'
 headline: deluxe
-resolved: 297
+resolved: 310
 open:
 - governor:FL
 - governor:GA
@@ -60,42 +60,42 @@ open:
 - house:MI-09
 - house:MN-01
 - house:MN-06
-- house:NC-07
-- house:NC-08
 - house:NJ-07
 - house:NY-01
-open_count: 192
+- house:NY-02
+- house:NY-03
+open_count: 179
 scoreboard:
   lite:
-    n: 297
-    brier: 0.0624
-    log_loss: 0.1969
-    calls: 270/297
+    n: 310
+    brier: 0.0593
+    log_loss: 0.1889
+    calls: 284/310
   classic:
-    n: 297
-    brier: 0.0569
-    log_loss: 0.183
-    calls: 274/297
+    n: 310
+    brier: 0.0545
+    log_loss: 0.1758
+    calls: 287/310
   deluxe:
-    n: 297
-    brier: 0.0609
-    log_loss: 0.2327
-    calls: 275/297
+    n: 310
+    brier: 0.0582
+    log_loss: 0.2225
+    calls: 288/310
   ratings:
-    n: 297
-    brier: 0.0711
-    log_loss: 0.3018
-    calls: 269/297
+    n: 310
+    brier: 0.0679
+    log_loss: 0.2882
+    calls: 282/310
   lean-only:
-    n: 297
-    brier: 0.0821
-    log_loss: 0.2654
-    calls: 261/297
+    n: 310
+    brier: 0.0787
+    log_loss: 0.2552
+    calls: 274/310
   coin-flip:
-    n: 297
+    n: 310
     brier: 0.25
     log_loss: 0.6931
-    calls: 123/297
+    calls: 131/310
 races:
 - id: governor:AK
   slug: governor/ak
@@ -2557,6 +2557,30 @@ races:
     classic: 0.0488
     deluxe: 0.0012
   called_right: false
+- id: house:NC-07
+  slug: house/nc-07
+  label: NC-07
+  winner: R
+  winner_name: David Rouzer
+  margin: -0.72
+  p_winner: 0.9884
+  p_d_side:
+    lite: 0.2759
+    classic: 0.1417
+    deluxe: 0.0116
+  called_right: true
+- id: house:NC-08
+  slug: house/nc-08
+  label: NC-08
+  winner: R
+  winner_name: Mark Harris
+  margin: -1.73
+  p_winner: 0.9994
+  p_d_side:
+    lite: 0.1354
+    classic: 0.0131
+    deluxe: 0.0006
+  called_right: true
 - id: house:NC-09
   slug: house/nc-09
   label: NC-09
@@ -2634,7 +2658,7 @@ races:
   label: ND-AL
   winner: R
   winner_name: Julie Fedorchak
-  margin: -22.05
+  margin: -21.99
   p_winner: 0.9999
   p_d_side:
     lite: 0.0033
@@ -2910,7 +2934,7 @@ races:
   label: OH-01
   winner: D
   winner_name: Greg Landsman
-  margin: 11.75
+  margin: 12.55
   p_winner: 0.9724
   p_d_side:
     lite: 0.8457
@@ -2922,7 +2946,7 @@ races:
   label: OH-02
   winner: R
   winner_name: David Taylor
-  margin: -28.48
+  margin: -28.22
   p_winner: 0.9999
   p_d_side:
     lite: 0.0016
@@ -2934,7 +2958,7 @@ races:
   label: OH-03
   winner: D
   winner_name: Joyce Beatty
-  margin: 54.45
+  margin: 54.97
   p_winner: 1.0
   p_d_side:
     lite: 1.0
@@ -2946,7 +2970,7 @@ races:
   label: OH-04
   winner: R
   winner_name: Jim Jordan
-  margin: -34.72
+  margin: -34.64
   p_winner: 1.0
   p_d_side:
     lite: 0.0012
@@ -2958,7 +2982,7 @@ races:
   label: OH-05
   winner: R
   winner_name: Bob Latta
-  margin: -12.09
+  margin: -11.81
   p_winner: 0.9996
   p_d_side:
     lite: 0.0595
@@ -2970,7 +2994,7 @@ races:
   label: OH-06
   winner: R
   winner_name: Michael Rulli
-  margin: -20.8
+  margin: -20.82
   p_winner: 0.9999
   p_d_side:
     lite: 0.0072
@@ -2982,7 +3006,7 @@ races:
   label: OH-07
   winner: D
   winner_name: Brian Poindexter
-  margin: 9.87
+  margin: 9.83
   p_winner: 0.5165
   p_d_side:
     lite: 0.713
@@ -2994,7 +3018,7 @@ races:
   label: OH-08
   winner: R
   winner_name: Warren Davidson
-  margin: -4.28
+  margin: -3.9
   p_winner: 0.9981
   p_d_side:
     lite: 0.2513
@@ -3006,7 +3030,7 @@ races:
   label: OH-09
   winner: D
   winner_name: Marcy Kaptur
-  margin: 5.45
+  margin: 5.8
   p_winner: 0.7924
   p_d_side:
     lite: 0.7032
@@ -3018,7 +3042,7 @@ races:
   label: OH-10
   winner: D
   winner_name: Kristina Knickerbocker
-  margin: 1.68
+  margin: 2.26
   p_winner: 0.3519
   p_d_side:
     lite: 0.5314
@@ -3042,7 +3066,7 @@ races:
   label: OH-12
   winner: R
   winner_name: Troy Balderson
-  margin: -18.79
+  margin: -18.7
   p_winner: 0.9998
   p_d_side:
     lite: 0.0143
@@ -3066,7 +3090,7 @@ races:
   label: OH-14
   winner: R
   winner_name: David Joyce
-  margin: -10.06
+  margin: -9.92
   p_winner: 0.9992
   p_d_side:
     lite: 0.1258
@@ -3078,13 +3102,157 @@ races:
   label: OH-15
   winner: D
   winner_name: Don Leonard
-  margin: 6.82
+  margin: 7.52
   p_winner: 0.2538
   p_d_side:
     lite: 0.4328
     classic: 0.3589
     deluxe: 0.2538
   called_right: false
+- id: house:OK-01
+  slug: house/ok-01
+  label: OK-01
+  winner: R
+  winner_name: Mark Tedford
+  margin: -4.61
+  p_winner: 0.9988
+  p_d_side:
+    lite: 0.0799
+    classic: 0.0509
+    deluxe: 0.0012
+  called_right: true
+- id: house:OK-02
+  slug: house/ok-02
+  label: OK-02
+  winner: R
+  winner_name: Josh Brecheen
+  margin: -40.22
+  p_winner: 1.0
+  p_d_side:
+    lite: 0.0003
+    classic: 0.0001
+    deluxe: 0.0
+  called_right: true
+- id: house:OK-03
+  slug: house/ok-03
+  label: OK-03
+  winner: R
+  winner_name: Frank Lucas
+  margin: -27.93
+  p_winner: 1.0
+  p_d_side:
+    lite: 0.0006
+    classic: 0.0001
+    deluxe: 0.0
+  called_right: true
+- id: house:OK-04
+  slug: house/ok-04
+  label: OK-04
+  winner: R
+  winner_name: Tom Cole
+  margin: -18.67
+  p_winner: 0.9998
+  p_d_side:
+    lite: 0.0071
+    classic: 0.0009
+    deluxe: 0.0002
+  called_right: true
+- id: house:OK-05
+  slug: house/ok-05
+  label: OK-05
+  winner: R
+  winner_name: Stephanie Bice
+  margin: -1.29
+  p_winner: 0.9894
+  p_d_side:
+    lite: 0.2157
+    classic: 0.0683
+    deluxe: 0.0106
+  called_right: true
+- id: house:OR-02
+  slug: house/or-02
+  label: OR-02
+  winner: R
+  winner_name: Cliff Bentz
+  margin: -22.9
+  p_winner: 0.9996
+  p_d_side:
+    lite: 0.0271
+    classic: 0.0063
+    deluxe: 0.0004
+  called_right: true
+- id: house:OR-03
+  slug: house/or-03
+  label: OR-03
+  winner: D
+  winner_name: Maxine Dexter
+  margin: 55.23
+  p_winner: 1.0
+  p_d_side:
+    lite: 1.0
+    classic: 1.0
+    deluxe: 1.0
+  called_right: true
+- id: house:OR-04
+  slug: house/or-04
+  label: OR-04
+  winner: D
+  winner_name: Val Hoyle
+  margin: 11.32
+  p_winner: 0.9998
+  p_d_side:
+    lite: 0.9924
+    classic: 0.9981
+    deluxe: 0.9998
+  called_right: true
+- id: house:OR-05
+  slug: house/or-05
+  label: OR-05
+  winner: D
+  winner_name: Janelle Bynum
+  margin: 10.38
+  p_winner: 0.9999
+  p_d_side:
+    lite: 0.9831
+    classic: 0.9977
+    deluxe: 0.9999
+  called_right: true
+- id: house:OR-06
+  slug: house/or-06
+  label: OR-06
+  winner: D
+  winner_name: Andrea Salinas
+  margin: 17.03
+  p_winner: 0.9999
+  p_d_side:
+    lite: 0.9919
+    classic: 0.9993
+    deluxe: 0.9999
+  called_right: true
+- id: house:RI-01
+  slug: house/ri-01
+  label: RI-01
+  winner: D
+  winner_name: Gabe Amo
+  margin: 42.81
+  p_winner: 1.0
+  p_d_side:
+    lite: 0.9964
+    classic: 1.0
+    deluxe: 1.0
+  called_right: true
+- id: house:RI-02
+  slug: house/ri-02
+  label: RI-02
+  winner: D
+  winner_name: Seth Magaziner
+  margin: 24.17
+  p_winner: 0.9994
+  p_d_side:
+    lite: 0.9569
+    classic: 0.9981
+    deluxe: 0.9994
+  called_right: true
 - id: house:SC-01
   slug: house/sc-01
   label: SC-01
@@ -3216,18 +3384,6 @@ races:
     lite: 0.1426
     classic: 0.0012
     deluxe: 0.0004
-  called_right: true
-- id: house:WA-03
-  slug: house/wa-03
-  label: WA-03
-  winner: D
-  winner_name: Marie Gluesenkamp Perez
-  margin: 8.38
-  p_winner: 0.8531
-  p_d_side:
-    lite: 0.4405
-    classic: 0.8542
-    deluxe: 0.8531
   called_right: true
 - id: house:WY-AL
   slug: house/wy-al
@@ -3671,126 +3827,126 @@ others:
   raters:
   - name: Cook
     source: The Cook Political Report
-    n: 297
+    n: 310
     theirs:
-      n: 297
-      brier: 0.0726
-      log_loss: 0.2629
-      calls: 258/277
+      n: 310
+      brier: 0.0695
+      log_loss: 0.2514
+      calls: 271/290
       tossups: 20
     ours:
-      n: 297
-      brier: 0.0609
-      log_loss: 0.2327
-      calls: 275/297
+      n: 310
+      brier: 0.0582
+      log_loss: 0.2225
+      calls: 288/310
     competitive:
-      n: 98
+      n: 99
       theirs:
-        n: 98
-        brier: 0.2098
-        log_loss: 0.7027
-        calls: 60/78
+        n: 99
+        brier: 0.2074
+        log_loss: 0.6941
+        calls: 61/79
         tossups: 20
       ours:
-        n: 98
-        brier: 0.1742
-        log_loss: 0.6351
-        calls: 77/98
+        n: 99
+        brier: 0.1723
+        log_loss: 0.6273
+        calls: 78/99
   - name: DDHQ
     source: Decision Desk HQ
-    n: 297
+    n: 310
     theirs:
-      n: 297
-      brier: 0.074
-      log_loss: 0.2571
-      calls: 263/285
+      n: 310
+      brier: 0.0709
+      log_loss: 0.2466
+      calls: 276/298
       tossups: 12
     ours:
-      n: 297
-      brier: 0.0609
-      log_loss: 0.2327
-      calls: 275/297
+      n: 310
+      brier: 0.0582
+      log_loss: 0.2225
+      calls: 288/310
     competitive:
-      n: 98
+      n: 99
       theirs:
-        n: 98
-        brier: 0.2145
-        log_loss: 0.7345
-        calls: 65/86
+        n: 99
+        brier: 0.2124
+        log_loss: 0.7273
+        calls: 66/87
         tossups: 12
       ours:
-        n: 98
-        brier: 0.1742
-        log_loss: 0.6351
-        calls: 77/98
+        n: 99
+        brier: 0.1723
+        log_loss: 0.6273
+        calls: 78/99
   - name: Inside Elections
     source: Inside Elections
-    n: 297
+    n: 310
     theirs:
-      n: 297
-      brier: 0.0765
-      log_loss: 0.337
-      calls: 262/284
-      tossups: 13
+      n: 310
+      brier: 0.0725
+      log_loss: 0.3207
+      calls: 276/298
+      tossups: 12
     ours:
-      n: 297
-      brier: 0.0609
-      log_loss: 0.2327
-      calls: 275/297
+      n: 310
+      brier: 0.0582
+      log_loss: 0.2225
+      calls: 288/310
     competitive:
-      n: 98
+      n: 99
       theirs:
-        n: 98
-        brier: 0.2217
-        log_loss: 0.927
-        calls: 64/85
-        tossups: 13
+        n: 99
+        brier: 0.2169
+        log_loss: 0.9109
+        calls: 66/87
+        tossups: 12
       ours:
-        n: 98
-        brier: 0.1742
-        log_loss: 0.6351
-        calls: 77/98
+        n: 99
+        brier: 0.1723
+        log_loss: 0.6273
+        calls: 78/99
   - name: Sabato
     source: Sabato's Crystal Ball
-    n: 297
+    n: 310
     theirs:
-      n: 297
-      brier: 0.0637
-      log_loss: 0.275
-      calls: 275/297
+      n: 310
+      brier: 0.061
+      log_loss: 0.2629
+      calls: 288/310
       tossups: 0
     ours:
-      n: 297
-      brier: 0.0609
-      log_loss: 0.2327
-      calls: 275/297
+      n: 310
+      brier: 0.0582
+      log_loss: 0.2225
+      calls: 288/310
     competitive:
-      n: 98
+      n: 99
       theirs:
-        n: 98
-        brier: 0.183
-        log_loss: 0.7393
-        calls: 77/98
+        n: 99
+        brier: 0.1809
+        log_loss: 0.7301
+        calls: 78/99
         tossups: 0
       ours:
-        n: 98
-        brier: 0.1742
-        log_loss: 0.6351
-        calls: 77/98
+        n: 99
+        brier: 0.1723
+        log_loss: 0.6273
+        calls: 78/99
   - name: Silver Bulletin
     source: Silver Bulletin
-    n: 128
+    n: 130
     theirs:
-      n: 128
-      brier: 0.071
-      log_loss: 0.297
-      calls: 113/121
+      n: 130
+      brier: 0.0699
+      log_loss: 0.2924
+      calls: 115/123
       tossups: 7
     ours:
-      n: 128
-      brier: 0.0599
-      log_loss: 0.1937
-      calls: 119/128
+      n: 130
+      brier: 0.059
+      log_loss: 0.1908
+      calls: 121/130
     competitive:
       n: 55
       theirs:
@@ -3912,33 +4068,6 @@ others:
         brier: 0.108
         log_loss: 0.3549
         calls: 29/33
-  - name: Split Ticket
-    source: Split Ticket
-    n: 36
-    theirs:
-      n: 36
-      brier: 0.0567
-      log_loss: 0.2032
-      calls: 33/35
-      tossups: 1
-    ours:
-      n: 36
-      brier: 0.0625
-      log_loss: 0.2194
-      calls: 34/36
-    competitive:
-      n: 17
-      theirs:
-        n: 17
-        brier: 0.12
-        log_loss: 0.4289
-        calls: 14/16
-        tossups: 1
-      ours:
-        n: 17
-        brier: 0.1323
-        log_loss: 0.4629
-        calls: 15/17
   - name: FiftyPlusOne
     source: FiftyPlusOne
     n: 35
@@ -3988,6 +4117,33 @@ others:
         log_loss: 0.841
         calls: 7/11
         tossups: 5
+      ours:
+        n: 16
+        brier: 0.1392
+        log_loss: 0.4819
+        calls: 14/16
+  - name: Split Ticket
+    source: Split Ticket
+    n: 35
+    theirs:
+      n: 35
+      brier: 0.0583
+      log_loss: 0.2084
+      calls: 32/34
+      tossups: 1
+    ours:
+      n: 35
+      brier: 0.0637
+      log_loss: 0.2211
+      calls: 33/35
+    competitive:
+      n: 16
+      theirs:
+        n: 16
+        brier: 0.1275
+        log_loss: 0.4542
+        calls: 13/15
+        tossups: 1
       ours:
         n: 16
         brier: 0.1392
@@ -4049,7 +4205,7 @@ others:
         calls: 7/7
 provisional:
   basis: race calls so far (civicAPI's decision desk), not final results
-  asof: '2026-11-29T07:37:33Z'
+  asof: '2026-11-29T20:39:03Z'
   called: 484
   scoreboard:
     lite:
