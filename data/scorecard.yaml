@@ -2,7 +2,7 @@ forecast: 2026-11-03T091024Z.json
 forecast_generated: '2026-11-03T09:10:24Z'
 deadline: '2026-11-03T10:00:00Z'
 headline: deluxe
-resolved: 310
+resolved: 399
 open:
 - governor:FL
 - governor:GA
@@ -64,38 +64,38 @@ open:
 - house:NY-01
 - house:NY-02
 - house:NY-03
-open_count: 179
+open_count: 90
 scoreboard:
   lite:
-    n: 310
-    brier: 0.0593
-    log_loss: 0.1889
-    calls: 284/310
+    n: 399
+    brier: 0.0549
+    log_loss: 0.1802
+    calls: 370/399
   classic:
-    n: 310
-    brier: 0.0545
-    log_loss: 0.1758
-    calls: 287/310
+    n: 399
+    brier: 0.0495
+    log_loss: 0.1647
+    calls: 373/399
   deluxe:
-    n: 310
-    brier: 0.0582
-    log_loss: 0.2225
-    calls: 288/310
+    n: 399
+    brier: 0.0525
+    log_loss: 0.2068
+    calls: 373/399
   ratings:
-    n: 310
-    brier: 0.0679
-    log_loss: 0.2882
-    calls: 282/310
+    n: 399
+    brier: 0.062
+    log_loss: 0.2681
+    calls: 367/399
   lean-only:
-    n: 310
-    brier: 0.0787
-    log_loss: 0.2552
-    calls: 274/310
+    n: 399
+    brier: 0.07
+    log_loss: 0.2303
+    calls: 360/399
   coin-flip:
-    n: 310
+    n: 399
     brier: 0.25
     log_loss: 0.6931
-    calls: 131/310
+    calls: 178/399
 races:
 - id: governor:AK
   slug: governor/ak
@@ -3229,6 +3229,186 @@ races:
     classic: 0.9993
     deluxe: 0.9999
   called_right: true
+- id: house:PA-01
+  slug: house/pa-01
+  label: PA-01
+  winner: D
+  winner_name: Bob Harvie
+  margin: 5.76
+  p_winner: 0.8055
+  p_d_side:
+    lite: 0.5801
+    classic: 0.8335
+    deluxe: 0.8055
+  called_right: true
+- id: house:PA-02
+  slug: house/pa-02
+  label: PA-02
+  winner: D
+  winner_name: Brendan Boyle
+  margin: 61.74
+  p_winner: 1.0
+  p_d_side:
+    lite: 0.9999
+    classic: 1.0
+    deluxe: 1.0
+  called_right: true
+- id: house:PA-04
+  slug: house/pa-04
+  label: PA-04
+  winner: D
+  winner_name: Madeleine Dean
+  margin: 34.53
+  p_winner: 0.9999
+  p_d_side:
+    lite: 0.9967
+    classic: 0.9996
+    deluxe: 0.9999
+  called_right: true
+- id: house:PA-05
+  slug: house/pa-05
+  label: PA-05
+  winner: D
+  winner_name: Mary Gay Scanlon
+  margin: 44.44
+  p_winner: 1.0
+  p_d_side:
+    lite: 0.9996
+    classic: 1.0
+    deluxe: 1.0
+  called_right: true
+- id: house:PA-06
+  slug: house/pa-06
+  label: PA-06
+  winner: D
+  winner_name: Chrissy Houlahan
+  margin: 28.97
+  p_winner: 0.9999
+  p_d_side:
+    lite: 0.9916
+    classic: 0.9988
+    deluxe: 0.9999
+  called_right: true
+- id: house:PA-07
+  slug: house/pa-07
+  label: PA-07
+  winner: D
+  winner_name: Bob Brooks
+  margin: 12.73
+  p_winner: 0.8376
+  p_d_side:
+    lite: 0.8084
+    classic: 0.8133
+    deluxe: 0.8376
+  called_right: true
+- id: house:PA-08
+  slug: house/pa-08
+  label: PA-08
+  winner: D
+  winner_name: Paige Cognetti
+  margin: 8.95
+  p_winner: 0.7117
+  p_d_side:
+    lite: 0.7565
+    classic: 0.6333
+    deluxe: 0.7117
+  called_right: true
+- id: house:PA-09
+  slug: house/pa-09
+  label: PA-09
+  winner: R
+  winner_name: Dan Meuser
+  margin: -22.88
+  p_winner: 0.9998
+  p_d_side:
+    lite: 0.0031
+    classic: 0.0011
+    deluxe: 0.0002
+  called_right: true
+- id: house:PA-10
+  slug: house/pa-10
+  label: PA-10
+  winner: D
+  winner_name: Janelle Stelson
+  margin: 10.37
+  p_winner: 0.7309
+  p_d_side:
+    lite: 0.6174
+    classic: 0.6567
+    deluxe: 0.7309
+  called_right: true
+- id: house:PA-11
+  slug: house/pa-11
+  label: PA-11
+  winner: R
+  winner_name: Lloyd Smucker
+  margin: -10.78
+  p_winner: 0.9991
+  p_d_side:
+    lite: 0.0866
+    classic: 0.0313
+    deluxe: 0.0009
+  called_right: true
+- id: house:PA-12
+  slug: house/pa-12
+  label: PA-12
+  winner: D
+  winner_name: Summer Lee
+  margin: 31.37
+  p_winner: 1.0
+  p_d_side:
+    lite: 0.998
+    classic: 0.9998
+    deluxe: 1.0
+  called_right: true
+- id: house:PA-13
+  slug: house/pa-13
+  label: PA-13
+  winner: R
+  winner_name: John Joyce
+  margin: -34.86
+  p_winner: 0.9999
+  p_d_side:
+    lite: 0.0007
+    classic: 0.0001
+    deluxe: 0.0001
+  called_right: true
+- id: house:PA-14
+  slug: house/pa-14
+  label: PA-14
+  winner: R
+  winner_name: Guy Reschenthaler
+  margin: -14.89
+  p_winner: 0.9998
+  p_d_side:
+    lite: 0.0075
+    classic: 0.0011
+    deluxe: 0.0002
+  called_right: true
+- id: house:PA-16
+  slug: house/pa-16
+  label: PA-16
+  winner: R
+  winner_name: Mike Kelly
+  margin: -7.66
+  p_winner: 0.9991
+  p_d_side:
+    lite: 0.0726
+    classic: 0.0229
+    deluxe: 0.0009
+  called_right: true
+- id: house:PA-17
+  slug: house/pa-17
+  label: PA-17
+  winner: D
+  winner_name: Chris Deluzio
+  margin: 25.93
+  p_winner: 0.9996
+  p_d_side:
+    lite: 0.9658
+    classic: 0.9958
+    deluxe: 0.9996
+  called_right: true
 - id: house:RI-01
   slug: house/ri-01
   label: RI-01
@@ -3306,7 +3486,7 @@ races:
   label: SC-06
   winner: D
   winner_name: Jim Clyburn
-  margin: 38.88
+  margin: 38.78
   p_winner: 1.0
   p_d_side:
     lite: 0.9994
@@ -3337,6 +3517,210 @@ races:
     classic: 0.0032
     deluxe: 0.0009
   called_right: true
+- id: house:TN-01
+  slug: house/tn-01
+  label: TN-01
+  winner: R
+  winner_name: Diana Harshbarger
+  margin: -39.17
+  p_winner: 1.0
+  p_d_side:
+    lite: 0.0001
+    classic: 0.0
+    deluxe: 0.0
+  called_right: true
+- id: house:TN-02
+  slug: house/tn-02
+  label: TN-02
+  winner: R
+  winner_name: Tim Burchett
+  margin: -16.75
+  p_winner: 0.9998
+  p_d_side:
+    lite: 0.0073
+    classic: 0.0013
+    deluxe: 0.0002
+  called_right: true
+- id: house:TN-03
+  slug: house/tn-03
+  label: TN-03
+  winner: R
+  winner_name: Chuck Fleischmann
+  margin: -17.76
+  p_winner: 0.9999
+  p_d_side:
+    lite: 0.0041
+    classic: 0.0006
+    deluxe: 0.0001
+  called_right: true
+- id: house:TN-04
+  slug: house/tn-04
+  label: TN-04
+  winner: D
+  winner_name: Victoria Broderick
+  margin: 0.15
+  p_winner: 0.0006
+  p_d_side:
+    lite: 0.0773
+    classic: 0.0184
+    deluxe: 0.0006
+  called_right: false
+- id: house:TN-05
+  slug: house/tn-05
+  label: TN-05
+  winner: R
+  winner_name: Charlie Hatcher
+  margin: -5.03
+  p_winner: 0.9931
+  p_d_side:
+    lite: 0.1967
+    classic: 0.0902
+    deluxe: 0.0069
+  called_right: true
+- id: house:TN-06
+  slug: house/tn-06
+  label: TN-06
+  winner: R
+  winner_name: Johnny Garrett
+  margin: -3.32
+  p_winner: 0.9995
+  p_d_side:
+    lite: 0.0401
+    classic: 0.016
+    deluxe: 0.0005
+  called_right: true
+- id: house:TN-07
+  slug: house/tn-07
+  label: TN-07
+  winner: R
+  winner_name: Matt Van Epps
+  margin: -2.21
+  p_winner: 0.9993
+  p_d_side:
+    lite: 0.0841
+    classic: 0.022
+    deluxe: 0.0007
+  called_right: true
+- id: house:TN-08
+  slug: house/tn-08
+  label: TN-08
+  winner: R
+  winner_name: David Kustoff
+  margin: -5.38
+  p_winner: 0.9992
+  p_d_side:
+    lite: 0.135
+    classic: 0.0245
+    deluxe: 0.0008
+  called_right: true
+- id: house:TN-09
+  slug: house/tn-09
+  label: TN-09
+  winner: R
+  winner_name: Brent Taylor
+  margin: -1.15
+  p_winner: 0.9791
+  p_d_side:
+    lite: 0.281
+    classic: 0.173
+    deluxe: 0.0209
+  called_right: true
+- id: house:TX-01
+  slug: house/tx-01
+  label: TX-01
+  winner: R
+  winner_name: Nathaniel Moran
+  margin: -38.09
+  p_winner: 0.9999
+  p_d_side:
+    lite: 0.0005
+    classic: 0.0001
+    deluxe: 0.0001
+  called_right: true
+- id: house:TX-02
+  slug: house/tx-02
+  label: TX-02
+  winner: R
+  winner_name: Steve Toth
+  margin: -1.97
+  p_winner: 0.9968
+  p_d_side:
+    lite: 0.1077
+    classic: 0.0399
+    deluxe: 0.0032
+  called_right: true
+- id: house:TX-03
+  slug: house/tx-03
+  label: TX-03
+  winner: R
+  winner_name: Keith Self
+  margin: -5.48
+  p_winner: 0.9989
+  p_d_side:
+    lite: 0.0738
+    classic: 0.025
+    deluxe: 0.0011
+  called_right: true
+- id: house:TX-04
+  slug: house/tx-04
+  label: TX-04
+  winner: R
+  winner_name: Pat Fallon
+  margin: -12.09
+  p_winner: 0.9995
+  p_d_side:
+    lite: 0.0609
+    classic: 0.0082
+    deluxe: 0.0005
+  called_right: true
+- id: house:TX-05
+  slug: house/tx-05
+  label: TX-05
+  winner: R
+  winner_name: Lance Gooden
+  margin: -2.93
+  p_winner: 0.9993
+  p_d_side:
+    lite: 0.1071
+    classic: 0.0205
+    deluxe: 0.0007
+  called_right: true
+- id: house:TX-06
+  slug: house/tx-06
+  label: TX-06
+  winner: R
+  winner_name: Jake Ellzey
+  margin: -4.33
+  p_winner: 0.9995
+  p_d_side:
+    lite: 0.0741
+    classic: 0.0105
+    deluxe: 0.0005
+  called_right: true
+- id: house:TX-07
+  slug: house/tx-07
+  label: TX-07
+  winner: D
+  winner_name: Lizzie Fletcher
+  margin: 44.01
+  p_winner: 1.0
+  p_d_side:
+    lite: 0.9995
+    classic: 0.9999
+    deluxe: 1.0
+  called_right: true
+- id: house:TX-08
+  slug: house/tx-08
+  label: TX-08
+  winner: R
+  winner_name: Jessica Steinmann
+  margin: -6.42
+  p_winner: 0.9994
+  p_d_side:
+    lite: 0.0369
+    classic: 0.0108
+    deluxe: 0.0006
+  called_right: true
 - id: house:TX-09
   slug: house/tx-09
   label: TX-09
@@ -3349,12 +3733,360 @@ races:
     classic: 0.1298
     deluxe: 0.0701
   called_right: false
+- id: house:TX-10
+  slug: house/tx-10
+  label: TX-10
+  winner: R
+  winner_name: Chris Gober
+  margin: -7.52
+  p_winner: 0.9945
+  p_d_side:
+    lite: 0.2062
+    classic: 0.0705
+    deluxe: 0.0055
+  called_right: true
+- id: house:TX-11
+  slug: house/tx-11
+  label: TX-11
+  winner: R
+  winner_name: August Pfluger
+  margin: -19.0
+  p_winner: 0.9998
+  p_d_side:
+    lite: 0.0075
+    classic: 0.001
+    deluxe: 0.0002
+  called_right: true
+- id: house:TX-12
+  slug: house/tx-12
+  label: TX-12
+  winner: R
+  winner_name: Craig Goldman
+  margin: -6.25
+  p_winner: 0.9994
+  p_d_side:
+    lite: 0.0698
+    classic: 0.0061
+    deluxe: 0.0006
+  called_right: true
+- id: house:TX-13
+  slug: house/tx-13
+  label: TX-13
+  winner: R
+  winner_name: Ronny Jackson
+  margin: -30.45
+  p_winner: 0.9999
+  p_d_side:
+    lite: 0.0009
+    classic: 0.0001
+    deluxe: 0.0001
+  called_right: true
+- id: house:TX-14
+  slug: house/tx-14
+  label: TX-14
+  winner: R
+  winner_name: Randy Weber
+  margin: -8.03
+  p_winner: 0.9995
+  p_d_side:
+    lite: 0.0546
+    classic: 0.0092
+    deluxe: 0.0005
+  called_right: true
+- id: house:TX-15
+  slug: house/tx-15
+  label: TX-15
+  winner: D
+  winner_name: Bobby Pulido
+  margin: 24.64
+  p_winner: 0.4835
+  p_d_side:
+    lite: 0.8406
+    classic: 0.3845
+    deluxe: 0.4835
+  called_right: false
+- id: house:TX-16
+  slug: house/tx-16
+  label: TX-16
+  winner: D
+  winner_name: Veronica Escobar
+  margin: 41.6
+  p_winner: 0.9999
+  p_d_side:
+    lite: 0.9988
+    classic: 0.9998
+    deluxe: 0.9999
+  called_right: true
+- id: house:TX-17
+  slug: house/tx-17
+  label: TX-17
+  winner: R
+  winner_name: Pete Sessions
+  margin: -7.11
+  p_winner: 0.9993
+  p_d_side:
+    lite: 0.111
+    classic: 0.0217
+    deluxe: 0.0007
+  called_right: true
+- id: house:TX-18
+  slug: house/tx-18
+  label: TX-18
+  winner: D
+  winner_name: Christian Menefee
+  margin: 72.08
+  p_winner: 1.0
+  p_d_side:
+    lite: 1.0
+    classic: 1.0
+    deluxe: 1.0
+  called_right: true
+- id: house:TX-19
+  slug: house/tx-19
+  label: TX-19
+  winner: R
+  winner_name: Tom Sell
+  margin: -38.96
+  p_winner: 1.0
+  p_d_side:
+    lite: 0.0005
+    classic: 0.0001
+    deluxe: 0.0
+  called_right: true
+- id: house:TX-20
+  slug: house/tx-20
+  label: TX-20
+  winner: D
+  winner_name: Joaquin Castro
+  margin: 55.22
+  p_winner: 1.0
+  p_d_side:
+    lite: 0.9996
+    classic: 0.9999
+    deluxe: 1.0
+  called_right: true
+- id: house:TX-21
+  slug: house/tx-21
+  label: TX-21
+  winner: R
+  winner_name: Mark Teixeira
+  margin: -9.05
+  p_winner: 0.9986
+  p_d_side:
+    lite: 0.0978
+    classic: 0.0694
+    deluxe: 0.0014
+  called_right: true
+- id: house:TX-22
+  slug: house/tx-22
+  label: TX-22
+  winner: R
+  winner_name: Trever Nehls
+  margin: -3.64
+  p_winner: 0.9992
+  p_d_side:
+    lite: 0.0896
+    classic: 0.0237
+    deluxe: 0.0008
+  called_right: true
+- id: house:TX-23
+  slug: house/tx-23
+  label: TX-23
+  winner: D
+  winner_name: Katy Padilla Stout
+  margin: 8.51
+  p_winner: 0.2531
+  p_d_side:
+    lite: 0.4112
+    classic: 0.4555
+    deluxe: 0.2531
+  called_right: false
+- id: house:TX-24
+  slug: house/tx-24
+  label: TX-24
+  winner: R
+  winner_name: Beth Van Duyne
+  margin: -6.86
+  p_winner: 0.9982
+  p_d_side:
+    lite: 0.2562
+    classic: 0.1015
+    deluxe: 0.0018
+  called_right: true
+- id: house:TX-25
+  slug: house/tx-25
+  label: TX-25
+  winner: R
+  winner_name: Roger Williams
+  margin: -7.48
+  p_winner: 0.9996
+  p_d_side:
+    lite: 0.0756
+    classic: 0.0096
+    deluxe: 0.0004
+  called_right: true
+- id: house:TX-26
+  slug: house/tx-26
+  label: TX-26
+  winner: R
+  winner_name: Brandon Gill
+  margin: -10.46
+  p_winner: 0.9996
+  p_d_side:
+    lite: 0.0685
+    classic: 0.0055
+    deluxe: 0.0004
+  called_right: true
+- id: house:TX-27
+  slug: house/tx-27
+  label: TX-27
+  winner: R
+  winner_name: Michael Cloud
+  margin: -2.32
+  p_winner: 0.999
+  p_d_side:
+    lite: 0.1087
+    classic: 0.0277
+    deluxe: 0.001
+  called_right: true
+- id: house:TX-28
+  slug: house/tx-28
+  label: TX-28
+  winner: D
+  winner_name: Henry Cuellar
+  margin: 37.87
+  p_winner: 0.9719
+  p_d_side:
+    lite: 0.9809
+    classic: 0.9675
+    deluxe: 0.9719
+  called_right: true
+- id: house:TX-29
+  slug: house/tx-29
+  label: TX-29
+  winner: D
+  winner_name: Sylvia Garcia
+  margin: 59.88
+  p_winner: 1.0
+  p_d_side:
+    lite: 0.9998
+    classic: 0.9999
+    deluxe: 1.0
+  called_right: true
+- id: house:TX-30
+  slug: house/tx-30
+  label: TX-30
+  winner: D
+  winner_name: Frederick Haynes III
+  margin: 65.29
+  p_winner: 1.0
+  p_d_side:
+    lite: 1.0
+    classic: 1.0
+    deluxe: 1.0
+  called_right: true
+- id: house:TX-31
+  slug: house/tx-31
+  label: TX-31
+  winner: R
+  winner_name: John Carter
+  margin: -9.07
+  p_winner: 0.999
+  p_d_side:
+    lite: 0.096
+    classic: 0.0288
+    deluxe: 0.001
+  called_right: true
+- id: house:TX-32
+  slug: house/tx-32
+  label: TX-32
+  winner: R
+  winner_name: Jace Yarbrough
+  margin: -2.91
+  p_winner: 0.9977
+  p_d_side:
+    lite: 0.2331
+    classic: 0.1582
+    deluxe: 0.0023
+  called_right: true
+- id: house:TX-33
+  slug: house/tx-33
+  label: TX-33
+  winner: D
+  winner_name: Colin Allred
+  margin: 57.14
+  p_winner: 1.0
+  p_d_side:
+    lite: 0.9999
+    classic: 1.0
+    deluxe: 1.0
+  called_right: true
+- id: house:TX-34
+  slug: house/tx-34
+  label: TX-34
+  winner: D
+  winner_name: Vicente Gonzalez
+  margin: 16.61
+  p_winner: 0.855
+  p_d_side:
+    lite: 0.7726
+    classic: 0.8571
+    deluxe: 0.855
+  called_right: true
+- id: house:TX-35
+  slug: house/tx-35
+  label: TX-35
+  winner: D
+  winner_name: Johnny Garcia
+  margin: 10.85
+  p_winner: 0.5625
+  p_d_side:
+    lite: 0.5002
+    classic: 0.5815
+    deluxe: 0.5625
+  called_right: true
+- id: house:TX-36
+  slug: house/tx-36
+  label: TX-36
+  winner: R
+  winner_name: Brian Babin
+  margin: -7.11
+  p_winner: 0.9996
+  p_d_side:
+    lite: 0.0561
+    classic: 0.0082
+    deluxe: 0.0004
+  called_right: true
+- id: house:TX-37
+  slug: house/tx-37
+  label: TX-37
+  winner: D
+  winner_name: Greg Casar
+  margin: 67.5
+  p_winner: 1.0
+  p_d_side:
+    lite: 1.0
+    classic: 1.0
+    deluxe: 1.0
+  called_right: true
+- id: house:TX-38
+  slug: house/tx-38
+  label: TX-38
+  winner: R
+  winner_name: Jon Bonck
+  margin: -4.26
+  p_winner: 0.999
+  p_d_side:
+    lite: 0.1073
+    classic: 0.0439
+    deluxe: 0.001
+  called_right: true
 - id: house:UT-01
   slug: house/ut-01
   label: UT-01
   winner: D
   winner_name: Ben McAdams
-  margin: 45.97
+  margin: 46.48
   p_winner: 1.0
   p_d_side:
     lite: 0.9995
@@ -3366,7 +4098,7 @@ races:
   label: UT-02
   winner: R
   winner_name: Blake Moore
-  margin: -8.57
+  margin: -7.7
   p_winner: 0.9992
   p_d_side:
     lite: 0.3149
@@ -3384,6 +4116,342 @@ races:
     lite: 0.1426
     classic: 0.0012
     deluxe: 0.0004
+  called_right: true
+- id: house:VA-01
+  slug: house/va-01
+  label: VA-01
+  winner: D
+  winner_name: Shannon Taylor
+  margin: 2.94
+  p_winner: 0.5951
+  p_d_side:
+    lite: 0.5047
+    classic: 0.594
+    deluxe: 0.5951
+  called_right: true
+- id: house:VA-02
+  slug: house/va-02
+  label: VA-02
+  winner: D
+  winner_name: Elaine Luria
+  margin: 9.19
+  p_winner: 0.8584
+  p_d_side:
+    lite: 0.627
+    classic: 0.8391
+    deluxe: 0.8584
+  called_right: true
+- id: house:VA-03
+  slug: house/va-03
+  label: VA-03
+  winner: D
+  winner_name: Bobby Scott
+  margin: 51.03
+  p_winner: 0.9999
+  p_d_side:
+    lite: 0.9997
+    classic: 0.9999
+    deluxe: 0.9999
+  called_right: true
+- id: house:VA-04
+  slug: house/va-04
+  label: VA-04
+  winner: D
+  winner_name: Jennifer McClellan
+  margin: 47.64
+  p_winner: 1.0
+  p_d_side:
+    lite: 0.9997
+    classic: 1.0
+    deluxe: 1.0
+  called_right: true
+- id: house:VA-05
+  slug: house/va-05
+  label: VA-05
+  winner: R
+  winner_name: John McGuire
+  margin: -1.58
+  p_winner: 0.7806
+  p_d_side:
+    lite: 0.193
+    classic: 0.1934
+    deluxe: 0.2194
+  called_right: true
+- id: house:VA-06
+  slug: house/va-06
+  label: VA-06
+  winner: R
+  winner_name: Ben Cline
+  margin: -10.26
+  p_winner: 0.9991
+  p_d_side:
+    lite: 0.0072
+    classic: 0.006
+    deluxe: 0.0009
+  called_right: true
+- id: house:VA-07
+  slug: house/va-07
+  label: VA-07
+  winner: D
+  winner_name: Eugene Vindman
+  margin: 23.21
+  p_winner: 0.9994
+  p_d_side:
+    lite: 0.9504
+    classic: 0.9959
+    deluxe: 0.9994
+  called_right: true
+- id: house:VA-08
+  slug: house/va-08
+  label: VA-08
+  winner: D
+  winner_name: Don Beyer
+  margin: 63.44
+  p_winner: 1.0
+  p_d_side:
+    lite: 1.0
+    classic: 1.0
+    deluxe: 1.0
+  called_right: true
+- id: house:VA-09
+  slug: house/va-09
+  label: VA-09
+  winner: R
+  winner_name: Morgan Griffith
+  margin: -30.92
+  p_winner: 0.9999
+  p_d_side:
+    lite: 0.0008
+    classic: 0.0002
+    deluxe: 0.0001
+  called_right: true
+- id: house:VA-10
+  slug: house/va-10
+  label: VA-10
+  winner: D
+  winner_name: Suhas Subramanyam
+  margin: 25.85
+  p_winner: 0.9998
+  p_d_side:
+    lite: 0.9897
+    classic: 0.9985
+    deluxe: 0.9998
+  called_right: true
+- id: house:VA-11
+  slug: house/va-11
+  label: VA-11
+  winner: D
+  winner_name: James Walkinshaw
+  margin: 51.08
+  p_winner: 1.0
+  p_d_side:
+    lite: 0.9998
+    classic: 1.0
+    deluxe: 1.0
+  called_right: true
+- id: house:WA-01
+  slug: house/wa-01
+  label: WA-01
+  winner: D
+  winner_name: Suzan DelBene
+  margin: 35.45
+  p_winner: 1.0
+  p_d_side:
+    lite: 0.9997
+    classic: 0.9999
+    deluxe: 1.0
+  called_right: true
+- id: house:WA-02
+  slug: house/wa-02
+  label: WA-02
+  winner: D
+  winner_name: Rick Larsen
+  margin: 33.58
+  p_winner: 1.0
+  p_d_side:
+    lite: 0.999
+    classic: 0.9999
+    deluxe: 1.0
+  called_right: true
+- id: house:WA-05
+  slug: house/wa-05
+  label: WA-05
+  winner: R
+  winner_name: Michael Baumgartner
+  margin: -4.63
+  p_winner: 0.9588
+  p_d_side:
+    lite: 0.4664
+    classic: 0.2014
+    deluxe: 0.0412
+  called_right: true
+- id: house:WA-06
+  slug: house/wa-06
+  label: WA-06
+  winner: D
+  winner_name: Emily Randall
+  margin: 25.19
+  p_winner: 1.0
+  p_d_side:
+    lite: 0.9981
+    classic: 0.9999
+    deluxe: 1.0
+  called_right: true
+- id: house:WA-07
+  slug: house/wa-07
+  label: WA-07
+  winner: D
+  winner_name: Pramila Jayapal
+  margin: 75.89
+  p_winner: 1.0
+  p_d_side:
+    lite: 1.0
+    classic: 1.0
+    deluxe: 1.0
+  called_right: true
+- id: house:WA-08
+  slug: house/wa-08
+  label: WA-08
+  winner: D
+  winner_name: Kim Schrier
+  margin: 14.59
+  p_winner: 0.9997
+  p_d_side:
+    lite: 0.9698
+    classic: 0.9973
+    deluxe: 0.9997
+  called_right: true
+- id: house:WA-09
+  slug: house/wa-09
+  label: WA-09
+  winner: D
+  winner_name: Adam Smith
+  margin: 52.58
+  p_winner: 1.0
+  p_d_side:
+    lite: 1.0
+    classic: 1.0
+    deluxe: 1.0
+  called_right: true
+- id: house:WA-10
+  slug: house/wa-10
+  label: WA-10
+  winner: D
+  winner_name: Marilyn Strickland
+  margin: 28.84
+  p_winner: 0.9999
+  p_d_side:
+    lite: 0.9974
+    classic: 0.9992
+    deluxe: 0.9999
+  called_right: true
+- id: house:WI-01
+  slug: house/wi-01
+  label: WI-01
+  winner: D
+  winner_name: Mitchell Berman
+  margin: 3.91
+  p_winner: 0.4317
+  p_d_side:
+    lite: 0.469
+    classic: 0.6103
+    deluxe: 0.4317
+  called_right: false
+- id: house:WI-03
+  slug: house/wi-03
+  label: WI-03
+  winner: D
+  winner_name: Rebecca Cooke
+  margin: 6.76
+  p_winner: 0.7123
+  p_d_side:
+    lite: 0.6736
+    classic: 0.6116
+    deluxe: 0.7123
+  called_right: true
+- id: house:WI-04
+  slug: house/wi-04
+  label: WI-04
+  winner: D
+  winner_name: Gwen Moore
+  margin: 64.14
+  p_winner: 1.0
+  p_d_side:
+    lite: 1.0
+    classic: 1.0
+    deluxe: 1.0
+  called_right: true
+- id: house:WI-05
+  slug: house/wi-05
+  label: WI-05
+  winner: R
+  winner_name: Scott Fitzgerald
+  margin: -18.09
+  p_winner: 0.9994
+  p_d_side:
+    lite: 0.0713
+    classic: 0.0077
+    deluxe: 0.0006
+  called_right: true
+- id: house:WI-06
+  slug: house/wi-06
+  label: WI-06
+  winner: R
+  winner_name: Glenn Grothman
+  margin: -9.82
+  p_winner: 0.9984
+  p_d_side:
+    lite: 0.2187
+    classic: 0.0744
+    deluxe: 0.0016
+  called_right: true
+- id: house:WI-07
+  slug: house/wi-07
+  label: WI-07
+  winner: R
+  winner_name: Michael Alfonso
+  margin: -12.84
+  p_winner: 0.9988
+  p_d_side:
+    lite: 0.0772
+    classic: 0.0591
+    deluxe: 0.0012
+  called_right: true
+- id: house:WI-08
+  slug: house/wi-08
+  label: WI-08
+  winner: R
+  winner_name: Tony Wied
+  margin: -12.84
+  p_winner: 0.9983
+  p_d_side:
+    lite: 0.2252
+    classic: 0.0525
+    deluxe: 0.0017
+  called_right: true
+- id: house:WV-01
+  slug: house/wv-01
+  label: WV-01
+  winner: R
+  winner_name: Carol Miller
+  margin: -18.03
+  p_winner: 1.0
+  p_d_side:
+    lite: 0.0009
+    classic: 0.0001
+    deluxe: 0.0
+  called_right: true
+- id: house:WV-02
+  slug: house/wv-02
+  label: WV-02
+  winner: R
+  winner_name: Riley Moore
+  margin: -18.74
+  p_winner: 0.9999
+  p_d_side:
+    lite: 0.0021
+    classic: 0.0004
+    deluxe: 0.0001
   called_right: true
 - id: house:WY-AL
   slug: house/wy-al
@@ -3827,193 +4895,193 @@ others:
   raters:
   - name: Cook
     source: The Cook Political Report
-    n: 310
+    n: 399
     theirs:
-      n: 310
-      brier: 0.0695
-      log_loss: 0.2514
-      calls: 271/290
-      tossups: 20
+      n: 399
+      brier: 0.063
+      log_loss: 0.2379
+      calls: 353/375
+      tossups: 24
     ours:
-      n: 310
-      brier: 0.0582
-      log_loss: 0.2225
-      calls: 288/310
+      n: 399
+      brier: 0.0525
+      log_loss: 0.2068
+      calls: 373/399
     competitive:
-      n: 99
+      n: 117
       theirs:
-        n: 99
-        brier: 0.2074
-        log_loss: 0.6941
-        calls: 61/79
-        tossups: 20
+        n: 117
+        brier: 0.1976
+        log_loss: 0.6535
+        calls: 73/93
+        tossups: 24
       ours:
-        n: 99
-        brier: 0.1723
-        log_loss: 0.6273
-        calls: 78/99
+        n: 117
+        brier: 0.162
+        log_loss: 0.5828
+        calls: 93/117
   - name: DDHQ
     source: Decision Desk HQ
-    n: 310
+    n: 399
     theirs:
-      n: 310
-      brier: 0.0709
-      log_loss: 0.2466
-      calls: 276/298
-      tossups: 12
+      n: 399
+      brier: 0.0656
+      log_loss: 0.2375
+      calls: 357/383
+      tossups: 16
     ours:
-      n: 310
-      brier: 0.0582
-      log_loss: 0.2225
-      calls: 288/310
+      n: 399
+      brier: 0.0525
+      log_loss: 0.2068
+      calls: 373/399
     competitive:
-      n: 99
+      n: 117
       theirs:
-        n: 99
-        brier: 0.2124
-        log_loss: 0.7273
-        calls: 66/87
-        tossups: 12
+        n: 117
+        brier: 0.2068
+        log_loss: 0.6907
+        calls: 77/101
+        tossups: 16
       ours:
-        n: 99
-        brier: 0.1723
-        log_loss: 0.6273
-        calls: 78/99
+        n: 117
+        brier: 0.162
+        log_loss: 0.5828
+        calls: 93/117
   - name: Inside Elections
     source: Inside Elections
-    n: 310
+    n: 399
     theirs:
-      n: 310
-      brier: 0.0725
-      log_loss: 0.3207
-      calls: 276/298
-      tossups: 12
+      n: 399
+      brier: 0.0677
+      log_loss: 0.3012
+      calls: 358/384
+      tossups: 15
     ours:
-      n: 310
-      brier: 0.0582
-      log_loss: 0.2225
-      calls: 288/310
+      n: 399
+      brier: 0.0525
+      log_loss: 0.2068
+      calls: 373/399
     competitive:
-      n: 99
+      n: 117
       theirs:
-        n: 99
-        brier: 0.2169
-        log_loss: 0.9109
-        calls: 66/87
-        tossups: 12
+        n: 117
+        brier: 0.2139
+        log_loss: 0.8694
+        calls: 78/102
+        tossups: 15
       ours:
-        n: 99
-        brier: 0.1723
-        log_loss: 0.6273
-        calls: 78/99
+        n: 117
+        brier: 0.162
+        log_loss: 0.5828
+        calls: 93/117
   - name: Sabato
     source: Sabato's Crystal Ball
-    n: 310
+    n: 399
     theirs:
-      n: 310
-      brier: 0.061
-      log_loss: 0.2629
-      calls: 288/310
+      n: 399
+      brier: 0.0559
+      log_loss: 0.2461
+      calls: 373/399
       tossups: 0
     ours:
-      n: 310
-      brier: 0.0582
-      log_loss: 0.2225
-      calls: 288/310
+      n: 399
+      brier: 0.0525
+      log_loss: 0.2068
+      calls: 373/399
     competitive:
-      n: 99
+      n: 117
       theirs:
-        n: 99
-        brier: 0.1809
-        log_loss: 0.7301
-        calls: 78/99
+        n: 117
+        brier: 0.1736
+        log_loss: 0.6817
+        calls: 93/117
         tossups: 0
       ours:
-        n: 99
-        brier: 0.1723
-        log_loss: 0.6273
-        calls: 78/99
+        n: 117
+        brier: 0.162
+        log_loss: 0.5828
+        calls: 93/117
   - name: Silver Bulletin
     source: Silver Bulletin
-    n: 130
+    n: 181
     theirs:
-      n: 130
-      brier: 0.0699
-      log_loss: 0.2924
-      calls: 115/123
-      tossups: 7
+      n: 181
+      brier: 0.0548
+      log_loss: 0.2251
+      calls: 163/171
+      tossups: 10
     ours:
-      n: 130
-      brier: 0.059
-      log_loss: 0.1908
-      calls: 121/130
+      n: 181
+      brier: 0.0493
+      log_loss: 0.1588
+      calls: 170/181
     competitive:
-      n: 55
+      n: 64
       theirs:
-        n: 55
-        brier: 0.1653
-        log_loss: 0.6901
-        calls: 40/48
-        tossups: 7
+        n: 64
+        brier: 0.155
+        log_loss: 0.6349
+        calls: 46/54
+        tossups: 10
       ours:
-        n: 55
+        n: 64
         brier: 0.1395
-        log_loss: 0.4499
-        calls: 46/55
+        log_loss: 0.4477
+        calls: 53/64
   - name: The Economist
     source: The Economist
-    n: 107
+    n: 108
     theirs:
-      n: 107
-      brier: 0.09
-      log_loss: 0.3001
-      calls: 90/99
+      n: 108
+      brier: 0.0892
+      log_loss: 0.2973
+      calls: 91/100
       tossups: 8
     ours:
-      n: 107
-      brier: 0.0518
-      log_loss: 0.1716
-      calls: 100/107
+      n: 108
+      brier: 0.0513
+      log_loss: 0.1704
+      calls: 101/108
     competitive:
-      n: 42
+      n: 43
       theirs:
-        n: 42
-        brier: 0.2281
-        log_loss: 0.752
-        calls: 25/34
+        n: 43
+        brier: 0.2227
+        log_loss: 0.7345
+        calls: 26/35
         tossups: 8
       ours:
-        n: 42
-        brier: 0.132
-        log_loss: 0.4352
-        calls: 35/42
+        n: 43
+        brier: 0.1289
+        log_loss: 0.426
+        calls: 36/43
   - name: Fox News
     source: Fox News
-    n: 66
+    n: 67
     theirs:
-      n: 66
-      brier: 0.0735
-      log_loss: 0.2329
-      calls: 54/57
+      n: 67
+      brier: 0.0724
+      log_loss: 0.2294
+      calls: 55/58
       tossups: 9
     ours:
-      n: 66
-      brier: 0.0546
-      log_loss: 0.1813
-      calls: 62/66
+      n: 67
+      brier: 0.0538
+      log_loss: 0.1793
+      calls: 63/67
     competitive:
-      n: 34
+      n: 35
       theirs:
-        n: 34
-        brier: 0.1426
-        log_loss: 0.452
-        calls: 22/25
+        n: 35
+        brier: 0.1385
+        log_loss: 0.439
+        calls: 23/26
         tossups: 9
       ours:
-        n: 34
-        brier: 0.1059
-        log_loss: 0.3507
-        calls: 30/34
+        n: 35
+        brier: 0.1029
+        log_loss: 0.3419
+        calls: 31/35
   - name: NBC News
     source: NBC News
     n: 66
@@ -4043,31 +5111,58 @@ others:
         calls: 30/34
   - name: RCP
     source: RealClearPolitics
-    n: 65
+    n: 66
     theirs:
-      n: 65
-      brier: 0.0721
-      log_loss: 0.2338
-      calls: 50/51
+      n: 66
+      brier: 0.071
+      log_loss: 0.2306
+      calls: 51/52
       tossups: 14
     ours:
-      n: 65
-      brier: 0.0548
-      log_loss: 0.1809
-      calls: 61/65
+      n: 66
+      brier: 0.054
+      log_loss: 0.1788
+      calls: 62/66
     competitive:
-      n: 33
+      n: 34
       theirs:
-        n: 33
-        brier: 0.142
-        log_loss: 0.4583
-        calls: 18/19
+        n: 34
+        brier: 0.1379
+        log_loss: 0.4455
+        calls: 19/20
         tossups: 14
       ours:
-        n: 33
-        brier: 0.108
-        log_loss: 0.3549
-        calls: 29/33
+        n: 34
+        brier: 0.1049
+        log_loss: 0.3457
+        calls: 30/34
+  - name: Split Ticket
+    source: Split Ticket
+    n: 43
+    theirs:
+      n: 43
+      brier: 0.0475
+      log_loss: 0.1696
+      calls: 40/42
+      tossups: 1
+    ours:
+      n: 43
+      brier: 0.0518
+      log_loss: 0.181
+      calls: 41/43
+    competitive:
+      n: 17
+      theirs:
+        n: 17
+        brier: 0.12
+        log_loss: 0.4275
+        calls: 14/16
+        tossups: 1
+      ours:
+        n: 17
+        brier: 0.1311
+        log_loss: 0.456
+        calls: 15/17
   - name: FiftyPlusOne
     source: FiftyPlusOne
     n: 35
@@ -4117,33 +5212,6 @@ others:
         log_loss: 0.841
         calls: 7/11
         tossups: 5
-      ours:
-        n: 16
-        brier: 0.1392
-        log_loss: 0.4819
-        calls: 14/16
-  - name: Split Ticket
-    source: Split Ticket
-    n: 35
-    theirs:
-      n: 35
-      brier: 0.0583
-      log_loss: 0.2084
-      calls: 32/34
-      tossups: 1
-    ours:
-      n: 35
-      brier: 0.0637
-      log_loss: 0.2211
-      calls: 33/35
-    competitive:
-      n: 16
-      theirs:
-        n: 16
-        brier: 0.1275
-        log_loss: 0.4542
-        calls: 13/15
-        tossups: 1
       ours:
         n: 16
         brier: 0.1392
@@ -4205,7 +5273,7 @@ others:
         calls: 7/7
 provisional:
   basis: race calls so far (civicAPI's decision desk), not final results
-  asof: '2026-11-29T20:39:03Z'
+  asof: '2026-11-30T08:34:50Z'
   called: 484
   scoreboard:
     lite:
