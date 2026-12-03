@@ -2,11 +2,10 @@ forecast: 2026-11-03T091024Z.json
 forecast_generated: '2026-11-03T09:10:24Z'
 deadline: '2026-11-03T10:00:00Z'
 headline: deluxe
-resolved: 441
+resolved: 442
 open:
 - governor:FL
 - governor:GA
-- governor:MD
 - governor:NY
 - house:AK-AL
 - house:CA-24
@@ -51,38 +50,38 @@ open:
 - house:VT-AL
 - house:WA-03
 - house:WA-04
-open_count: 47
+open_count: 46
 scoreboard:
   lite:
-    n: 441
-    brier: 0.05
-    log_loss: 0.1659
-    calls: 412/441
+    n: 442
+    brier: 0.0499
+    log_loss: 0.1655
+    calls: 413/442
   classic:
-    n: 441
-    brier: 0.0449
-    log_loss: 0.15
-    calls: 415/441
+    n: 442
+    brier: 0.0448
+    log_loss: 0.1496
+    calls: 416/442
   deluxe:
-    n: 441
-    brier: 0.0476
-    log_loss: 0.1879
-    calls: 415/441
+    n: 442
+    brier: 0.0475
+    log_loss: 0.1875
+    calls: 416/442
   ratings:
-    n: 441
-    brier: 0.0565
-    log_loss: 0.2447
-    calls: 409/441
+    n: 442
+    brier: 0.0564
+    log_loss: 0.2442
+    calls: 410/442
   lean-only:
-    n: 441
-    brier: 0.0634
-    log_loss: 0.2093
-    calls: 402/441
+    n: 442
+    brier: 0.0633
+    log_loss: 0.2089
+    calls: 403/442
   coin-flip:
-    n: 441
+    n: 442
     brier: 0.25
     log_loss: 0.6931
-    calls: 181/441
+    calls: 181/442
 races:
 - id: governor:AK
   slug: governor/ak
@@ -240,6 +239,18 @@ races:
     classic: 0.9996
     deluxe: 0.9998
   called_right: true
+- id: governor:MD
+  slug: governor/md
+  label: Maryland
+  winner: D
+  winner_name: Wes Moore
+  margin: 36.72
+  p_winner: 0.9995
+  p_d_side:
+    lite: 0.9981
+    classic: 0.9988
+    deluxe: 0.9995
+  called_right: true
 - id: governor:ME
   slug: governor/me
   label: Maine
@@ -329,7 +340,7 @@ races:
   label: Ohio
   winner: D
   winner_name: Amy Acton
-  margin: 8.54
+  margin: 8.58
   p_winner: 0.8132
   p_d_side:
     lite: 0.8092
@@ -5249,7 +5260,7 @@ races:
   label: Ohio (special)
   winner: D
   winner_name: Sherrod Brown
-  margin: 5.42
+  margin: 5.46
   p_winner: 0.7146
   p_d_side:
     lite: 0.7441
@@ -5321,7 +5332,7 @@ races:
   label: Tennessee
   winner: R
   winner_name: Bill Hagerty
-  margin: -12.42
+  margin: -12.4
   p_winner: 0.9981
   p_d_side:
     lite: 0.036
@@ -5386,18 +5397,18 @@ others:
   raters:
   - name: Cook
     source: The Cook Political Report
-    n: 441
+    n: 442
     theirs:
-      n: 441
-      brier: 0.0577
-      log_loss: 0.2177
-      calls: 394/416
+      n: 442
+      brier: 0.0575
+      log_loss: 0.2172
+      calls: 395/417
       tossups: 25
     ours:
-      n: 441
-      brier: 0.0476
-      log_loss: 0.1879
-      calls: 415/441
+      n: 442
+      brier: 0.0475
+      log_loss: 0.1875
+      calls: 416/442
     competitive:
       n: 124
       theirs:
@@ -5413,18 +5424,18 @@ others:
         calls: 100/124
   - name: DDHQ
     source: Decision Desk HQ
-    n: 441
+    n: 442
     theirs:
-      n: 441
-      brier: 0.0594
-      log_loss: 0.2155
-      calls: 399/425
+      n: 442
+      brier: 0.0593
+      log_loss: 0.215
+      calls: 400/426
       tossups: 16
     ours:
-      n: 441
-      brier: 0.0476
-      log_loss: 0.1879
-      calls: 415/441
+      n: 442
+      brier: 0.0475
+      log_loss: 0.1875
+      calls: 416/442
     competitive:
       n: 124
       theirs:
@@ -5440,18 +5451,18 @@ others:
         calls: 100/124
   - name: Inside Elections
     source: Inside Elections
-    n: 441
+    n: 442
     theirs:
-      n: 441
-      brier: 0.0626
-      log_loss: 0.2768
-      calls: 399/425
+      n: 442
+      brier: 0.0624
+      log_loss: 0.2762
+      calls: 400/426
       tossups: 16
     ours:
-      n: 441
-      brier: 0.0476
-      log_loss: 0.1879
-      calls: 415/441
+      n: 442
+      brier: 0.0475
+      log_loss: 0.1875
+      calls: 416/442
     competitive:
       n: 124
       theirs:
@@ -5467,18 +5478,18 @@ others:
         calls: 100/124
   - name: Sabato
     source: Sabato's Crystal Ball
-    n: 441
+    n: 442
     theirs:
-      n: 441
-      brier: 0.0507
-      log_loss: 0.2238
-      calls: 415/441
+      n: 442
+      brier: 0.0506
+      log_loss: 0.2233
+      calls: 416/442
       tossups: 0
     ours:
-      n: 441
-      brier: 0.0476
-      log_loss: 0.1879
-      calls: 415/441
+      n: 442
+      brier: 0.0475
+      log_loss: 0.1875
+      calls: 416/442
     competitive:
       n: 124
       theirs:
@@ -5494,18 +5505,18 @@ others:
         calls: 100/124
   - name: Silver Bulletin
     source: Silver Bulletin
-    n: 182
+    n: 183
     theirs:
-      n: 182
-      brier: 0.0545
-      log_loss: 0.224
-      calls: 164/172
+      n: 183
+      brier: 0.0542
+      log_loss: 0.2227
+      calls: 165/173
       tossups: 10
     ours:
-      n: 182
-      brier: 0.0492
-      log_loss: 0.1589
-      calls: 171/182
+      n: 183
+      brier: 0.0489
+      log_loss: 0.158
+      calls: 172/183
     competitive:
       n: 65
       theirs:
@@ -5548,18 +5559,18 @@ others:
         calls: 42/49
   - name: Fox News
     source: Fox News
-    n: 68
+    n: 69
     theirs:
-      n: 68
-      brier: 0.075
-      log_loss: 0.2362
-      calls: 55/58
+      n: 69
+      brier: 0.0739
+      log_loss: 0.2328
+      calls: 56/59
       tossups: 10
     ours:
-      n: 68
-      brier: 0.0534
-      log_loss: 0.1793
-      calls: 64/68
+      n: 69
+      brier: 0.0526
+      log_loss: 0.1767
+      calls: 65/69
     competitive:
       n: 36
       theirs:
@@ -5575,18 +5586,18 @@ others:
         calls: 32/36
   - name: NBC News
     source: NBC News
-    n: 67
+    n: 68
     theirs:
-      n: 67
-      brier: 0.0721
-      log_loss: 0.2297
-      calls: 57/61
+      n: 68
+      brier: 0.071
+      log_loss: 0.2263
+      calls: 58/62
       tossups: 6
     ours:
-      n: 67
-      brier: 0.0542
-      log_loss: 0.1814
-      calls: 63/67
+      n: 68
+      brier: 0.0534
+      log_loss: 0.1787
+      calls: 64/68
     competitive:
       n: 35
       theirs:
@@ -5602,18 +5613,18 @@ others:
         calls: 31/35
   - name: RCP
     source: RealClearPolitics
-    n: 67
+    n: 68
     theirs:
-      n: 67
-      brier: 0.0737
-      log_loss: 0.2375
-      calls: 51/52
+      n: 68
+      brier: 0.0726
+      log_loss: 0.234
+      calls: 52/53
       tossups: 15
     ours:
-      n: 67
-      brier: 0.0537
-      log_loss: 0.1788
-      calls: 63/67
+      n: 68
+      brier: 0.0529
+      log_loss: 0.1762
+      calls: 64/68
     competitive:
       n: 35
       theirs:
@@ -5764,7 +5775,7 @@ others:
         calls: 7/7
 provisional:
   basis: race calls so far (civicAPI's decision desk), not final results
-  asof: '2026-12-01T02:20:48Z'
+  asof: '2026-12-02T02:47:00Z'
   called: 484
   scoreboard:
     lite:
