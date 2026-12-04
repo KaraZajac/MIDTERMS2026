@@ -2,7 +2,7 @@ forecast: 2026-11-03T091024Z.json
 forecast_generated: '2026-11-03T09:10:24Z'
 deadline: '2026-11-03T10:00:00Z'
 headline: deluxe
-resolved: 442
+resolved: 443
 open:
 - governor:FL
 - governor:GA
@@ -43,45 +43,44 @@ open:
 - house:NY-24
 - house:NY-25
 - house:NY-26
-- house:OR-01
 - house:PA-15
 - house:SC-04
 - house:UT-03
 - house:VT-AL
 - house:WA-03
 - house:WA-04
-open_count: 46
+open_count: 45
 scoreboard:
   lite:
-    n: 442
-    brier: 0.0499
-    log_loss: 0.1655
-    calls: 413/442
+    n: 443
+    brier: 0.0498
+    log_loss: 0.1652
+    calls: 414/443
   classic:
-    n: 442
-    brier: 0.0448
-    log_loss: 0.1496
-    calls: 416/442
+    n: 443
+    brier: 0.0447
+    log_loss: 0.1493
+    calls: 417/443
   deluxe:
-    n: 442
-    brier: 0.0475
-    log_loss: 0.1875
-    calls: 416/442
+    n: 443
+    brier: 0.0474
+    log_loss: 0.187
+    calls: 417/443
   ratings:
-    n: 442
-    brier: 0.0564
-    log_loss: 0.2442
-    calls: 410/442
+    n: 443
+    brier: 0.0563
+    log_loss: 0.2436
+    calls: 411/443
   lean-only:
-    n: 442
-    brier: 0.0633
-    log_loss: 0.2089
-    calls: 403/442
+    n: 443
+    brier: 0.0631
+    log_loss: 0.2084
+    calls: 404/443
   coin-flip:
-    n: 442
+    n: 443
     brier: 0.25
     log_loss: 0.6931
-    calls: 181/442
+    calls: 181/443
 races:
 - id: governor:AK
   slug: governor/ak
@@ -220,7 +219,7 @@ races:
   label: Kansas
   winner: D
   winner_name: Cindy Holscher
-  margin: 1.02
+  margin: 1.0
   p_winner: 0.396
   p_d_side:
     lite: 0.4572
@@ -2284,7 +2283,7 @@ races:
   label: KS-01
   winner: R
   winner_name: Tracey Mann
-  margin: -21.72
+  margin: -21.69
   p_winner: 0.9998
   p_d_side:
     lite: 0.01
@@ -2296,7 +2295,7 @@ races:
   label: KS-02
   winner: R
   winner_name: Derek Schmidt
-  margin: -6.08
+  margin: -6.14
   p_winner: 0.9725
   p_d_side:
     lite: 0.3626
@@ -2308,7 +2307,7 @@ races:
   label: KS-03
   winner: D
   winner_name: Sharice Davids
-  margin: 21.79
+  margin: 21.77
   p_winner: 0.9996
   p_d_side:
     lite: 0.9547
@@ -2320,7 +2319,7 @@ races:
   label: KS-04
   winner: R
   winner_name: Ron Estes
-  margin: -9.29
+  margin: -9.3
   p_winner: 0.999
   p_d_side:
     lite: 0.0594
@@ -3671,6 +3670,18 @@ races:
     classic: 0.0683
     deluxe: 0.0106
   called_right: true
+- id: house:OR-01
+  slug: house/or-01
+  label: OR-01
+  winner: D
+  winner_name: Suzanne Bonamici
+  margin: 42.91
+  p_winner: 1.0
+  p_d_side:
+    lite: 0.9999
+    classic: 0.9999
+    deluxe: 1.0
+  called_right: true
 - id: house:OR-02
   slug: house/or-02
   label: OR-02
@@ -4024,7 +4035,7 @@ races:
   label: TN-01
   winner: R
   winner_name: Diana Harshbarger
-  margin: -39.17
+  margin: -39.16
   p_winner: 1.0
   p_d_side:
     lite: 0.0001
@@ -4048,7 +4059,7 @@ races:
   label: TN-03
   winner: R
   winner_name: Chuck Fleischmann
-  margin: -17.76
+  margin: -17.75
   p_winner: 0.9999
   p_d_side:
     lite: 0.0041
@@ -4060,7 +4071,7 @@ races:
   label: TN-04
   winner: D
   winner_name: Victoria Broderick
-  margin: 0.15
+  margin: 0.19
   p_winner: 0.0006
   p_d_side:
     lite: 0.0773
@@ -4072,7 +4083,7 @@ races:
   label: TN-05
   winner: R
   winner_name: Charlie Hatcher
-  margin: -5.03
+  margin: -5.02
   p_winner: 0.9931
   p_d_side:
     lite: 0.1967
@@ -4084,7 +4095,7 @@ races:
   label: TN-06
   winner: R
   winner_name: Johnny Garrett
-  margin: -3.32
+  margin: -3.29
   p_winner: 0.9995
   p_d_side:
     lite: 0.0401
@@ -4096,7 +4107,7 @@ races:
   label: TN-07
   winner: R
   winner_name: Matt Van Epps
-  margin: -2.21
+  margin: -2.2
   p_winner: 0.9993
   p_d_side:
     lite: 0.0841
@@ -4108,7 +4119,7 @@ races:
   label: TN-08
   winner: R
   winner_name: David Kustoff
-  margin: -5.38
+  margin: -5.37
   p_winner: 0.9992
   p_d_side:
     lite: 0.135
@@ -4120,7 +4131,7 @@ races:
   label: TN-09
   winner: R
   winner_name: Brent Taylor
-  margin: -1.15
+  margin: -1.13
   p_winner: 0.9791
   p_d_side:
     lite: 0.281
@@ -4780,7 +4791,7 @@ races:
   label: WA-05
   winner: R
   winner_name: Michael Baumgartner
-  margin: -4.63
+  margin: -4.62
   p_winner: 0.9588
   p_d_side:
     lite: 0.4664
@@ -5397,18 +5408,18 @@ others:
   raters:
   - name: Cook
     source: The Cook Political Report
-    n: 442
+    n: 443
     theirs:
-      n: 442
-      brier: 0.0575
-      log_loss: 0.2172
-      calls: 395/417
+      n: 443
+      brier: 0.0574
+      log_loss: 0.2167
+      calls: 396/418
       tossups: 25
     ours:
-      n: 442
-      brier: 0.0475
-      log_loss: 0.1875
-      calls: 416/442
+      n: 443
+      brier: 0.0474
+      log_loss: 0.187
+      calls: 417/443
     competitive:
       n: 124
       theirs:
@@ -5424,18 +5435,18 @@ others:
         calls: 100/124
   - name: DDHQ
     source: Decision Desk HQ
-    n: 442
+    n: 443
     theirs:
-      n: 442
-      brier: 0.0593
-      log_loss: 0.215
-      calls: 400/426
+      n: 443
+      brier: 0.0591
+      log_loss: 0.2145
+      calls: 401/427
       tossups: 16
     ours:
-      n: 442
-      brier: 0.0475
-      log_loss: 0.1875
-      calls: 416/442
+      n: 443
+      brier: 0.0474
+      log_loss: 0.187
+      calls: 417/443
     competitive:
       n: 124
       theirs:
@@ -5451,18 +5462,18 @@ others:
         calls: 100/124
   - name: Inside Elections
     source: Inside Elections
-    n: 442
+    n: 443
     theirs:
-      n: 442
-      brier: 0.0624
-      log_loss: 0.2762
-      calls: 400/426
+      n: 443
+      brier: 0.0623
+      log_loss: 0.2756
+      calls: 401/427
       tossups: 16
     ours:
-      n: 442
-      brier: 0.0475
-      log_loss: 0.1875
-      calls: 416/442
+      n: 443
+      brier: 0.0474
+      log_loss: 0.187
+      calls: 417/443
     competitive:
       n: 124
       theirs:
@@ -5478,18 +5489,18 @@ others:
         calls: 100/124
   - name: Sabato
     source: Sabato's Crystal Ball
-    n: 442
+    n: 443
     theirs:
-      n: 442
-      brier: 0.0506
-      log_loss: 0.2233
-      calls: 416/442
+      n: 443
+      brier: 0.0505
+      log_loss: 0.2228
+      calls: 417/443
       tossups: 0
     ours:
-      n: 442
-      brier: 0.0475
-      log_loss: 0.1875
-      calls: 416/442
+      n: 443
+      brier: 0.0474
+      log_loss: 0.187
+      calls: 417/443
     competitive:
       n: 124
       theirs:
@@ -5775,7 +5786,7 @@ others:
         calls: 7/7
 provisional:
   basis: race calls so far (civicAPI's decision desk), not final results
-  asof: '2026-12-02T02:47:00Z'
+  asof: '2026-12-03T07:35:46Z'
   called: 484
   scoreboard:
     lite:
