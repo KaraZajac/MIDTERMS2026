@@ -338,7 +338,7 @@ races:
   label: Ohio
   winner: D
   winner_name: Amy Acton
-  margin: 8.58
+  margin: 8.74
   p_winner: 0.8132
   p_d_side:
     lite: 0.8092
@@ -5282,7 +5282,7 @@ races:
   label: Ohio (special)
   winner: D
   winner_name: Sherrod Brown
-  margin: 5.46
+  margin: 5.61
   p_winner: 0.7146
   p_d_side:
     lite: 0.7441
@@ -5797,7 +5797,7 @@ others:
         calls: 7/7
 provisional:
   basis: race calls so far (civicAPI's decision desk), not final results
-  asof: '2026-12-04T08:02:37Z'
+  asof: '2026-12-04T20:58:05Z'
   called: 485
   scoreboard:
     lite:

@@ -1,8 +1,8 @@
-generated: '2026-12-04T20:57:17Z'
+generated: '2026-12-05T07:57:23Z'
 generator: python3 -m midterms build
-asof: '2026-12-04'
+asof: '2026-12-05'
 election_day: '2026-11-03'
-sources_digest: 8f519ae2caf3b843
+sources_digest: f99eb250f62704fe
 counts:
   house_races: 435
   senate_races: 35
@@ -31,7 +31,7 @@ sources:
     2026 Arizona gubernatorial election: 1389136602
     2026 Arkansas gubernatorial election: 1389413735
     2026 California gubernatorial election: 1389562556
-    2026 Colorado gubernatorial election: 1389534721
+    2026 Colorado gubernatorial election: 1389710639
     2026 Connecticut gubernatorial election: 1389301775
     2026 Florida gubernatorial election: 1389412537
     2026 Georgia gubernatorial election: 1389412679
@@ -47,10 +47,10 @@ sources:
     2026 Minnesota gubernatorial election: 1389457902
     2026 Nebraska gubernatorial election: 1389458302
     2026 Nevada gubernatorial election: 1389458730
-    2026 New Hampshire gubernatorial election: 1389460164
+    2026 New Hampshire gubernatorial election: 1389653085
     2026 New Mexico gubernatorial election: 1389545940
     2026 New York gubernatorial election: 1389607619
-    2026 Ohio gubernatorial election: 1389462882
+    2026 Ohio gubernatorial election: 1389693657
     2026 Oklahoma gubernatorial election: 1389543712
     2026 Oregon gubernatorial election: 1389465233
     2026 Pennsylvania gubernatorial election: 1389465933
@@ -65,12 +65,12 @@ sources:
     2026 United States House of Representatives election in South Dakota: 1388921091
     2026 United States House of Representatives election in Vermont: 1388859948
     2026 United States House of Representatives election in Wyoming: 1389092741
-    2026 United States House of Representatives elections: 1389605259
+    2026 United States House of Representatives elections: 1389703071
     2026 United States House of Representatives elections in Alabama: 1388546925
-    2026 United States House of Representatives elections in Arizona: 1389615097
+    2026 United States House of Representatives elections in Arizona: 1389655696
     2026 United States House of Representatives elections in Arkansas: 1388558257
     2026 United States House of Representatives elections in California (districts 1–26): 1389600760
-    2026 United States House of Representatives elections in California (districts 27–52): 1389602043
+    2026 United States House of Representatives elections in California (districts 27–52): 1389716289
     2026 United States House of Representatives elections in Colorado: 1388832702
     2026 United States House of Representatives elections in Connecticut: 1389561739
     2026 United States House of Representatives elections in Florida: 1388709893
@@ -81,7 +81,7 @@ sources:
     2026 United States House of Representatives elections in Indiana: 1389252319
     2026 United States House of Representatives elections in Iowa: 1388672934
     2026 United States House of Representatives elections in Kansas: 1389378080
-    2026 United States House of Representatives elections in Kentucky: 1388674653
+    2026 United States House of Representatives elections in Kentucky: 1389653978
     2026 United States House of Representatives elections in Louisiana: 1389553948
     2026 United States House of Representatives elections in Maine: 1389533276
     2026 United States House of Representatives elections in Maryland: 1389460902
@@ -94,7 +94,7 @@ sources:
     2026 United States House of Representatives elections in Nebraska: 1388709918
     2026 United States House of Representatives elections in Nevada: 1388723071
     2026 United States House of Representatives elections in New Hampshire: 1389282607
-    2026 United States House of Representatives elections in New Jersey: 1389476212
+    2026 United States House of Representatives elections in New Jersey: 1389668247
     2026 United States House of Representatives elections in New Mexico: 1388932333
     2026 United States House of Representatives elections in New York: 1389385051
     2026 United States House of Representatives elections in North Carolina: 1389465657
@@ -123,7 +123,7 @@ sources:
     2026 United States Senate election in Kansas: 1389378185
     2026 United States Senate election in Kentucky: 1389594184
     2026 United States Senate election in Louisiana: 1389595027
-    2026 United States Senate election in Maine: 1389595936
+    2026 United States Senate election in Maine: 1389714930
     2026 United States Senate election in Massachusetts: 1388183963
     2026 United States Senate election in Michigan: 1388601490
     2026 United States Senate election in Minnesota: 1389431036
@@ -139,18 +139,18 @@ sources:
     2026 United States Senate election in Rhode Island: 1389628589
     2026 United States Senate election in South Carolina: 1389620040
     2026 United States Senate election in South Dakota: 1389023626
-    2026 United States Senate election in Tennessee: 1389394228
-    2026 United States Senate election in Texas: 1389629901
+    2026 United States Senate election in Tennessee: 1389643169
+    2026 United States Senate election in Texas: 1389715335
     2026 United States Senate election in Virginia: 1389612440
-    2026 United States Senate election in West Virginia: 1388647213
+    2026 United States Senate election in West Virginia: 1389694205
     2026 United States Senate election in Wyoming: 1388647902
-    2026 United States Senate elections: 1389608079
+    2026 United States Senate elections: 1389692490
     2026 United States Senate special election in Florida: 1389602442
-    2026 United States Senate special election in Ohio: 1389447762
+    2026 United States Senate special election in Ohio: 1389692055
     2026 United States elections polling: 1389202049
-    2026 United States gubernatorial elections: 1389558045
+    2026 United States gubernatorial elections: 1389717084
     2026 Vermont gubernatorial election: 1389522511
-    2026 Wisconsin gubernatorial election: 1389590176
+    2026 Wisconsin gubernatorial election: 1389684528
     2026 Wyoming gubernatorial election: 1389591944
   files:
     fec-webl26:
