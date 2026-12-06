@@ -5819,7 +5819,7 @@ others:
         calls: 7/7
 provisional:
   basis: race calls so far (civicAPI's decision desk), not final results
-  asof: '2026-12-05T07:58:29Z'
+  asof: '2026-12-05T20:38:00Z'
   called: 485
   scoreboard:
     lite:
