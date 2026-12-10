@@ -2,7 +2,7 @@ forecast: 2026-11-03T091024Z.json
 forecast_generated: '2026-11-03T09:10:24Z'
 deadline: '2026-11-03T10:00:00Z'
 headline: deluxe
-resolved: 446
+resolved: 455
 open:
 - governor:NY
 - house:AK-AL
@@ -14,15 +14,6 @@ open:
 - house:MI-09
 - house:MN-06
 - house:NJ-07
-- house:NY-01
-- house:NY-02
-- house:NY-03
-- house:NY-04
-- house:NY-05
-- house:NY-06
-- house:NY-07
-- house:NY-08
-- house:NY-09
 - house:NY-10
 - house:NY-11
 - house:NY-12
@@ -46,38 +37,38 @@ open:
 - house:VT-AL
 - house:WA-03
 - house:WA-04
-open_count: 42
+open_count: 33
 scoreboard:
   lite:
-    n: 446
-    brier: 0.0506
-    log_loss: 0.1675
-    calls: 416/446
+    n: 455
+    brier: 0.0508
+    log_loss: 0.168
+    calls: 424/455
   classic:
-    n: 446
-    brier: 0.0457
-    log_loss: 0.1523
-    calls: 419/446
+    n: 455
+    brier: 0.0454
+    log_loss: 0.1513
+    calls: 428/455
   deluxe:
-    n: 446
-    brier: 0.0487
-    log_loss: 0.1903
-    calls: 419/446
+    n: 455
+    brier: 0.0477
+    log_loss: 0.1866
+    calls: 428/455
   ratings:
-    n: 446
-    brier: 0.0578
-    log_loss: 0.2473
-    calls: 413/446
+    n: 455
+    brier: 0.0567
+    log_loss: 0.2428
+    calls: 422/455
   lean-only:
-    n: 446
-    brier: 0.064
-    log_loss: 0.2108
-    calls: 406/446
+    n: 455
+    brier: 0.0638
+    log_loss: 0.2097
+    calls: 414/455
   coin-flip:
-    n: 446
+    n: 455
     brier: 0.25
     log_loss: 0.6931
-    calls: 182/446
+    calls: 184/455
 races:
 - id: governor:AK
   slug: governor/ak
@@ -3463,6 +3454,114 @@ races:
     classic: 0.9868
     deluxe: 0.9936
   called_right: true
+- id: house:NY-01
+  slug: house/ny-01
+  label: NY-01
+  winner: R
+  winner_name: Nick LaLota
+  margin: -1.31
+  p_winner: 0.9833
+  p_d_side:
+    lite: 0.6062
+    classic: 0.4486
+    deluxe: 0.0167
+  called_right: true
+- id: house:NY-02
+  slug: house/ny-02
+  label: NY-02
+  winner: R
+  winner_name: Andrew Garbarino
+  margin: -2.35
+  p_winner: 0.9959
+  p_d_side:
+    lite: 0.4524
+    classic: 0.2549
+    deluxe: 0.0041
+  called_right: true
+- id: house:NY-03
+  slug: house/ny-03
+  label: NY-03
+  winner: D
+  winner_name: Tom Suozzi
+  margin: 10.53
+  p_winner: 0.9778
+  p_d_side:
+    lite: 0.8836
+    classic: 0.9749
+    deluxe: 0.9778
+  called_right: true
+- id: house:NY-04
+  slug: house/ny-04
+  label: NY-04
+  winner: D
+  winner_name: Laura Gillen
+  margin: 19.3
+  p_winner: 0.9949
+  p_d_side:
+    lite: 0.9583
+    classic: 0.9963
+    deluxe: 0.9949
+  called_right: true
+- id: house:NY-05
+  slug: house/ny-05
+  label: NY-05
+  winner: D
+  winner_name: Gregory Meeks
+  margin: 62.64
+  p_winner: 1.0
+  p_d_side:
+    lite: 1.0
+    classic: 1.0
+    deluxe: 1.0
+  called_right: true
+- id: house:NY-06
+  slug: house/ny-06
+  label: NY-06
+  winner: D
+  winner_name: Grace Meng
+  margin: 38.88
+  p_winner: 0.9999
+  p_d_side:
+    lite: 0.9924
+    classic: 0.9992
+    deluxe: 0.9999
+  called_right: true
+- id: house:NY-07
+  slug: house/ny-07
+  label: NY-07
+  winner: D
+  winner_name: Claire Valdez
+  margin: 70.26
+  p_winner: 1.0
+  p_d_side:
+    lite: 1.0
+    classic: 1.0
+    deluxe: 1.0
+  called_right: true
+- id: house:NY-08
+  slug: house/ny-08
+  label: NY-08
+  winner: D
+  winner_name: Hakeem Jeffries
+  margin: 59.89
+  p_winner: 1.0
+  p_d_side:
+    lite: 1.0
+    classic: 1.0
+    deluxe: 1.0
+  called_right: true
+- id: house:NY-09
+  slug: house/ny-09
+  label: NY-09
+  winner: D
+  winner_name: Yvette Clarke
+  margin: 65.74
+  p_winner: 1.0
+  p_d_side:
+    lite: 0.9999
+    classic: 1.0
+    deluxe: 1.0
+  called_right: true
 - id: house:OH-01
   slug: house/oh-01
   label: OH-01
@@ -3708,7 +3807,7 @@ races:
   label: OR-01
   winner: D
   winner_name: Suzanne Bonamici
-  margin: 42.91
+  margin: 42.9
   p_winner: 1.0
   p_d_side:
     lite: 0.9999
@@ -3720,7 +3819,7 @@ races:
   label: OR-02
   winner: R
   winner_name: Cliff Bentz
-  margin: -22.9
+  margin: -22.91
   p_winner: 0.9996
   p_d_side:
     lite: 0.0271
@@ -3744,7 +3843,7 @@ races:
   label: OR-04
   winner: D
   winner_name: Val Hoyle
-  margin: 11.32
+  margin: 11.29
   p_winner: 0.9998
   p_d_side:
     lite: 0.9924
@@ -3756,7 +3855,7 @@ races:
   label: OR-05
   winner: D
   winner_name: Janelle Bynum
-  margin: 10.38
+  margin: 10.39
   p_winner: 0.9999
   p_d_side:
     lite: 0.9831
@@ -5441,112 +5540,112 @@ others:
   raters:
   - name: Cook
     source: The Cook Political Report
-    n: 446
+    n: 455
     theirs:
-      n: 446
-      brier: 0.0592
-      log_loss: 0.2213
-      calls: 397/420
+      n: 455
+      brier: 0.058
+      log_loss: 0.217
+      calls: 406/429
       tossups: 26
     ours:
-      n: 446
-      brier: 0.0487
-      log_loss: 0.1903
-      calls: 419/446
+      n: 455
+      brier: 0.0477
+      log_loss: 0.1866
+      calls: 428/455
     competitive:
-      n: 127
+      n: 130
       theirs:
-        n: 127
-        brier: 0.1922
-        log_loss: 0.6319
-        calls: 80/101
+        n: 130
+        brier: 0.1878
+        log_loss: 0.6177
+        calls: 83/104
         tossups: 26
       ours:
-        n: 127
-        brier: 0.1552
-        log_loss: 0.5553
-        calls: 102/127
+        n: 130
+        brier: 0.1516
+        log_loss: 0.5428
+        calls: 105/130
   - name: DDHQ
     source: Decision Desk HQ
-    n: 446
+    n: 455
     theirs:
-      n: 446
-      brier: 0.0604
-      log_loss: 0.218
-      calls: 403/430
+      n: 455
+      brier: 0.0593
+      log_loss: 0.2142
+      calls: 412/439
       tossups: 16
     ours:
-      n: 446
-      brier: 0.0487
-      log_loss: 0.1903
-      calls: 419/446
+      n: 455
+      brier: 0.0477
+      log_loss: 0.1866
+      calls: 428/455
     competitive:
-      n: 127
+      n: 130
       theirs:
-        n: 127
-        brier: 0.1967
-        log_loss: 0.6556
-        calls: 86/111
+        n: 130
+        brier: 0.1924
+        log_loss: 0.6422
+        calls: 89/114
         tossups: 16
       ours:
-        n: 127
-        brier: 0.1552
-        log_loss: 0.5553
-        calls: 102/127
+        n: 130
+        brier: 0.1516
+        log_loss: 0.5428
+        calls: 105/130
   - name: Inside Elections
     source: Inside Elections
-    n: 446
+    n: 455
     theirs:
-      n: 446
-      brier: 0.0637
-      log_loss: 0.2791
-      calls: 403/430
+      n: 455
+      brier: 0.0628
+      log_loss: 0.2748
+      calls: 412/439
       tossups: 16
     ours:
-      n: 446
-      brier: 0.0487
-      log_loss: 0.1903
-      calls: 419/446
+      n: 455
+      brier: 0.0477
+      log_loss: 0.1866
+      calls: 428/455
     competitive:
-      n: 127
+      n: 130
       theirs:
-        n: 127
-        brier: 0.2081
-        log_loss: 0.8348
-        calls: 86/111
+        n: 130
+        brier: 0.2043
+        log_loss: 0.8199
+        calls: 89/114
         tossups: 16
       ours:
-        n: 127
-        brier: 0.1552
-        log_loss: 0.5553
-        calls: 102/127
+        n: 130
+        brier: 0.1516
+        log_loss: 0.5428
+        calls: 105/130
   - name: Sabato
     source: Sabato's Crystal Ball
-    n: 446
+    n: 455
     theirs:
-      n: 446
-      brier: 0.0518
-      log_loss: 0.2262
-      calls: 419/446
+      n: 455
+      brier: 0.0509
+      log_loss: 0.2222
+      calls: 428/455
       tossups: 0
     ours:
-      n: 446
-      brier: 0.0487
-      log_loss: 0.1903
-      calls: 419/446
+      n: 455
+      brier: 0.0477
+      log_loss: 0.1866
+      calls: 428/455
     competitive:
-      n: 127
+      n: 130
       theirs:
-        n: 127
-        brier: 0.1663
-        log_loss: 0.6489
-        calls: 102/127
+        n: 130
+        brier: 0.1626
+        log_loss: 0.6356
+        calls: 105/130
         tossups: 0
       ours:
-        n: 127
-        brier: 0.1552
-        log_loss: 0.5553
-        calls: 102/127
+        n: 130
+        brier: 0.1516
+        log_loss: 0.5428
+        calls: 105/130
   - name: Silver Bulletin
     source: Silver Bulletin
     n: 185
@@ -5819,7 +5918,7 @@ others:
         calls: 7/7
 provisional:
   basis: race calls so far (civicAPI's decision desk), not final results
-  asof: '2026-12-09T11:35:20Z'
+  asof: '2026-12-10T03:14:44Z'
   called: 485
   scoreboard:
     lite:

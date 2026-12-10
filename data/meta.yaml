@@ -1,8 +1,8 @@
-generated: '2026-12-10T03:13:56Z'
+generated: '2026-12-10T22:56:26Z'
 generator: python3 -m midterms build
 asof: '2026-12-10'
 election_day: '2026-11-03'
-sources_digest: e42a3d14b8119216
+sources_digest: ac1d99ad33f5bb25
 counts:
   house_races: 435
   senate_races: 35
@@ -27,14 +27,14 @@ counts:
 sources:
   wikipedia_revisions:
     2026 Alabama gubernatorial election: 1389986293
-    2026 Alaska gubernatorial election: 1389814171
-    2026 Arizona gubernatorial election: 1390462545
+    2026 Alaska gubernatorial election: 1390751928
+    2026 Arizona gubernatorial election: 1390647135
     2026 Arkansas gubernatorial election: 1389413735
-    2026 California gubernatorial election: 1390559099
-    2026 Colorado gubernatorial election: 1390577088
+    2026 California gubernatorial election: 1390761069
+    2026 Colorado gubernatorial election: 1390622511
     2026 Connecticut gubernatorial election: 1389792077
     2026 Florida gubernatorial election: 1390495772
-    2026 Georgia gubernatorial election: 1390184129
+    2026 Georgia gubernatorial election: 1390746491
     2026 Hawaii gubernatorial election: 1389859869
     2026 Idaho gubernatorial election: 1389326483
     2026 Illinois gubernatorial election: 1389791577
@@ -52,37 +52,37 @@ sources:
     2026 New York gubernatorial election: 1390388393
     2026 Ohio gubernatorial election: 1390532957
     2026 Oklahoma gubernatorial election: 1389543712
-    2026 Oregon gubernatorial election: 1389465233
+    2026 Oregon gubernatorial election: 1390778160
     2026 Pennsylvania gubernatorial election: 1390345258
     2026 Rhode Island gubernatorial election: 1389632050
     2026 South Carolina gubernatorial election: 1390496367
     2026 South Dakota gubernatorial election: 1389518386
-    2026 Tennessee gubernatorial election: 1390492574
-    2026 Texas gubernatorial election: 1390322786
+    2026 Tennessee gubernatorial election: 1390660562
+    2026 Texas gubernatorial election: 1390723067
     2026 United States House of Representatives election in Alaska: 1390399234
     2026 United States House of Representatives election in Delaware: 1389901945
     2026 United States House of Representatives election in North Dakota: 1389092564
     2026 United States House of Representatives election in South Dakota: 1388921091
     2026 United States House of Representatives election in Vermont: 1388859948
     2026 United States House of Representatives election in Wyoming: 1389092741
-    2026 United States House of Representatives elections: 1390589113
+    2026 United States House of Representatives elections: 1390779967
     2026 United States House of Representatives elections in Alabama: 1390357572
     2026 United States House of Representatives elections in Arizona: 1390333081
     2026 United States House of Representatives elections in Arkansas: 1390052927
-    2026 United States House of Representatives elections in California (districts 1–26): 1390333265
+    2026 United States House of Representatives elections in California (districts 1–26): 1390634481
     2026 United States House of Representatives elections in California (districts 27–52): 1390333400
-    2026 United States House of Representatives elections in Colorado: 1390381056
+    2026 United States House of Representatives elections in Colorado: 1390770396
     2026 United States House of Representatives elections in Connecticut: 1389561739
     2026 United States House of Representatives elections in Florida: 1390334419
     2026 United States House of Representatives elections in Georgia: 1390223432
     2026 United States House of Representatives elections in Hawaii: 1390116108
     2026 United States House of Representatives elections in Idaho: 1388667301
     2026 United States House of Representatives elections in Illinois: 1390502791
-    2026 United States House of Representatives elections in Indiana: 1389252319
+    2026 United States House of Representatives elections in Indiana: 1390758075
     2026 United States House of Representatives elections in Iowa: 1390399506
-    2026 United States House of Representatives elections in Kansas: 1389378080
+    2026 United States House of Representatives elections in Kansas: 1390755612
     2026 United States House of Representatives elections in Kentucky: 1390485587
-    2026 United States House of Representatives elections in Louisiana: 1390499501
+    2026 United States House of Representatives elections in Louisiana: 1390762419
     2026 United States House of Representatives elections in Maine: 1389533276
     2026 United States House of Representatives elections in Maryland: 1389460902
     2026 United States House of Representatives elections in Massachusetts: 1388688786
@@ -90,17 +90,17 @@ sources:
     2026 United States House of Representatives elections in Minnesota: 1390589564
     2026 United States House of Representatives elections in Mississippi: 1389930593
     2026 United States House of Representatives elections in Missouri: 1390399914
-    2026 United States House of Representatives elections in Montana: 1390428946
+    2026 United States House of Representatives elections in Montana: 1390594628
     2026 United States House of Representatives elections in Nebraska: 1388709918
     2026 United States House of Representatives elections in Nevada: 1388723071
     2026 United States House of Representatives elections in New Hampshire: 1389282607
     2026 United States House of Representatives elections in New Jersey: 1389668247
     2026 United States House of Representatives elections in New Mexico: 1388932333
-    2026 United States House of Representatives elections in New York: 1390269949
+    2026 United States House of Representatives elections in New York: 1390781233
     2026 United States House of Representatives elections in North Carolina: 1390568464
     2026 United States House of Representatives elections in Ohio: 1390524134
     2026 United States House of Representatives elections in Oklahoma: 1388942379
-    2026 United States House of Representatives elections in Oregon: 1389474479
+    2026 United States House of Representatives elections in Oregon: 1390769475
     2026 United States House of Representatives elections in Pennsylvania: 1390332846
     2026 United States House of Representatives elections in Rhode Island: 1388872748
     2026 United States House of Representatives elections in South Carolina: 1388854450
@@ -113,42 +113,42 @@ sources:
     2026 United States House of Representatives elections in Wisconsin: 1390017821
     2026 United States Senate election in Alabama: 1389986349
     2026 United States Senate election in Alaska: 1390464944
-    2026 United States Senate election in Arkansas: 1390288449
+    2026 United States Senate election in Arkansas: 1390622790
     2026 United States Senate election in Colorado: 1390508136
     2026 United States Senate election in Delaware: 1389826634
-    2026 United States Senate election in Georgia: 1390514594
-    2026 United States Senate election in Idaho: 1389174022
+    2026 United States Senate election in Georgia: 1390732179
+    2026 United States Senate election in Idaho: 1390621746
     2026 United States Senate election in Illinois: 1390424758
-    2026 United States Senate election in Iowa: 1390441627
+    2026 United States Senate election in Iowa: 1390677187
     2026 United States Senate election in Kansas: 1390093218
-    2026 United States Senate election in Kentucky: 1390482198
+    2026 United States Senate election in Kentucky: 1390620041
     2026 United States Senate election in Louisiana: 1389788861
     2026 United States Senate election in Maine: 1390587460
-    2026 United States Senate election in Massachusetts: 1388183963
-    2026 United States Senate election in Michigan: 1390093186
-    2026 United States Senate election in Minnesota: 1389834692
+    2026 United States Senate election in Massachusetts: 1390628120
+    2026 United States Senate election in Michigan: 1390720125
+    2026 United States Senate election in Minnesota: 1390691316
     2026 United States Senate election in Mississippi: 1390306505
-    2026 United States Senate election in Montana: 1390057529
+    2026 United States Senate election in Montana: 1390628055
     2026 United States Senate election in Nebraska: 1389145858
     2026 United States Senate election in New Hampshire: 1389546837
     2026 United States Senate election in New Jersey: 1390306938
     2026 United States Senate election in New Mexico: 1390140224
-    2026 United States Senate election in North Carolina: 1390554094
-    2026 United States Senate election in Oklahoma: 1389801307
-    2026 United States Senate election in Oregon: 1390322910
+    2026 United States Senate election in North Carolina: 1390767823
+    2026 United States Senate election in Oklahoma: 1390622364
+    2026 United States Senate election in Oregon: 1390779829
     2026 United States Senate election in Rhode Island: 1389628589
-    2026 United States Senate election in South Carolina: 1390521895
+    2026 United States Senate election in South Carolina: 1390592933
     2026 United States Senate election in South Dakota: 1390548553
-    2026 United States Senate election in Tennessee: 1390346659
-    2026 United States Senate election in Texas: 1390586621
+    2026 United States Senate election in Tennessee: 1390623491
+    2026 United States Senate election in Texas: 1390727861
     2026 United States Senate election in Virginia: 1389947029
     2026 United States Senate election in West Virginia: 1390538367
     2026 United States Senate election in Wyoming: 1389829341
-    2026 United States Senate elections: 1390508903
+    2026 United States Senate elections: 1390619278
     2026 United States Senate special election in Florida: 1390350543
     2026 United States Senate special election in Ohio: 1390408309
     2026 United States elections polling: 1389202049
-    2026 United States gubernatorial elections: 1390506453
+    2026 United States gubernatorial elections: 1390667219
     2026 Vermont gubernatorial election: 1389522511
     2026 Wisconsin gubernatorial election: 1390030448
     2026 Wyoming gubernatorial election: 1389591944
