@@ -2,7 +2,7 @@ forecast: 2026-11-03T091024Z.json
 forecast_generated: '2026-11-03T09:10:24Z'
 deadline: '2026-11-03T10:00:00Z'
 headline: deluxe
-resolved: 472
+resolved: 473
 open:
 - house:AK-AL
 - house:CA-24
@@ -12,7 +12,6 @@ open:
 - house:MI-02
 - house:MI-09
 - house:MN-06
-- house:NJ-07
 - house:NY-14
 - house:PA-15
 - house:SC-04
@@ -20,38 +19,38 @@ open:
 - house:VT-AL
 - house:WA-03
 - house:WA-04
-open_count: 16
+open_count: 15
 scoreboard:
   lite:
-    n: 472
+    n: 473
     brier: 0.0498
-    log_loss: 0.1649
-    calls: 441/472
+    log_loss: 0.1652
+    calls: 442/473
   classic:
-    n: 472
-    brier: 0.044
+    n: 473
+    brier: 0.0439
     log_loss: 0.147
-    calls: 445/472
+    calls: 446/473
   deluxe:
-    n: 472
+    n: 473
     brier: 0.0461
-    log_loss: 0.1809
-    calls: 445/472
+    log_loss: 0.1807
+    calls: 446/473
   ratings:
-    n: 472
+    n: 473
     brier: 0.0552
     log_loss: 0.2359
-    calls: 438/472
+    calls: 439/473
   lean-only:
-    n: 472
-    brier: 0.0615
-    log_loss: 0.2028
-    calls: 431/472
+    n: 473
+    brier: 0.0614
+    log_loss: 0.2026
+    calls: 432/473
   coin-flip:
-    n: 472
+    n: 473
     brier: 0.25
     log_loss: 0.6931
-    calls: 188/472
+    calls: 188/473
 races:
 - id: governor:AK
   slug: governor/ak
@@ -3317,6 +3316,18 @@ races:
     classic: 0.9985
     deluxe: 0.9998
   called_right: true
+- id: house:NJ-07
+  slug: house/nj-07
+  label: NJ-07
+  winner: D
+  winner_name: Rebecca Bennett
+  margin: 16.97
+  p_winner: 0.8855
+  p_d_side:
+    lite: 0.729
+    classic: 0.8778
+    deluxe: 0.8855
+  called_right: true
 - id: house:NJ-09
   slug: house/nj-09
   label: NJ-09
@@ -5727,139 +5738,139 @@ others:
   raters:
   - name: Cook
     source: The Cook Political Report
-    n: 472
+    n: 473
     theirs:
-      n: 472
+      n: 473
       brier: 0.0565
-      log_loss: 0.2111
-      calls: 422/445
+      log_loss: 0.211
+      calls: 423/446
       tossups: 27
     ours:
-      n: 472
+      n: 473
       brier: 0.0461
-      log_loss: 0.1809
-      calls: 445/472
+      log_loss: 0.1807
+      calls: 446/473
     competitive:
-      n: 134
+      n: 135
       theirs:
-        n: 134
-        brier: 0.1842
-        log_loss: 0.6059
-        calls: 86/107
+        n: 135
+        brier: 0.183
+        log_loss: 0.6027
+        calls: 87/108
         tossups: 27
       ours:
-        n: 134
-        brier: 0.1476
-        log_loss: 0.5299
-        calls: 109/134
+        n: 135
+        brier: 0.1466
+        log_loss: 0.5269
+        calls: 110/135
   - name: DDHQ
     source: Decision Desk HQ
-    n: 472
+    n: 473
     theirs:
-      n: 472
-      brier: 0.0572
-      log_loss: 0.2071
-      calls: 429/456
+      n: 473
+      brier: 0.0571
+      log_loss: 0.2067
+      calls: 430/457
       tossups: 16
     ours:
-      n: 472
+      n: 473
       brier: 0.0461
-      log_loss: 0.1809
-      calls: 445/472
+      log_loss: 0.1807
+      calls: 446/473
     competitive:
-      n: 134
+      n: 135
       theirs:
-        n: 134
-        brier: 0.1868
-        log_loss: 0.6248
-        calls: 93/118
+        n: 135
+        brier: 0.1854
+        log_loss: 0.6204
+        calls: 94/119
         tossups: 16
       ours:
-        n: 134
-        brier: 0.1476
-        log_loss: 0.5299
-        calls: 109/134
+        n: 135
+        brier: 0.1466
+        log_loss: 0.5269
+        calls: 110/135
   - name: Inside Elections
     source: Inside Elections
-    n: 472
+    n: 473
     theirs:
-      n: 472
-      brier: 0.0611
-      log_loss: 0.2668
-      calls: 428/455
+      n: 473
+      brier: 0.0612
+      log_loss: 0.2671
+      calls: 429/456
       tossups: 17
     ours:
-      n: 472
+      n: 473
       brier: 0.0461
-      log_loss: 0.1809
-      calls: 445/472
+      log_loss: 0.1807
+      calls: 446/473
     competitive:
-      n: 134
+      n: 135
       theirs:
-        n: 134
-        brier: 0.2003
-        log_loss: 0.8021
-        calls: 92/117
+        n: 135
+        brier: 0.1996
+        log_loss: 0.7991
+        calls: 93/118
         tossups: 17
       ours:
-        n: 134
-        brier: 0.1476
-        log_loss: 0.5299
-        calls: 109/134
+        n: 135
+        brier: 0.1466
+        log_loss: 0.5269
+        calls: 110/135
   - name: Sabato
     source: Sabato's Crystal Ball
-    n: 472
+    n: 473
     theirs:
-      n: 472
-      brier: 0.0506
-      log_loss: 0.2185
-      calls: 444/472
+      n: 473
+      brier: 0.0505
+      log_loss: 0.2184
+      calls: 445/473
       tossups: 0
     ours:
-      n: 472
+      n: 473
       brier: 0.0461
-      log_loss: 0.1809
-      calls: 445/472
+      log_loss: 0.1807
+      calls: 446/473
     competitive:
-      n: 134
+      n: 135
       theirs:
-        n: 134
-        brier: 0.1632
-        log_loss: 0.6318
-        calls: 108/134
+        n: 135
+        brier: 0.1622
+        log_loss: 0.6284
+        calls: 109/135
         tossups: 0
       ours:
-        n: 134
-        brier: 0.1476
-        log_loss: 0.5299
-        calls: 109/134
+        n: 135
+        brier: 0.1466
+        log_loss: 0.5269
+        calls: 110/135
   - name: Silver Bulletin
     source: Silver Bulletin
-    n: 186
+    n: 187
     theirs:
-      n: 186
-      brier: 0.0535
-      log_loss: 0.2202
-      calls: 168/176
+      n: 187
+      brier: 0.0532
+      log_loss: 0.2192
+      calls: 169/177
       tossups: 10
     ours:
-      n: 186
-      brier: 0.0491
-      log_loss: 0.1592
-      calls: 175/186
+      n: 187
+      brier: 0.0489
+      log_loss: 0.159
+      calls: 176/187
     competitive:
-      n: 68
+      n: 69
       theirs:
-        n: 68
-        brier: 0.1463
-        log_loss: 0.6008
-        calls: 50/58
+        n: 69
+        brier: 0.1442
+        log_loss: 0.5924
+        calls: 51/59
         tossups: 10
       ours:
-        n: 68
-        brier: 0.1343
-        log_loss: 0.4342
-        calls: 57/68
+        n: 69
+        brier: 0.1325
+        log_loss: 0.4297
+        calls: 58/69
   - name: The Economist
     source: The Economist
     n: 149
@@ -6105,7 +6116,7 @@ others:
         calls: 7/7
 provisional:
   basis: race calls so far (civicAPI's decision desk), not final results
-  asof: '2026-12-10T22:57:31Z'
+  asof: '2026-12-11T15:17:09Z'
   called: 485
   scoreboard:
     lite:
