@@ -1,10 +1,10 @@
 id,chamber,state,label,incumbent,inc_party,inc_running,first_elected,d_cand,d_side,r_cand,r_side,others,fixed,lean,pres24_margin,pres20_margin,lean_basis,notes,source
 senate:AL,senate,AL,Alabama,,,no,,Everett Wess,D,Barry Moore,R,,,-29.63,-30.88,-25.82,state,,wikipedia:2026 United States Senate election in Alabama@1391118153
-senate:AK,senate,AK,Alaska,,R,yes,,Mary Peltola,D,Dan S. Sullivan,R,Gerald L. Heikes (R); Daniel J. Sullivan Jr. (NO PARTY LIS),,-12.91,-13.69,-10.52,state,,wikipedia:2026 United States Senate election in Alaska@1391148765
+senate:AK,senate,AK,Alaska,,R,yes,,Mary Peltola,D,Dan S. Sullivan,R,Gerald L. Heikes (R); Daniel J. Sullivan Jr. (NO PARTY LIS),,-12.91,-13.69,-10.52,state,,wikipedia:2026 United States Senate election in Alaska@1391348138
 senate:AR,senate,AR,Arkansas,,R,yes,,Hallie Shoffner,D,Tom Cotton,R,Jeff Wadlin (L),,-30.62,-31.34,-28.42,state,,wikipedia:2026 United States Senate election in Arkansas@1391118287
-senate:CO,senate,CO,Colorado,,D,yes,,John Hickenlooper,D,Mark Baisley,R,Bob Chew (FWD); Blake Huber (L); Adam Withrow (UNITY); Christopher Baum (APPROVAL VOT),,11.93,11.29,13.88,state,,wikipedia:2026 United States Senate election in Colorado@1391180618
+senate:CO,senate,CO,Colorado,,D,yes,,John Hickenlooper,D,Mark Baisley,R,Bob Chew (FWD); Blake Huber (L); Adam Withrow (UNITY); Christopher Baum (APPROVAL VOT),,11.93,11.29,13.88,state,,wikipedia:2026 United States Senate election in Colorado@1391354728
 senate:DE,senate,DE,Delaware,,D,yes,,Chris Coons,D,Michael Katz,R,,,16.02,14.96,19.25,state,,wikipedia:2026 United States Senate election in Delaware@1389826634
-senate:GA,senate,GA,Georgia,,D,yes,,Jon Ossoff,D,Mike Collins,R,Cassandra Easton (IND); Elbert Arthur Bartell (IND); Christina Clement (IND),,-1.61,-2.21,0.24,state,,wikipedia:2026 United States Senate election in Georgia@1391135989
+senate:GA,senate,GA,Georgia,,D,yes,,Jon Ossoff,D,Mike Collins,R,,,-1.61,-2.21,0.24,state,,wikipedia:2026 United States Senate election in Georgia@1391305300
 senate:ID,senate,ID,Idaho,,R,yes,,Todd Achilles,IND,Jim Risch,R,Natalie Fleming (IND); Matt Loesby (L),,-36.09,-37.52,-31.75,state,D-side is Todd Achilles (IND),wikipedia:2026 United States Senate election in Idaho@1391118945
 senate:IL,senate,IL,Illinois,,,no,,Juliana Stratton,D,Don Tracy,R,Whitfield Harrington Jr. (AMERICAN CEN),,12.67,11.14,17.32,state,,wikipedia:2026 United States Senate election in Illinois@1391215244
 senate:IA,senate,IA,Iowa,,,no,,Josh Turek,D,Ashley Hinson,R,Thomas Laehn (L),,-12.19,-13.45,-8.37,state,,wikipedia:2026 United States Senate election in Iowa@1391188481
@@ -31,6 +31,6 @@ senate:TN,senate,TN,Tennessee,,R,yes,,Marquita Bradshaw,D,Bill Hagerty,R,"Robert
 senate:TX,senate,TX,Texas,,,no,,James Talarico,D,Ken Paxton,R,Ted Brown (L),,-11.83,-13.88,-5.66,state,,wikipedia:2026 United States Senate election in Texas@1391189468
 senate:VA,senate,VA,Virginia,,D,yes,,Mark Warner,D,Bert Mizusawa,R,,,7.1,5.9,10.73,state,,wikipedia:2026 United States Senate election in Virginia@1391169225
 senate:WV,senate,WV,West Virginia,,R,yes,,Rachel Fetty Anderson,D,Shelley Moore Capito,R,S. Marshall Wilson (C),,-41.92,-42.69,-39.6,state,,wikipedia:2026 United States Senate election in West Virginia@1391121166
-senate:WY,senate,WY,Wyoming,,,no,,James Byrd,D,Harriet Hageman,R,,,-46.47,-46.96,-44.96,state,,wikipedia:2026 United States Senate election in Wyoming@1391121271
+senate:WY,senate,WY,Wyoming,,,no,,James Byrd,D,Harriet Hageman,R,,,-46.47,-46.96,-44.96,state,,wikipedia:2026 United States Senate election in Wyoming@1391258753
 senate:OH-special,senate,OH,Ohio (special),,R,yes,,Sherrod Brown,D,Jon Husted,R,Bill Redpath (L); Greg Levy (IND),,-10.53,-11.31,-8.15,state,,wikipedia:2026 United States Senate special election in Ohio@1391160544
 senate:FL-special,senate,FL,Florida (special),,R,yes,,Angie Nixon,D,Ashley Moody,R,Neil J. Gillespie (IND),,-10.77,-13.22,-3.39,state,,wikipedia:2026 United States Senate special election in Florida@1391215652
