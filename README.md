@@ -197,6 +197,10 @@ the pre-commit gate. The first `make pull` downloads ~150 MB (most of it
 block-level election data for the redrawn states); later pulls refresh
 only what changes.
 
+## Community
+
+Questions and ideas are welcome in this project's thread in [The Abyss](https://discord.gg/TGh8Ww2acj), my Discord server for cybersecurity, geopolitics, elections and privacy.
+
 ## Licensing
 
 Code: [MIT](LICENSE). Derived data in `data/`: **CC BY-SA 4.0**, because it
