@@ -1,51 +1,51 @@
 id,chamber,state,label,incumbent,inc_party,inc_running,first_elected,d_cand,d_side,r_cand,r_side,others,fixed,lean,pres24_margin,pres20_margin,lean_basis,notes,source
-house:AK-AL,house,AK,AK-AL,,R,yes,2024,Bill Hill,IND,Nick Begich III,R,"Eric Hafner (D); James C. ""Jim"" McDermott (L)",,-12.91,,,2024+2020,,wikipedia:2026 United States House of Representatives election in Alaska@1390399234
-house:AL-01,house,AL,AL-01,,,no,,Clyde Jones,D,Jerry Carl,R,,,-34.88,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Alabama@1391357679
-house:AL-02,house,AL,AL-02,,D,yes,2024,Shomari Figures,D,Rhett Marques,R,,,-13.04,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Alabama@1391357679
-house:AL-03,house,AL,AL-03,,R,yes,2002,Lee McInnis,D,Mike Rogers,R,,,-45.67,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Alabama@1391357679
-house:AL-04,house,AL,AL-04,,R,yes,1996,Amanda Pusczek,D,Robert Aderholt,R,,,-65.88,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Alabama@1391357679
-house:AL-05,house,AL,AL-05,,R,yes,2022,Andrew Sneed,D,Dale Strong,R,,,-29.02,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Alabama@1391357679
-house:AL-06,house,AL,AL-06,,R,yes,2014,Maurice Mercer,D,Gary Palmer,R,,,-34.58,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Alabama@1391357679
-house:AL-07,house,AL,AL-07,,D,yes,2010,Terri Sewell,D,Ammie Akin,R,,,19.27,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Alabama@1391357679
+house:AK-AL,house,AK,AK-AL,,R,yes,2024,Bill Hill,IND,Nick Begich III,R,"Eric Hafner (D); James C. ""Jim"" McDermott (L)",,-12.91,,,2024+2020,,wikipedia:2026 United States House of Representatives election in Alaska@1391582977
+house:AL-01,house,AL,AL-01,,,no,,Clyde Jones,D,Jerry Carl,R,,,-34.88,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Alabama@1391543475
+house:AL-02,house,AL,AL-02,,D,yes,2024,Shomari Figures,D,Rhett Marques,R,,,-13.04,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Alabama@1391543475
+house:AL-03,house,AL,AL-03,,R,yes,2002,Lee McInnis,D,Mike Rogers,R,,,-45.67,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Alabama@1391543475
+house:AL-04,house,AL,AL-04,,R,yes,1996,Amanda Pusczek,D,Robert Aderholt,R,,,-65.88,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Alabama@1391543475
+house:AL-05,house,AL,AL-05,,R,yes,2022,Andrew Sneed,D,Dale Strong,R,,,-29.02,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Alabama@1391543475
+house:AL-06,house,AL,AL-06,,R,yes,2014,Maurice Mercer,D,Gary Palmer,R,,,-34.58,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Alabama@1391543475
+house:AL-07,house,AL,AL-07,,D,yes,2010,Terri Sewell,D,Ammie Akin,R,,,19.27,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Alabama@1391543475
 house:AR-01,house,AR,AR-01,,R,yes,2010,Terri Yarbrough,D,Rick Crawford,R,Steve Parsons (L),,-45.18,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arkansas@1390052927
 house:AR-02,house,AR,AR-02,,R,yes,2014,Chris Jones,D,French Hill,R,,,-15.32,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arkansas@1390052927
 house:AR-03,house,AR,AR-03,,R,yes,2010,Robb Ryerse,D,Steve Womack,R,Bobby Wilson (L),,-25.24,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arkansas@1390052927
 house:AR-04,house,AR,AR-04,,R,yes,2014,James Russell,D,Bruce Westerman,R,,,-39.57,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arkansas@1390052927
-house:AZ-01,house,AZ,AZ-01,,,no,,Amish Shah,D,Jay Feely,R,Monica Alponte (L),,-1.99,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arizona@1390333081
-house:AZ-02,house,AZ,AZ-02,,R,yes,2022,Jonathan Nez,D,Eli Crane,R,Curtis Goodwin (L),,-13.35,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arizona@1390333081
-house:AZ-03,house,AZ,AZ-03,,D,yes,2024,Yassamin Ansari,D,Jacob Parkman,R,Alan Aversa (NO LABELS); David Redkey (G),,43.09,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arizona@1390333081
-house:AZ-04,house,AZ,AZ-04,,D,yes,2018,Greg Stanton,D,Zuhdi Jasser,R,Tisha Benoit (NO LABELS),,7.69,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arizona@1390333081
-house:AZ-05,house,AZ,AZ-05,,,no,,Elizabeth Lee,D,Mark Lamb,R,,,-19.31,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arizona@1390333081
-house:AZ-06,house,AZ,AZ-06,,R,yes,2022,JoAnna Mendoza,D,Juan Ciscomani,R,Jereme Peters (L); Gary Swing (G),,-0.56,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arizona@1390333081
-house:AZ-07,house,AZ,AZ-07,,D,yes,2025,Adelita Grijalva,D,Daniel Butierez,R,,,25.1,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arizona@1390333081
-house:AZ-08,house,AZ,AZ-08,,R,yes,2024,Bernadette Greene-Placentia,D,Abraham Hamadeh,R,,,-15.8,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arizona@1390333081
-house:AZ-09,house,AZ,AZ-09,,R,yes,2010,Danielle Sterbinsky,D,Paul Gosar,R,,,-30.05,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arizona@1390333081
-house:CA-01,house,CA,CA-01,,R,yes,2026,Mike McGuire,D,James Gallagher,R,,,14.04,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-02,house,CA,CA-02,,D,yes,2012,Jared Huffman,D,Robin Littau,R,,,26.35,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-03,house,CA,CA-03,,D,yes,2012,Ami Bera,D,Robb Tucker,R,,,11.46,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-04,house,CA,CA-04,,D,yes,1998,Eric Jones,D,,R,Mike Thompson (D),D,16.6,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-05,house,CA,CA-05,,R,yes,2008,Michael Masuda,D,Tom McClintock,R,,,-19.65,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-06,house,CA,CA-06,,IND,yes,2022,Richard Pan,D,Kevin Kiley,IND,,,9.73,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-07,house,CA,CA-07,,D,yes,2005,Doris Matsui,D,,R,Mai Vang (D),D,14.95,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-08,house,CA,CA-08,,D,yes,2009,John Garamendi,D,Rudy Recile,R,,,37.26,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-09,house,CA,CA-09,,D,yes,2018,Josh Harder,D,John McBride,R,,,15.53,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-10,house,CA,CA-10,,D,yes,2014,Mark DeSaulnier,D,Jeff Frese,R,,,35.88,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-11,house,CA,CA-11,,,no,,Scott Wiener,D,,R,Connie Chan (D),D,71.97,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-12,house,CA,CA-12,,D,yes,2024,Lateefah Simon,D,,R,Jamie Joyce (D),D,78.83,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-13,house,CA,CA-13,,D,yes,2024,Adam Gray,D,Kevin Lincoln,R,,,4.81,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-14,house,CA,CA-14,,D,yes,2026,Aisha Wahab,D,,R,Melissa Hernandez (D),D,38.75,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-15,house,CA,CA-15,,D,yes,2022,Kevin Mullin,D,Charles Hoelter,R,,,51.83,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-16,house,CA,CA-16,,D,yes,2024,Sam Liccardo,D,Peter Sundin Soulé,R,,,50.89,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-17,house,CA,CA-17,,D,yes,2016,Ro Khanna,D,Ritesh Tandon,R,,,42.85,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-18,house,CA,CA-18,,D,yes,1994,Zoe Lofgren,D,Shane Lewis,R,,,32.93,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-19,house,CA,CA-19,,D,yes,2016,Jimmy Panetta,D,Peter Verbica,R,,,36.86,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-20,house,CA,CA-20,,R,yes,2024,Sandra Van Scotter,D,Vince Fong,R,,,-31.44,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-21,house,CA,CA-21,,D,yes,2004,Jim Costa,D,Kyle Kirkland,R,,,9.99,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-22,house,CA,CA-22,,R,yes,2012,Randy Villegas,D,David Valadao,R,,,2.92,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-23,house,CA,CA-23,,R,yes,2020,Tessa Lynn Hodge,D,Jay Obernolte,R,,,-18.04,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-24,house,CA,CA-24,,,no,,Salud Carbajal,D,Bob Smith,R,,,26.72,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-25,house,CA,CA-25,,D,yes,2012,Raul Ruiz,D,Joe Males,R,,,8.63,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
-house:CA-26,house,CA,CA-26,,,no,,Jacqui Irwin,D,Sam Gallucci,R,,,17.49,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391423947
+house:AZ-01,house,AZ,AZ-01,,,no,,Amish Shah,D,Jay Feely,R,Monica Alponte (L),,-1.99,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arizona@1391599245
+house:AZ-02,house,AZ,AZ-02,,R,yes,2022,Jonathan Nez,D,Eli Crane,R,Curtis Goodwin (L),,-13.35,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arizona@1391599245
+house:AZ-03,house,AZ,AZ-03,,D,yes,2024,Yassamin Ansari,D,Jacob Parkman,R,Alan Aversa (NO LABELS); David Redkey (G),,43.09,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arizona@1391599245
+house:AZ-04,house,AZ,AZ-04,,D,yes,2018,Greg Stanton,D,Zuhdi Jasser,R,Tisha Benoit (NO LABELS),,7.69,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arizona@1391599245
+house:AZ-05,house,AZ,AZ-05,,,no,,Elizabeth Lee,D,Mark Lamb,R,,,-19.31,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arizona@1391599245
+house:AZ-06,house,AZ,AZ-06,,R,yes,2022,JoAnna Mendoza,D,Juan Ciscomani,R,Jereme Peters (L); Gary Swing (G),,-0.56,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arizona@1391599245
+house:AZ-07,house,AZ,AZ-07,,D,yes,2025,Adelita Grijalva,D,Daniel Butierez,R,,,25.1,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arizona@1391599245
+house:AZ-08,house,AZ,AZ-08,,R,yes,2024,Bernadette Greene-Placentia,D,Abraham Hamadeh,R,,,-15.8,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arizona@1391599245
+house:AZ-09,house,AZ,AZ-09,,R,yes,2010,Danielle Sterbinsky,D,Paul Gosar,R,,,-30.05,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Arizona@1391599245
+house:CA-01,house,CA,CA-01,,R,yes,2026,Mike McGuire,D,James Gallagher,R,,,14.04,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-02,house,CA,CA-02,,D,yes,2012,Jared Huffman,D,Robin Littau,R,,,26.35,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-03,house,CA,CA-03,,D,yes,2012,Ami Bera,D,Robb Tucker,R,,,11.46,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-04,house,CA,CA-04,,D,yes,1998,Eric Jones,D,,R,Mike Thompson (D),D,16.6,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-05,house,CA,CA-05,,R,yes,2008,Michael Masuda,D,Tom McClintock,R,,,-19.65,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-06,house,CA,CA-06,,IND,yes,2022,Richard Pan,D,Kevin Kiley,IND,,,9.73,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-07,house,CA,CA-07,,D,yes,2005,Doris Matsui,D,,R,Mai Vang (D),D,14.95,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-08,house,CA,CA-08,,D,yes,2009,John Garamendi,D,Rudy Recile,R,,,37.26,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-09,house,CA,CA-09,,D,yes,2018,Josh Harder,D,John McBride,R,,,15.53,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-10,house,CA,CA-10,,D,yes,2014,Mark DeSaulnier,D,Jeff Frese,R,,,35.88,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-11,house,CA,CA-11,,,no,,Scott Wiener,D,,R,Connie Chan (D),D,71.97,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-12,house,CA,CA-12,,D,yes,2024,Lateefah Simon,D,,R,Jamie Joyce (D),D,78.83,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-13,house,CA,CA-13,,D,yes,2024,Adam Gray,D,Kevin Lincoln,R,,,4.81,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-14,house,CA,CA-14,,D,yes,2026,Aisha Wahab,D,,R,Melissa Hernandez (D),D,38.75,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-15,house,CA,CA-15,,D,yes,2022,Kevin Mullin,D,Charles Hoelter,R,,,51.83,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-16,house,CA,CA-16,,D,yes,2024,Sam Liccardo,D,Peter Sundin Soulé,R,,,50.89,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-17,house,CA,CA-17,,D,yes,2016,Ro Khanna,D,Ritesh Tandon,R,,,42.85,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-18,house,CA,CA-18,,D,yes,1994,Zoe Lofgren,D,Shane Lewis,R,,,32.93,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-19,house,CA,CA-19,,D,yes,2016,Jimmy Panetta,D,Peter Verbica,R,,,36.86,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-20,house,CA,CA-20,,R,yes,2024,Sandra Van Scotter,D,Vince Fong,R,,,-31.44,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-21,house,CA,CA-21,,D,yes,2004,Jim Costa,D,Kyle Kirkland,R,,,9.99,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-22,house,CA,CA-22,,R,yes,2012,Randy Villegas,D,David Valadao,R,,,2.92,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-23,house,CA,CA-23,,R,yes,2020,Tessa Lynn Hodge,D,Jay Obernolte,R,,,-18.04,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-24,house,CA,CA-24,,,no,,Salud Carbajal,D,Bob Smith,R,,,26.72,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-25,house,CA,CA-25,,D,yes,2012,Raul Ruiz,D,Joe Males,R,,,8.63,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
+house:CA-26,house,CA,CA-26,,,no,,Jacqui Irwin,D,Sam Gallucci,R,,,17.49,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 1–26)@1391507083
 house:CA-27,house,CA,CA-27,,D,yes,2024,George Whitesides,D,Jason Gibbs,R,,,12.53,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 27–52)@1390889288
 house:CA-28,house,CA,CA-28,,D,yes,2009,Judy Chu,D,April Verlato,R,,,27.94,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 27–52)@1390889288
 house:CA-29,house,CA,CA-29,,D,yes,2024,Luz Rivas,D,,R,Angélica María Dueñas (D),D,38.78,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in California (districts 27–52)@1390889288
@@ -86,34 +86,34 @@ house:CT-03,house,CT,CT-03,,D,yes,1990,Rosa DeLauro,D,Christopher Lancia,R,Thoma
 house:CT-04,house,CT,CT-04,,D,yes,2008,Jim Himes,D,Michael Goldstein,R,Benjamin Wesley (IND),,25.64,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Connecticut@1390896237
 house:CT-05,house,CT,CT-05,,,no,,Jahana Hayes,D,Chris Shea,R,Jonathan De Barros (WRITE-IN),,6.97,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Connecticut@1390896237
 house:DE-AL,house,DE,DE-AL,,D,yes,2024,Sarah McBride,D,Joseph Arminio,R,,,16.02,,,2024+2020,,wikipedia:2026 United States House of Representatives election in Delaware@1391468250
-house:FL-01,house,FL,FL-01,,R,yes,2025,Gay Valimont,D,Jimmy Patronis,R,Tyler Davis (IND),,-36.42,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-02,house,FL,FL-02,,,no,,Amanda Green,D,Austin Rogers,R,,,-16.42,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-03,house,FL,FL-03,,R,yes,2020,Seth Harp,D,Kat Cammack,R,Mike Klein (IND),,-19.56,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-04,house,FL,FL-04,,R,yes,2022,LaShonda Holloway,D,Aaron Bean,R,Todd Schaefer (IND); Mike Sell (FWD),,-10.68,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-05,house,FL,FL-05,,R,yes,2016,Rachel Grage,D,John Rutherford,R,William Upham (WRITE-IN),,-20.26,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-06,house,FL,FL-06,,R,yes,2025,Eric Yonce,D,Randy Fine,R,Andrew Parrott (L); Alec Pavlik (WRITE-IN),,-28.71,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-07,house,FL,FL-07,,,no,,Bale Dalton,D,Ryan Elijah,R,Christopher Dennison (L),,-10.87,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-08,house,FL,FL-08,,R,yes,2024,Jennifer Jenkins,D,Mike Haridopolos,R,,,-15.03,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-09,house,FL,FL-09,,D,yes,2016,Darren Soto,D,Dan Green,R,,,-15.17,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-10,house,FL,FL-10,,D,yes,2022,Maxwell Frost,D,,R,,D,26.54,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-11,house,FL,FL-11,,,no,,James Pericola,D,Joe Strada,R,Ralph Groves (L),,-14.31,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-12,house,FL,FL-12,,R,yes,2006,Kimberly Overman,D,Gus Bilirakis,R,Branden Scrivener (IND),,-13.16,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-13,house,FL,FL-13,,R,yes,2022,Leela Gray,D,Anna Paulina Luna,R,Tony D'Arrigo (IND),,-12.07,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-14,house,FL,FL-14,,D,yes,2006,Kathy Castor,D,Mike Beltran,R,Brian Lambert (L); Keith Varian (WRITE-IN); Salomon Hernandez Sr. (WRITE-IN),,-8.7,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-15,house,FL,FL-15,,R,yes,2022,Robert People,D,Laurel Lee,R,Angie Boone (WRITE-IN),,-17.77,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-16,house,FL,FL-16,,,no,,Kelly Kirschner,D,Sydney Gruters,R,Mark Davis (IND),,-11.75,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-17,house,FL,FL-17,,R,yes,2018,Matthew Montavon,D,Greg Steube,R,Michael Quirk (IND),,-20.19,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-18,house,FL,FL-18,,R,yes,2020,Curtis Gibson,D,Scott Franklin,R,Deva Simmons (IND),,-15.39,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-19,house,FL,FL-19,,,no,,Victor Arias,D,Jim Schwartzel,R,Seth Haskin (IND); Alexandra Zakhvatayev (WRITE-IN),,-28.37,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-20,house,FL,FL-20,,D,yes,2004,Debbie Wasserman Schultz,D,Brent Andersen,R,Kedner Maxime (IND),,40.27,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-21,house,FL,FL-21,,R,yes,2016,James Martin,D,Brian Mast,R,Alexander Cooke (IND); David Fabrikant (WRITE-IN),,-14.54,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-22,house,FL,FL-22,,,no,,Pia Dandiya,D,Casey Askar,R,Democratic win (D),,-7.06,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-23,house,FL,FL-23,,D,yes,2012,Lois Frankel,D,Deborah Adeimy,R,,,17.09,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-24,house,FL,FL-24,,,no,,Oliver Gilbert,D,Mayonna Te Brown,R,Patricia Gonzalez (WRITE-IN),,43.5,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-25,house,FL,FL-25,,D,yes,2022,Jared Moskowitz,D,Scott Singer,R,Peter Jassenoff (L),,-5.65,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-26,house,FL,FL-26,,R,yes,2002,Nicole Locklin,D,Mario Díaz-Balart,R,Deborah Ann Meidinger Hosey (IND),,-14.21,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-27,house,FL,FL-27,,R,yes,2020,Eliott Rodriguez,D,María Elvira Salazar,R,,,-11.09,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
-house:FL-28,house,FL,FL-28,,R,yes,2020,Phil Ehr,D,Carlos Giménez,R,Eddy Rojas (IND),,-20.89,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391456843
+house:FL-01,house,FL,FL-01,,R,yes,2025,Gay Valimont,D,Jimmy Patronis,R,Tyler Davis (IND),,-36.42,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-02,house,FL,FL-02,,,no,,Amanda Green,D,Austin Rogers,R,,,-16.42,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-03,house,FL,FL-03,,R,yes,2020,Seth Harp,D,Kat Cammack,R,Mike Klein (IND),,-19.56,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-04,house,FL,FL-04,,R,yes,2022,LaShonda Holloway,D,Aaron Bean,R,Todd Schaefer (IND); Mike Sell (FWD),,-10.68,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-05,house,FL,FL-05,,R,yes,2016,Rachel Grage,D,John Rutherford,R,William Upham (WRITE-IN),,-20.26,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-06,house,FL,FL-06,,R,yes,2025,Eric Yonce,D,Randy Fine,R,Andrew Parrott (L); Alec Pavlik (WRITE-IN),,-28.71,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-07,house,FL,FL-07,,,no,,Bale Dalton,D,Ryan Elijah,R,Christopher Dennison (L),,-10.87,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-08,house,FL,FL-08,,R,yes,2024,Jennifer Jenkins,D,Mike Haridopolos,R,,,-15.03,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-09,house,FL,FL-09,,D,yes,2016,Darren Soto,D,Dan Green,R,,,-15.17,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-10,house,FL,FL-10,,D,yes,2022,Maxwell Frost,D,,R,,D,26.54,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-11,house,FL,FL-11,,,no,,James Pericola,D,Joe Strada,R,Ralph Groves (L),,-14.31,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-12,house,FL,FL-12,,R,yes,2006,Kimberly Overman,D,Gus Bilirakis,R,Branden Scrivener (IND),,-13.16,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-13,house,FL,FL-13,,R,yes,2022,Leela Gray,D,Anna Paulina Luna,R,Tony D'Arrigo (IND),,-12.07,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-14,house,FL,FL-14,,D,yes,2006,Kathy Castor,D,Mike Beltran,R,Brian Lambert (L); Keith Varian (WRITE-IN); Salomon Hernandez Sr. (WRITE-IN),,-8.7,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-15,house,FL,FL-15,,R,yes,2022,Robert People,D,Laurel Lee,R,Angie Boone (WRITE-IN),,-17.77,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-16,house,FL,FL-16,,,no,,Kelly Kirschner,D,Sydney Gruters,R,Mark Davis (IND),,-11.75,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-17,house,FL,FL-17,,R,yes,2018,Matthew Montavon,D,Greg Steube,R,Michael Quirk (IND),,-20.19,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-18,house,FL,FL-18,,R,yes,2020,Curtis Gibson,D,Scott Franklin,R,Deva Simmons (IND),,-15.39,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-19,house,FL,FL-19,,,no,,Victor Arias,D,Jim Schwartzel,R,Seth Haskin (IND); Alexandra Zakhvatayev (WRITE-IN),,-28.37,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-20,house,FL,FL-20,,D,yes,2004,Debbie Wasserman Schultz,D,Brent Andersen,R,Kedner Maxime (IND),,40.27,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-21,house,FL,FL-21,,R,yes,2016,James Martin,D,Brian Mast,R,Alexander Cooke (IND); David Fabrikant (WRITE-IN),,-14.54,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-22,house,FL,FL-22,,,no,,Pia Dandiya,D,Casey Askar,R,Democratic win (D),,-7.06,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-23,house,FL,FL-23,,D,yes,2012,Lois Frankel,D,Deborah Adeimy,R,,,17.09,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-24,house,FL,FL-24,,,no,,Oliver Gilbert,D,Mayonna Te Brown,R,Patricia Gonzalez (WRITE-IN),,43.5,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-25,house,FL,FL-25,,D,yes,2022,Jared Moskowitz,D,Scott Singer,R,Peter Jassenoff (L),,-5.65,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-26,house,FL,FL-26,,R,yes,2002,Nicole Locklin,D,Mario Díaz-Balart,R,Deborah Ann Meidinger Hosey (IND),,-14.21,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-27,house,FL,FL-27,,R,yes,2020,Eliott Rodriguez,D,María Elvira Salazar,R,,,-11.09,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
+house:FL-28,house,FL,FL-28,,R,yes,2020,Phil Ehr,D,Carlos Giménez,R,Eddy Rojas (IND),,-20.89,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Florida@1391610582
 house:GA-01,house,GA,GA-01,,,no,,Amanda Hollowell,D,Jim Kingston,R,,,-15.33,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Georgia@1391305864
 house:GA-02,house,GA,GA-02,,D,yes,1992,Sanford Bishop,D,Matt Day,R,,,8.34,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Georgia@1391305864
 house:GA-03,house,GA,GA-03,,R,yes,2024,Maura Keller,D,Brian Jack,R,,,-30.03,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Georgia@1391305864
@@ -178,15 +178,15 @@ house:LA-03,house,LA,LA-03,,R,yes,2016,John Day,D,Clay Higgins,R,Caleb Walker (D
 house:LA-04,house,LA,LA-04,,R,yes,2016,Conrad Cable,D,Mike Johnson,R,Matt Gromlich (D); Mike Nichols (R); Gordon Heslop (R),,-33.61,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Louisiana@1391447738
 house:LA-05,house,LA,LA-05,,,no,,Patricia Moore,D,Gabe Firment,R,Antonio Wilson (D); Dan McKay (D); Misti Cordell (R); Michael Echols (R); Stewart Cathey Jr. (R); Austin Magee (R); Oscar Dantzler (R),,-33.22,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Louisiana@1391447738
 house:LA-06,house,LA,LA-06,,,no,,Chauna Banks,D,Rick Edmonds,R,Blake Miguez (R); Lindsay Garcia (D); Stephen Wagley (R); Pat Forbes (D); Larry Davis (R); Monique Appeaning (R); Rufus Craig (L); Michael Mebruer (R),,-31.15,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Louisiana@1391447738
-house:MA-01,house,MA,MA-01,,D,yes,1988,Richard Neal,D,Nadia Milleron,IND,,D,15.95,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Massachusetts@1390982975
-house:MA-02,house,MA,MA-02,,D,yes,1996,Richard Neal,D,,R,,D,26.08,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Massachusetts@1390982975
-house:MA-03,house,MA,MA-03,,D,yes,2018,Lori Trahan,D,Gary Grossi,R,Dennis R. Conlon (IND),,21.53,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Massachusetts@1390982975
-house:MA-04,house,MA,MA-04,,D,yes,2020,Jake Auchincloss,D,Tom Stalcup,R,,,22.34,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Massachusetts@1390982975
-house:MA-05,house,MA,MA-05,,D,yes,2013,Katherine Clark,D,,R,,D,47.75,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Massachusetts@1390982975
-house:MA-06,house,MA,MA-06,,,no,,Dan Koh,D,Micah Jones,R,,,22.83,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Massachusetts@1390982975
-house:MA-07,house,MA,MA-07,,D,yes,2018,Ayanna Pressley,D,,R,,D,67.21,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Massachusetts@1390982975
-house:MA-08,house,MA,MA-08,,D,yes,2001,Stephen Lynch,D,Robert Burke,R,Rasheed Nicholas Walters (IND),,29.25,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Massachusetts@1390982975
-house:MA-09,house,MA,MA-09,,D,yes,2010,Bill Keating,D,Tyler MacAllister,R,,,12.82,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Massachusetts@1390982975
+house:MA-01,house,MA,MA-01,,D,yes,1988,Richard Neal,D,Nadia Milleron,IND,,D,15.95,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Massachusetts@1391658066
+house:MA-02,house,MA,MA-02,,D,yes,1996,Jim McGovern,D,,R,,D,26.08,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Massachusetts@1391658066
+house:MA-03,house,MA,MA-03,,D,yes,2018,Lori Trahan,D,Gary Grossi,R,Dennis R. Conlon (IND),,21.53,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Massachusetts@1391658066
+house:MA-04,house,MA,MA-04,,D,yes,2020,Jake Auchincloss,D,Tom Stalcup,R,,,22.34,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Massachusetts@1391658066
+house:MA-05,house,MA,MA-05,,D,yes,2013,Katherine Clark,D,,R,,D,47.75,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Massachusetts@1391658066
+house:MA-06,house,MA,MA-06,,,no,,Dan Koh,D,Micah Jones,R,,,22.83,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Massachusetts@1391658066
+house:MA-07,house,MA,MA-07,,D,yes,2018,Ayanna Pressley,D,,R,,D,67.21,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Massachusetts@1391658066
+house:MA-08,house,MA,MA-08,,D,yes,2001,Stephen Lynch,D,Robert Burke,R,Rasheed Nicholas Walters (IND),,29.25,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Massachusetts@1391658066
+house:MA-09,house,MA,MA-09,,D,yes,2010,Bill Keating,D,Tyler MacAllister,R,,,12.82,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Massachusetts@1391658066
 house:MD-01,house,MD,MD-01,,R,yes,2010,Dan Schwartz,D,Andy Harris,R,,,-16.7,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Maryland@1389460902
 house:MD-02,house,MD,MD-02,,D,yes,2024,Johnny Olszewski,D,Dave Wallace,R,,,19.51,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Maryland@1389460902
 house:MD-03,house,MD,MD-03,,D,yes,2024,Sarah Elfreth,D,Berney Flowers,R,,,24.87,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Maryland@1389460902
@@ -210,14 +210,14 @@ house:MI-10,house,MI,MI-10,,,no,,Christina Hines,D,Michael Bouchard,R,Andrea Kir
 house:MI-11,house,MI,MI-11,,,no,,Jeremy Moss,D,Ethan Baker,R,Anil Kumar (IND); Farid Ishac (L); Ryan Teasdale (G),,17.33,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Michigan@1391299505
 house:MI-12,house,MI,MI-12,,D,yes,2018,Rashida Tlaib,D,James Hooper,R,Gary Walkowicz (WORKING CLAS); Brenda K. Sanders (G); Marc Sosnowski (U.S. TAXPAYE),,42.19,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Michigan@1391299505
 house:MI-13,house,MI,MI-13,,,no,,Donavan McKinney,D,T.P. Nykoriak,R,Simone Coleman (WORKING CLAS); Chris Dardzinski (U.S. TAXPAYE); Raelyn Light (G); John Goci (WRITE-IN); Burgess Foster (WRITE-IN); Danetta Lynese Simpson (WRITE-IN); Articia Monique Bomer (WRITE-IN),,44.02,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Michigan@1391299505
-house:MN-01,house,MN,MN-01,,R,yes,2022,Jake Johnson,D,Brad Finstad,R,,,-11.54,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Minnesota@1391351923
-house:MN-02,house,MN,MN-02,,,no,,Matt Little,D,Eric Pratt,R,,,6.29,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Minnesota@1391351923
-house:MN-03,house,MN,MN-03,,D,yes,2024,Kelly Morrison,D,Tyler Bass,R,,,21.63,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Minnesota@1391351923
-house:MN-04,house,MN,MN-04,,D,yes,2000,Betty McCollum,D,Paul Wikstrom,R,,,36.94,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Minnesota@1391351923
-house:MN-05,house,MN,MN-05,,D,yes,2018,Ilhan Omar,D,Joe Nagel,R,DeVelle L. Jackson (IND),,63.75,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Minnesota@1391351923
-house:MN-06,house,MN,MN-06,,,no,,Doug Chapin,D,Tom Emmer,R,,,-19.57,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Minnesota@1391351923
-house:MN-07,house,MN,MN-07,,R,yes,2020,Erik Osberg,D,Michelle Fischbach,R,,,-36.29,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Minnesota@1391351923
-house:MN-08,house,MN,MN-08,,R,yes,2018,Trina Swanson,D,Pete Stauber,R,,,-13.79,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Minnesota@1391351923
+house:MN-01,house,MN,MN-01,,R,yes,2022,Jake Johnson,D,Brad Finstad,R,,,-11.54,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Minnesota@1391616148
+house:MN-02,house,MN,MN-02,,,no,,Matt Little,D,Eric Pratt,R,,,6.29,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Minnesota@1391616148
+house:MN-03,house,MN,MN-03,,D,yes,2024,Kelly Morrison,D,Tyler Bass,R,,,21.63,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Minnesota@1391616148
+house:MN-04,house,MN,MN-04,,D,yes,2000,Betty McCollum,D,Paul Wikstrom,R,,,36.94,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Minnesota@1391616148
+house:MN-05,house,MN,MN-05,,D,yes,2018,Ilhan Omar,D,Joe Nagel,R,DeVelle L. Jackson (IND),,63.75,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Minnesota@1391616148
+house:MN-06,house,MN,MN-06,,,no,,Doug Chapin,D,Tom Emmer,R,,,-19.57,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Minnesota@1391616148
+house:MN-07,house,MN,MN-07,,R,yes,2020,Erik Osberg,D,Michelle Fischbach,R,,,-36.29,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Minnesota@1391616148
+house:MN-08,house,MN,MN-08,,R,yes,2018,Trina Swanson,D,Pete Stauber,R,,,-13.79,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Minnesota@1391616148
 house:MO-01,house,MO,MO-01,,D,yes,2024,Wesley Bell,D,Paul Berry III,R,Tom Schmitz (L),,58.46,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Missouri@1391299735
 house:MO-02,house,MO,MO-02,,R,yes,2012,Fred Wellman,D,Ann Wagner,R,Brandon Daugherty (L),,-8.01,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Missouri@1391299735
 house:MO-03,house,MO,MO-03,,R,yes,2024,Bethany E. Mann,D,Bob Onder,R,Jim Higgins (L),,-27.04,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Missouri@1391299735
@@ -232,20 +232,20 @@ house:MS-03,house,MS,MS-03,,R,yes,2018,Michael Chiaradio,D,Michael Guest,R,Erik 
 house:MS-04,house,MS,MS-04,,R,yes,2022,Jeffrey Hulum III,D,Mike Ezell,R,Carl Boyanton (IND),,-41.89,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Mississippi@1389930593
 house:MT-01,house,MT,MT-01,,,no,,Sam Forstag,D,Aaron Flint,R,Nick Sheedy (L),,-10.72,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Montana@1390594628
 house:MT-02,house,MT,MT-02,,R,yes,2024,Brian Miller,D,Troy Downing,R,Michael Eisenhauer (IND); Patrick McCracken (L),,-29.78,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Montana@1390594628
-house:NC-01,house,NC,NC-01,,D,yes,2022,Don Davis,D,Laurie Buckhout,R,Tom Bailey (L),,-10.48,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391301117
-house:NC-02,house,NC,NC-02,,D,yes,2020,Deborah Ross,D,Gene Douglass,R,Matt Laszacs (L); Brian McGinnis (WRITE-IN),,34.79,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391301117
-house:NC-03,house,NC,NC-03,,R,yes,2019,Raymond Smith Jr.,D,Greg Murphy,R,Daniel Cavender (L),,-12.44,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391301117
-house:NC-04,house,NC,NC-04,,D,yes,2022,Valerie Foushee,D,Max Ganorkar,R,Guy Meilleur (L),,46.24,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391301117
-house:NC-05,house,NC,NC-05,,R,yes,2004,Chuck Hubbard,D,Virginia Foxx,R,Robert Luffman (L),,-17.37,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391301117
-house:NC-06,house,NC,NC-06,,R,yes,2024,Cyril Jefferson,D,Addison McDowell,R,,,-17.15,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391301117
-house:NC-07,house,NC,NC-07,,R,yes,2014,Kim Hardy,D,David Rouzer,R,Maad Abu-Ghazalah (L),,-13.26,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391301117
-house:NC-08,house,NC,NC-08,,R,yes,2024,Colby Watson,D,Mark Harris,R,Bo Whitehead (G),,-19.19,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391301117
-house:NC-09,house,NC,NC-09,,R,yes,2012,Richard Ojeda,D,Richard Hudson,R,,,-15.54,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391301117
-house:NC-10,house,NC,NC-10,,,no,,Ashley Bell,D,Pat Harrigan,R,Steve Feldman (L),,-17.5,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391301117
-house:NC-11,house,NC,NC-11,,,no,,Jamie Ager,D,Jennifer Balkcom,R,Travis Groo (L),,-10.01,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391301117
-house:NC-12,house,NC,NC-12,,D,yes,2014,Alma Adams,D,Jack Codiga,R,,,48.02,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391301117
-house:NC-13,house,NC,NC-13,,R,yes,2024,Paul Barringer,D,Brad Knott,R,Steven Swinton (L),,-16.87,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391301117
-house:NC-14,house,NC,NC-14,,R,yes,2024,LaKesha Womack,D,Tim Moore,R,,,-15.51,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391301117
+house:NC-01,house,NC,NC-01,,D,yes,2022,Don Davis,D,Laurie Buckhout,R,Tom Bailey (L),,-10.48,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391553307
+house:NC-02,house,NC,NC-02,,D,yes,2020,Deborah Ross,D,Gene Douglass,R,Matt Laszacs (L); Brian McGinnis (WRITE-IN),,34.79,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391553307
+house:NC-03,house,NC,NC-03,,R,yes,2019,Raymond Smith Jr.,D,Greg Murphy,R,Daniel Cavender (L),,-12.44,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391553307
+house:NC-04,house,NC,NC-04,,D,yes,2022,Valerie Foushee,D,Max Ganorkar,R,Guy Meilleur (L),,46.24,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391553307
+house:NC-05,house,NC,NC-05,,R,yes,2004,Chuck Hubbard,D,Virginia Foxx,R,Robert Luffman (L),,-17.37,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391553307
+house:NC-06,house,NC,NC-06,,R,yes,2024,Cyril Jefferson,D,Addison McDowell,R,,,-17.15,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391553307
+house:NC-07,house,NC,NC-07,,R,yes,2014,Kim Hardy,D,David Rouzer,R,Maad Abu-Ghazalah (L),,-13.26,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391553307
+house:NC-08,house,NC,NC-08,,R,yes,2024,Colby Watson,D,Mark Harris,R,Bo Whitehead (G),,-19.19,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391553307
+house:NC-09,house,NC,NC-09,,R,yes,2012,Richard Ojeda,D,Richard Hudson,R,,,-15.54,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391553307
+house:NC-10,house,NC,NC-10,,,no,,Ashley Bell,D,Pat Harrigan,R,Steve Feldman (L),,-17.5,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391553307
+house:NC-11,house,NC,NC-11,,,no,,Jamie Ager,D,Jennifer Balkcom,R,Travis Groo (L),,-10.01,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391553307
+house:NC-12,house,NC,NC-12,,D,yes,2014,Alma Adams,D,Jack Codiga,R,,,48.02,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391553307
+house:NC-13,house,NC,NC-13,,R,yes,2024,Paul Barringer,D,Brad Knott,R,Steven Swinton (L),,-16.87,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391553307
+house:NC-14,house,NC,NC-14,,R,yes,2024,LaKesha Womack,D,Tim Moore,R,,,-15.51,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in North Carolina@1391553307
 house:ND-AL,house,ND,ND-AL,,R,yes,2024,Trygve Hammer,D,Julie Fedorchak,R,Charles Tuttle (IND); Helene Neville (IND),,-36.66,,,2024+2020,,wikipedia:2026 United States House of Representatives election in North Dakota@1389092564
 house:NE-01,house,NE,NE-01,,R,yes,2022,Chris Backemeyer,D,Mike Flood,R,Nik Sandman (L); Daniel Hartong (AMERICA FIRS),,-12.76,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Nebraska@1391300069
 house:NE-02,house,NE,NE-02,,,no,,Denise Powell,D,Brinker Harding,R,Eric Foreman (L),,5.12,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Nebraska@1391300069
@@ -267,10 +267,10 @@ house:NJ-12,house,NJ,NJ-12,,,no,,Adam Hamawy,D,Gregg Mele,R,Winston Jordan (GET 
 house:NM-01,house,NM,NM-01,,D,yes,2021,Melanie Stansbury,D,Didi Okapareke,R,,,13.44,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in New Mexico@1388932333
 house:NM-02,house,NM,NM-02,,D,yes,2022,Gabe Vasquez,D,Greg Cunningham,R,,,0.11,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in New Mexico@1388932333
 house:NM-03,house,NM,NM-03,,D,yes,2020,Teresa Leger Fernández,D,Martin Zamora,R,,,6.72,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in New Mexico@1388932333
-house:NV-01,house,NV,NV-01,,D,yes,2008,Dina Titus,D,Carrie Ann Buck,R,"Steven ""Chap"" St John (IND); Afzal ""Bobby"" Khan (IND)",,3.89,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Nevada@1388723071
-house:NV-02,house,NV,NV-02,,,no,,Teresa Benitez-Thompson,D,David Flippo,R,Lynn Chapman (IND),,-13.55,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Nevada@1388723071
-house:NV-03,house,NV,NV-03,,D,yes,2018,Susie Lee,D,Martin O'Donnell,R,Jon Kamerath (IND),,1.12,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Nevada@1388723071
-house:NV-04,house,NV,NV-04,,D,yes,2012,Steven Horsford,D,Cody K. Whipple,R,Russell Best (IND); William Johnson (IND),,3.87,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Nevada@1388723071
+house:NV-01,house,NV,NV-01,,D,yes,2008,Dina Titus,D,Carrie Ann Buck,R,"Steven ""Chap"" St John (IND); Afzal ""Bobby"" Khan (IND)",,3.89,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Nevada@1391577575
+house:NV-02,house,NV,NV-02,,,no,,Teresa Benitez-Thompson,D,David Flippo,R,Lynn Chapman (IND),,-13.55,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Nevada@1391577575
+house:NV-03,house,NV,NV-03,,D,yes,2018,Susie Lee,D,Martin O'Donnell,R,Jon Kamerath (IND),,1.12,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Nevada@1391577575
+house:NV-04,house,NV,NV-04,,D,yes,2012,Steven Horsford,D,Cody K. Whipple,R,Russell Best (IND); William Johnson (IND),,3.87,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Nevada@1391577575
 house:NY-01,house,NY,NY-01,,,no,,Chris Gallant,D,Nick LaLota,R,,,-8.1,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in New York@1390987489
 house:NY-02,house,NY,NY-02,,,no,,Patrick Halpin,D,Andrew Garbarino,R,,,-11.19,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in New York@1390987489
 house:NY-03,house,NY,NY-03,,D,yes,2016,Tom Suozzi,D,Mike LiPetri,R,,,-0.41,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in New York@1390987489
@@ -297,21 +297,21 @@ house:NY-23,house,NY,NY-23,,,no,,Aaron Gies,D,Nick Langworthy,R,,,-20.54,,,2024+
 house:NY-24,house,NY,NY-24,,,no,,Alissa Ellman,D,Claudia Tenney,R,,,-22.62,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in New York@1390987489
 house:NY-25,house,NY,NY-25,,,no,,Joseph Morelle,D,Virginia McIntyre,R,,,19.25,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in New York@1390987489
 house:NY-26,house,NY,NY-26,,D,yes,2024,Tim Kennedy,D,Dennis Hannon,R,,,21.06,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in New York@1390987489
-house:OH-01,house,OH,OH-01,,D,yes,2022,Greg Landsman,D,Eric Conroy,R,Nathan Weise (L),,-1.93,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391392645
-house:OH-02,house,OH,OH-02,,R,yes,2024,Jennifer Mazzuckelli,D,David Taylor,R,,,-41.92,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391392645
-house:OH-03,house,OH,OH-03,,D,yes,2012,Joyce Beatty,D,Cleophus Dulaney,R,,,41.59,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391392645
-house:OH-04,house,OH,OH-04,,R,yes,2006,Joshua Kolasinski,D,Jim Jordan,R,Tracey Tackett (IND),,-42.53,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391392645
-house:OH-05,house,OH,OH-05,,R,yes,2007,Brian Shaver,D,Bob Latta,R,Michael Veloff (L),,-23.37,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391392645
-house:OH-06,house,OH,OH-06,,R,yes,2024,Elizabeth Kirtley,D,Michael Rulli,R,,,-33.76,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391392645
-house:OH-07,house,OH,OH-07,,R,yes,2022,Brian Poindexter,D,Max Miller,R,,,-10.8,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391392645
-house:OH-08,house,OH,OH-08,,R,yes,2016,Vanessa Enoch,D,Warren Davidson,R,,,-15.58,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391392645
-house:OH-09,house,OH,OH-09,,D,yes,1982,Marcy Kaptur,D,Derek Merrin,R,,,-9.73,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391392645
-house:OH-10,house,OH,OH-10,,R,yes,2002,Kristina Knickerbocker,D,Mike Turner,R,Thomas McMasters (L),,-7.37,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391392645
-house:OH-11,house,OH,OH-11,,D,yes,2021,Shontel Brown,D,Mike Krichner,R,,,56.14,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391392645
-house:OH-12,house,OH,OH-12,,R,yes,2018,Jerrad Christian,D,Troy Balderson,R,,,-30.12,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391392645
-house:OH-13,house,OH,OH-13,,D,yes,2022,Emilia Sykes,D,Carey Coleman,R,Sandeep Dixit (IND),,3.98,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391392645
-house:OH-14,house,OH,OH-14,,R,yes,2012,Maria Jukic,D,David Joyce,R,,,-19.72,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391392645
-house:OH-15,house,OH,OH-15,,R,yes,2021,Don Leonard,D,Mike Carey,R,Brennan Barrington (L),,-9.46,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391392645
+house:OH-01,house,OH,OH-01,,D,yes,2022,Greg Landsman,D,Eric Conroy,R,Nathan Weise (L),,-1.93,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391563400
+house:OH-02,house,OH,OH-02,,R,yes,2024,Jennifer Mazzuckelli,D,David Taylor,R,,,-41.92,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391563400
+house:OH-03,house,OH,OH-03,,D,yes,2012,Joyce Beatty,D,Cleophus Dulaney,R,,,41.59,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391563400
+house:OH-04,house,OH,OH-04,,R,yes,2006,Joshua Kolasinski,D,Jim Jordan,R,Tracey Tackett (IND),,-42.53,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391563400
+house:OH-05,house,OH,OH-05,,R,yes,2007,Brian Shaver,D,Bob Latta,R,Michael Veloff (L),,-23.37,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391563400
+house:OH-06,house,OH,OH-06,,R,yes,2024,Elizabeth Kirtley,D,Michael Rulli,R,,,-33.76,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391563400
+house:OH-07,house,OH,OH-07,,R,yes,2022,Brian Poindexter,D,Max Miller,R,,,-10.8,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391563400
+house:OH-08,house,OH,OH-08,,R,yes,2016,Vanessa Enoch,D,Warren Davidson,R,,,-15.58,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391563400
+house:OH-09,house,OH,OH-09,,D,yes,1982,Marcy Kaptur,D,Derek Merrin,R,,,-9.73,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391563400
+house:OH-10,house,OH,OH-10,,R,yes,2002,Kristina Knickerbocker,D,Mike Turner,R,Thomas McMasters (L),,-7.37,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391563400
+house:OH-11,house,OH,OH-11,,D,yes,2021,Shontel Brown,D,Mike Krichner,R,,,56.14,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391563400
+house:OH-12,house,OH,OH-12,,R,yes,2018,Jerrad Christian,D,Troy Balderson,R,,,-30.12,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391563400
+house:OH-13,house,OH,OH-13,,D,yes,2022,Emilia Sykes,D,Carey Coleman,R,Sandeep Dixit (IND),,3.98,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391563400
+house:OH-14,house,OH,OH-14,,R,yes,2012,Maria Jukic,D,David Joyce,R,,,-19.72,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391563400
+house:OH-15,house,OH,OH-15,,R,yes,2021,Don Leonard,D,Mike Carey,R,Brennan Barrington (L),,-9.46,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Ohio@1391563400
 house:OK-01,house,OK,OK-01,,,no,,John Croisant,D,Mark Tedford,R,,,-21.99,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Oklahoma@1391205236
 house:OK-02,house,OK,OK-02,,R,yes,2022,Brandon Wade,D,Josh Brecheen,R,Ronnie Hopkins (IND),,-55.99,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Oklahoma@1391205236
 house:OK-03,house,OK,OK-03,,R,yes,1994,Suzie Byrd,D,Frank Lucas,R,,,-46.24,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Oklahoma@1391205236
@@ -342,23 +342,23 @@ house:PA-16,house,PA,PA-16,,R,yes,2010,Justin Wagner,D,Mike Kelly,R,,,-22.46,,,2
 house:PA-17,house,PA,PA-17,,D,yes,2022,Chris Deluzio,D,Tony Guy,R,,,5.63,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Pennsylvania@1391428526
 house:RI-01,house,RI,RI-01,,D,yes,2023,Gabe Amo,D,Kellie Keenan,R,Pedro DeSouza (IND),,24.37,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Rhode Island@1391301714
 house:RI-02,house,RI,RI-02,,D,yes,2022,Seth Magaziner,D,Victor Mellor,R,,,8.68,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Rhode Island@1391301714
-house:SC-01,house,SC,SC-01,,,no,,Nancy Lacore,D,Jenny Costa Honeycutt,R,Bill Reeside Jr. (L),,-12.11,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in South Carolina@1391418826
-house:SC-02,house,SC,SC-02,,R,yes,2001,Zyon Khalifa,D,Joe Wilson,R,Dayna Alane Smith (SCWP),,-13.29,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in South Carolina@1391418826
-house:SC-03,house,SC,SC-03,,R,yes,2024,Eunice Lehmacher,D,Sheri Biggs,R,Brian Corriea (L),,-42.23,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in South Carolina@1391418826
-house:SC-04,house,SC,SC-04,,,no,,Courtney McClain,D,William Timmons,R,,,-22.71,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in South Carolina@1391418826
-house:SC-05,house,SC,SC-05,,,no,,Mallory Dittmer,D,Wes Climer,R,,,-21.93,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in South Carolina@1391418826
-house:SC-06,house,SC,SC-06,,D,yes,1992,Jim Clyburn,D,John Peterson,R,,,25.42,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in South Carolina@1391418826
-house:SC-07,house,SC,SC-07,,R,yes,2022,John Vincent,D,Russell Fry,R,,,-24.69,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in South Carolina@1391418826
+house:SC-01,house,SC,SC-01,,,no,,Nancy Lacore,D,Jenny Costa Honeycutt,R,Bill Reeside Jr. (L),,-12.11,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in South Carolina@1391501212
+house:SC-02,house,SC,SC-02,,R,yes,2001,Zyon Khalifa,D,Joe Wilson,R,Dayna Alane Smith (SCWP),,-13.29,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in South Carolina@1391501212
+house:SC-03,house,SC,SC-03,,R,yes,2024,Eunice Lehmacher,D,Sheri Biggs,R,Brian Corriea (L),,-42.23,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in South Carolina@1391501212
+house:SC-04,house,SC,SC-04,,,no,,Courtney McClain,D,William Timmons,R,,,-22.71,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in South Carolina@1391501212
+house:SC-05,house,SC,SC-05,,,no,,Mallory Dittmer,D,Wes Climer,R,,,-21.93,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in South Carolina@1391501212
+house:SC-06,house,SC,SC-06,,D,yes,1992,Jim Clyburn,D,John Peterson,R,,,25.42,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in South Carolina@1391501212
+house:SC-07,house,SC,SC-07,,R,yes,2022,John Vincent,D,Russell Fry,R,,,-24.69,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in South Carolina@1391501212
 house:SD-AL,house,SD,SD-AL,,,no,,Nikki Gronli,D,Marty Jackley,R,,,-29.14,,,2024+2020,,wikipedia:2026 United States House of Representatives election in South Dakota@1388921091
-house:TN-01,house,TN,TN-01,,R,yes,2020,Kristi Burke,D,Diana Harshbarger,R,Joshua Ray Ashburn (IND); Billy Cody (IND); Chris Campbell (IND); Richard G. Baker (IND); Tyler Brice Mitchell McClain (IND),,-57.63,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Tennessee@1391301893
-house:TN-02,house,TN,TN-02,,R,yes,2018,Michaela Barnett,D,Tim Burchett,R,Bruce Fine (IND); Adam Heimerman (IND),,-33.2,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Tennessee@1391301893
-house:TN-03,house,TN,TN-03,,R,yes,2010,Anna Golladay,D,Chuck Fleischmann,R,Dean Arnold (IND); Rodney Joe King (IND); Jean Howard-Hill (IND); Donnie Lynn Ownby (IND); Edward John Roland (IND),,-35.24,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Tennessee@1391301893
-house:TN-04,house,TN,TN-04,,R,yes,2010,Victoria Broderick,D,Scott DesJarlais,R,Jacob Kristopher Anders (IND); Clay Faircloth (IND),,-22.15,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Tennessee@1391301893
-house:TN-05,house,TN,TN-05,,,no,,Chaz Molder,D,Charlie Hatcher,R,James A. Johnson (IND); Micheal  O'Leary (IND),,-20.76,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Tennessee@1391301893
-house:TN-06,house,TN,TN-06,,,no,,Mike Croley,D,Johnny Garrett,R,Christopher B. Monday (IND); Angus Purdy (IND),,-25.31,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Tennessee@1391301893
-house:TN-07,house,TN,TN-07,,R,yes,2025,Darden Copeland,D,Matt Van Epps,R,Andrew J. Koontz (IND); Lowell Reynolds (IND),,-21.69,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Tennessee@1391301893
-house:TN-08,house,TN,TN-08,,R,yes,2016,Heidi Kuhn,D,David Kustoff,R,"Pamela Jeanine ""P."" Moses (IND); Horace Taylor (IND); Adam D. Austill (IND); Wendell ""Wells"" Blankenship (IND); Antonio Futch (IND); Henry J. Ward, III (IND)",,-19.3,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Tennessee@1391301893
-house:TN-09,house,TN,TN-09,,,no,,Justin Pearson,D,Brent Taylor,R,Dennis Clark (IND); Michelle Davis Head (IND),,-18.74,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Tennessee@1391301893
+house:TN-01,house,TN,TN-01,,R,yes,2020,Kristi Burke,D,Diana Harshbarger,R,Joshua Ray Ashburn (IND); Billy Cody (IND); Chris Campbell (IND); Richard G. Baker (IND); Tyler Brice Mitchell McClain (IND),,-57.63,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Tennessee@1391594072
+house:TN-02,house,TN,TN-02,,R,yes,2018,Michaela Barnett,D,Tim Burchett,R,Bruce Fine (IND); Adam Heimerman (IND),,-33.2,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Tennessee@1391594072
+house:TN-03,house,TN,TN-03,,R,yes,2010,Anna Golladay,D,Chuck Fleischmann,R,Dean Arnold (IND); Rodney Joe King (IND); Jean Howard-Hill (IND); Donnie Lynn Ownby (IND); Edward John Roland (IND),,-35.24,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Tennessee@1391594072
+house:TN-04,house,TN,TN-04,,R,yes,2010,Victoria Broderick,D,Scott DesJarlais,R,Jacob Kristopher Anders (IND); Clay Faircloth (IND),,-22.15,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Tennessee@1391594072
+house:TN-05,house,TN,TN-05,,,no,,Chaz Molder,D,Charlie Hatcher,R,James A. Johnson (IND); Micheal  O'Leary (IND),,-20.76,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Tennessee@1391594072
+house:TN-06,house,TN,TN-06,,,no,,Mike Croley,D,Johnny Garrett,R,Christopher B. Monday (IND); Angus Purdy (IND),,-25.31,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Tennessee@1391594072
+house:TN-07,house,TN,TN-07,,R,yes,2025,Darden Copeland,D,Matt Van Epps,R,Andrew J. Koontz (IND); Lowell Reynolds (IND),,-21.69,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Tennessee@1391594072
+house:TN-08,house,TN,TN-08,,R,yes,2016,Heidi Kuhn,D,David Kustoff,R,"Pamela Jeanine ""P."" Moses (IND); Horace Taylor (IND); Adam D. Austill (IND); Wendell ""Wells"" Blankenship (IND); Antonio Futch (IND); Henry J. Ward, III (IND)",,-19.3,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Tennessee@1391594072
+house:TN-09,house,TN,TN-09,,,no,,Justin Pearson,D,Brent Taylor,R,Dennis Clark (IND); Michelle Davis Head (IND),,-18.74,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Tennessee@1391594072
 house:TX-01,house,TX,TX-01,,R,yes,2022,Yolanda Prince,D,Nathaniel Moran,R,,,-48.52,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Texas@1391403397
 house:TX-02,house,TX,TX-02,,,no,,Shaun Finnie,D,Steve Toth,R,,,-22.81,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Texas@1391403397
 house:TX-03,house,TX,TX-03,,R,yes,2022,Evan Hunt,D,Keith Self,R,,,-22.44,,,2024+2020,,wikipedia:2026 United States House of Representatives elections in Texas@1391403397
