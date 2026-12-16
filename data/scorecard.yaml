@@ -4293,7 +4293,7 @@ races:
   label: SC-02
   winner: R
   winner_name: Joe Wilson
-  margin: -1.0
+  margin: -0.97
   p_winner: 0.9981
   p_d_side:
     lite: 0.3507
@@ -6116,7 +6116,7 @@ others:
         calls: 7/7
 provisional:
   basis: race calls so far (civicAPI's decision desk), not final results
-  asof: '2026-12-14T14:20:16Z'
+  asof: '2026-12-15T14:03:09Z'
   called: 485
   scoreboard:
     lite:
