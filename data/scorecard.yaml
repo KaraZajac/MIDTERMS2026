@@ -3501,7 +3501,7 @@ races:
   label: NY-04
   winner: D
   winner_name: Laura Gillen
-  margin: 19.3
+  margin: 13.22
   p_winner: 0.9949
   p_d_side:
     lite: 0.9583
@@ -6116,7 +6116,7 @@ others:
         calls: 7/7
 provisional:
   basis: race calls so far (civicAPI's decision desk), not final results
-  asof: '2026-12-18T22:06:36Z'
+  asof: '2026-12-19T05:22:30Z'
   called: 485
   scoreboard:
     lite:
