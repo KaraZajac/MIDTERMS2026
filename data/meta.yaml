@@ -1,8 +1,8 @@
-generated: '2026-12-18T22:05:53Z'
+generated: '2026-12-19T05:21:42Z'
 generator: python3 -m midterms build
-asof: '2026-12-18'
+asof: '2026-12-19'
 election_day: '2026-11-03'
-sources_digest: ecb7b15a7dda531e
+sources_digest: f22bee582fe550bf
 counts:
   house_races: 435
   senate_races: 35
@@ -35,7 +35,7 @@ sources:
     2026 Connecticut gubernatorial election: 1392283774
     2026 Florida gubernatorial election: 1392222613
     2026 Georgia gubernatorial election: 1392283893
-    2026 Hawaii gubernatorial election: 1392283940
+    2026 Hawaii gubernatorial election: 1392315642
     2026 Idaho gubernatorial election: 1389326483
     2026 Illinois gubernatorial election: 1392095079
     2026 Iowa gubernatorial election: 1392275720
@@ -65,9 +65,9 @@ sources:
     2026 United States House of Representatives election in South Dakota: 1388921091
     2026 United States House of Representatives election in Vermont: 1388859948
     2026 United States House of Representatives election in Wyoming: 1389092741
-    2026 United States House of Representatives elections: 1392271974
+    2026 United States House of Representatives elections: 1392324324
     2026 United States House of Representatives elections in Alabama: 1391543475
-    2026 United States House of Representatives elections in Arizona: 1392253974
+    2026 United States House of Representatives elections in Arizona: 1392307613
     2026 United States House of Representatives elections in Arkansas: 1391997637
     2026 United States House of Representatives elections in California (districts 1–26): 1391943000
     2026 United States House of Representatives elections in California (districts 27–52): 1391997650
@@ -75,9 +75,9 @@ sources:
     2026 United States House of Representatives elections in Connecticut: 1391898548
     2026 United States House of Representatives elections in Florida: 1392029562
     2026 United States House of Representatives elections in Georgia: 1392003636
-    2026 United States House of Representatives elections in Hawaii: 1392261646
+    2026 United States House of Representatives elections in Hawaii: 1392315837
     2026 United States House of Representatives elections in Idaho: 1388667301
-    2026 United States House of Representatives elections in Illinois: 1390502791
+    2026 United States House of Representatives elections in Illinois: 1392326998
     2026 United States House of Representatives elections in Indiana: 1391298841
     2026 United States House of Representatives elections in Iowa: 1392206122
     2026 United States House of Representatives elections in Kansas: 1390755612
@@ -98,17 +98,17 @@ sources:
     2026 United States House of Representatives elections in New Mexico: 1392270919
     2026 United States House of Representatives elections in New York: 1390987489
     2026 United States House of Representatives elections in North Carolina: 1391715318
-    2026 United States House of Representatives elections in Ohio: 1392070869
+    2026 United States House of Representatives elections in Ohio: 1392338438
     2026 United States House of Representatives elections in Oklahoma: 1391205236
     2026 United States House of Representatives elections in Oregon: 1392149605
     2026 United States House of Representatives elections in Pennsylvania: 1391428526
     2026 United States House of Representatives elections in Rhode Island: 1391301714
-    2026 United States House of Representatives elections in South Carolina: 1392272489
+    2026 United States House of Representatives elections in South Carolina: 1392337390
     2026 United States House of Representatives elections in Tennessee: 1391828373
     2026 United States House of Representatives elections in Texas: 1391403397
     2026 United States House of Representatives elections in Utah: 1391302131
     2026 United States House of Representatives elections in Virginia: 1391995608
-    2026 United States House of Representatives elections in Washington: 1392207715
+    2026 United States House of Representatives elections in Washington: 1392293834
     2026 United States House of Representatives elections in West Virginia: 1392260580
     2026 United States House of Representatives elections in Wisconsin: 1392206506
     2026 United States Senate election in Alabama: 1391964066
@@ -144,13 +144,13 @@ sources:
     2026 United States Senate election in Virginia: 1391169225
     2026 United States Senate election in West Virginia: 1392084027
     2026 United States Senate election in Wyoming: 1391258753
-    2026 United States Senate elections: 1392260967
+    2026 United States Senate elections: 1392315284
     2026 United States Senate special election in Florida: 1392097072
     2026 United States Senate special election in Ohio: 1392200818
     2026 United States elections polling: 1390839671
     2026 United States gubernatorial elections: 1391719161
-    2026 Vermont gubernatorial election: 1389522511
-    2026 Wisconsin gubernatorial election: 1392206717
+    2026 Vermont gubernatorial election: 1392319207
+    2026 Wisconsin gubernatorial election: 1392309174
     2026 Wyoming gubernatorial election: 1392286590
   files:
     fec-webl26:
