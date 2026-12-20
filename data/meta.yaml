@@ -1,8 +1,8 @@
-generated: '2026-12-20T05:11:23Z'
+generated: '2026-12-20T12:28:50Z'
 generator: python3 -m midterms build
 asof: '2026-12-20'
 election_day: '2026-11-03'
-sources_digest: 4ef382bfa765e969
+sources_digest: f60a1cf77a91c90f
 counts:
   house_races: 435
   senate_races: 35
@@ -50,7 +50,7 @@ sources:
     2026 New Hampshire gubernatorial election: 1392158006
     2026 New Mexico gubernatorial election: 1392271208
     2026 New York gubernatorial election: 1392476329
-    2026 Ohio gubernatorial election: 1392390229
+    2026 Ohio gubernatorial election: 1392497399
     2026 Oklahoma gubernatorial election: 1392112133
     2026 Oregon gubernatorial election: 1392285187
     2026 Pennsylvania gubernatorial election: 1392479412
@@ -69,7 +69,7 @@ sources:
     2026 United States House of Representatives elections in Alabama: 1391543475
     2026 United States House of Representatives elections in Arizona: 1392307613
     2026 United States House of Representatives elections in Arkansas: 1391997637
-    2026 United States House of Representatives elections in California (districts 1–26): 1392479428
+    2026 United States House of Representatives elections in California (districts 1–26): 1392492616
     2026 United States House of Representatives elections in California (districts 27–52): 1392481386
     2026 United States House of Representatives elections in Colorado: 1391158253
     2026 United States House of Representatives elections in Connecticut: 1391898548
@@ -124,7 +124,7 @@ sources:
     2026 United States Senate election in Kentucky: 1392144964
     2026 United States Senate election in Louisiana: 1392352844
     2026 United States Senate election in Maine: 1392088855
-    2026 United States Senate election in Massachusetts: 1391134688
+    2026 United States Senate election in Massachusetts: 1392510151
     2026 United States Senate election in Michigan: 1392281821
     2026 United States Senate election in Minnesota: 1391120253
     2026 United States Senate election in Mississippi: 1392394486
