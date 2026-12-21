@@ -27,8 +27,8 @@ const SHOWS = [
 <section class="section board" id="board" data-live="board" data-from={meta().deadline}>
   <h2>Every race</h2>
   <div class="card board-wait" data-board-wait>
-    <p><strong>This board fills in on Election Day.</strong> From the morning of November 3 it lists every House, Senate and governor race with the time its polls close; from 6 p.m. ET, as the first polls close, it adds the counts and the calls as they come in.</p>
-    <p class="small muted">The page updates itself, so there's no need to reload. Until then, the <a href={url("/house/")}>House</a>, <a href={url("/senate/")}>Senate</a> and <a href={url("/governor/")}>governor</a> pages have the forecasts.</p>
+    {/* Shown until the scripts have the results: with JavaScript off (Tor Browser's safest setting), that is all a reader gets. */}
+    <p><strong>The results load here with JavaScript.</strong> If they don't appear, the <a href={url("/scorecard/")}>scorecard</a> lists the winner of each race it grades.</p>
   </div>
   <div class="board-main" data-board-main hidden>
     <div class="board-controls" data-anchor="board-controls">
