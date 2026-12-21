@@ -37,8 +37,8 @@ const scored = [...(sc?.races ?? [])].sort((a: any, b: any) => (a.p_winner ?? 1)
     <p class="eyebrow">Scorecard</p>
     <h1>{sc ? "How the forecast did" : "How the forecast will be graded"}</h1>
     <p class="lede">
-      The forecast is frozen before the polls open ({fmtStamp(s.deadline)}). Git timestamps the frozen snapshot, so nothing made later can
-      sneak into the record. After the polls close, each race is scored against its result.
+      The forecast was frozen before the polls opened ({fmtStamp(s.deadline)}). Git timestamped the frozen snapshot, so nothing made later could
+      sneak into the record. After the polls closed, each race was scored against its result.
     </p>
   </section>
 

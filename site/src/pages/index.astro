@@ -66,8 +66,8 @@ const distinctDays = new Set(snapshots.map((x: any) => x.asof)).size;
     {VERSIONS.map((v) => <h1 class={`v v-${v}`}>{headline(v)}</h1>)}
     <p class="lede">
       Every House district, Senate seat and governorship on the ballot on November 3, simulated{" "}
-      {Number(s.n_sims).toLocaleString("en-US")} times with correlated polling error. The forecast is frozen when the
-      polls open and graded in public once they close.
+      {Number(s.n_sims).toLocaleString("en-US")} times with correlated polling error. The forecast was frozen when the
+      polls opened and graded in public once they closed.
     </p>
     <p class="updated">Updated <Ago iso={s.generated} />{nextText && <span data-next={nextAt}> · next update about {nextText}</span>} · {s.phase === "forecast" ? `refreshed every 30 minutes until the polls open (${fmtStamp(s.deadline)})` : "final forecast, frozen for scoring"}</p>
   </section>
