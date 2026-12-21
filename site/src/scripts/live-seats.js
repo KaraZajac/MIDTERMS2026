@@ -92,7 +92,7 @@ function othersList(ids, data, N) {
     .join("; ");
 }
 
-// "Includes 32 not up this year, 2 independents who caucus with Democrats, 11 called tonight"
+// "Includes 32 not up this year, 2 independents who caucus with Democrats, 11 called"
 function wonDetail(sb, s) {
   const c = sb.c;
   const p = s === "dw" ? "D" : s === "rw" ? "R" : null;
@@ -100,12 +100,12 @@ function wonDetail(sb, s) {
     const ids = sb.races.ow;
     return ids.length ? `Includes ${ids.map((id) => sb.N?.[id]?.[1] ?? id.split(":")[1]).join(", ")}` : "";
   }
-  const held = n(c.not_up?.[p]), caucus = caucusing(c, p), fixed = n(c.fixed?.[p]), tonight = n(c.called?.[p]);
+  const held = n(c.not_up?.[p]), caucus = caucusing(c, p), fixed = n(c.fixed?.[p]), called = n(c.called?.[p]);
   const bits = [
     held ? `${fmtInt(held)} not up this year` : "",
     caucus ? `${fmtInt(caucus)} independent${caucus === 1 ? "" : "s"} who caucus with ${p === "D" ? "Democrats" : "Republicans"}` : "",
     fixed ? `${fmtInt(fixed)} uncontested` : "",
-    tonight ? `${fmtInt(tonight)} called tonight` : "",
+    called ? `${fmtInt(called)} called` : "",
   ].filter(Boolean);
   return bits.length ? `Includes ${bits.join(", ")}` : "";
 }

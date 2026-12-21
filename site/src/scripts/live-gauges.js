@@ -65,7 +65,7 @@ function frame() {
     { class: "gauges" },
     h("div", { class: "g-row" }, CHAMBERS.map(([k, name]) => gauge(k, name))),
     h("p", { class: "live-small g-cap" }, "Chances of control given the races called so far, from the frozen forecast. The tick marks where each stood before results."),
-    h("details", { class: "g-history", "data-g-history": true }, h("summary", {}, "How the chances moved tonight"), hist),
+    h("details", { class: "g-history", "data-g-history": true }, h("summary", {}, "How the chances moved on election night"), hist),
     closeBlock(),
   );
 }

@@ -1,17 +1,20 @@
-// /results/: each chamber's chance of Democratic control through the night, as
-// a small step chart (Kara's ask on Nov 4, through MIDTERMS2026), inside the
-// closed "How the chances moved tonight" under the gauges (live-gauges.js,
-// whose summary is its title). live.json's
+// /results/: each chamber's chance of Democratic control through election
+// night, as a small step chart (Kara's ask on Nov 4, through MIDTERMS2026),
+// inside the closed "How the chances moved on election night" under the gauges
+// (live-gauges.js, whose summary is its title). live.json's
 // history is [[t, house, senate, governor, called], ...], oldest first: the
 // forecast of record at the deadline, then a point whenever a chance or the
-// number of calls changed. Each value holds until the next point and the last
-// runs to now; the axis starts at 6 p.m. ET with the value in force then.
+// number of calls changed. Each value holds until the next point. The axis
+// starts at 6 p.m. ET with the value in force then and runs to now while the
+// chances move; once they have settled it ends soon after the last move (axis()).
 // One series per chart (no legend: the caption names it), a dashed 50% line,
 // a crosshair with the site's tooltip on hover, and every step as a table.
 import { pct1 } from "../lib/format.js";
-import { h, now, clock, closeClock } from "./live-util.js";
+import { h, now, clock, closeClock, day } from "./live-util.js";
 
+const HOUR = 3600000;
 const X0 = Date.parse("2026-11-03T23:00:00Z"); // 6 p.m. ET, when the first polls closed
+const QUIET = 12 * HOUR; // no move for this long: the chances have settled
 const KEYS = [
   ["house", "House", 1],
   ["senate", "Senate", 2],
@@ -46,29 +49,56 @@ export function chancesBlock() {
       "p",
       { class: "live-small" },
       "Democrats' chance of control given the races called so far, from the frozen forecast at 6 p.m. ET. Each step is a batch of calls; the dashed line is 50%.",
+      h("span", { "data-chn-end": true }),
     ),
     h("details", { class: "chn-table" }, h("summary", {}, "Every step, as a table"), h("div", { class: "chn-table-wrap", "data-chn-table": true })),
   );
 }
 
 let last = null;
-// The last step runs to now, so redraw each minute even when no new file comes.
+// Until the chances settle the last step runs to now, so redraw each minute even
+// when no new file comes.
 setInterval(() => {
-  if (last && document.visibilityState === "visible") paintChances(last.box, last.data);
+  if (last && !last.settled && document.visibilityState === "visible") paintChances(last.box, last.data);
 }, 60000);
+
+/** Where the axis ends, and when a chance last moved as readers see it (">99.9%"
+ *  to ">99.9%" is no move). Races were called until Dec 4, but nothing moved
+ *  after 11:05 p.m. on election night: an axis running on to today squeezed that
+ *  night into a sliver and smeared 190 hour labels together. */
+function axis(H, data) {
+  let moved = X0;
+  for (const [, , i] of KEYS) {
+    let shown = null;
+    for (const p of H) {
+      if (typeof p[i] !== "number") continue;
+      if (shown != null && pct1(p[i]) !== shown) moved = Math.max(moved, Date.parse(p[0]));
+      shown = pct1(p[i]);
+    }
+  }
+  const settled = data.status === "complete" || now() - moved > QUIET;
+  // Settled: the first whole hour at least half an hour on, so the level it settled at shows.
+  const tEnd = settled ? Math.ceil((moved + HOUR / 2) / HOUR) * HOUR : Math.max(now(), Date.parse(H[H.length - 1][0]) + 60000, X0 + HOUR);
+  return { tEnd, moved, settled };
+}
 
 export function paintChances(box, data) {
   const H = (Array.isArray(data?.history) ? data.history : []).filter(ok).sort((a, b) => Date.parse(a[0]) - Date.parse(b[0]));
   box.hidden = H.length === 0;
   if (!H.length) return;
-  last = { box, data };
-  const tEnd = Math.max(now(), Date.parse(H[H.length - 1][0]) + 60000, X0 + 3600000);
+  const { tEnd, moved, settled } = axis(H, data);
+  last = { box, data, settled };
   for (const [key, name, i] of KEYS) {
     const fig = box.querySelector(`[data-chn="${key}"]`);
     const steps = stepsFor(H, i, tEnd);
     fig.hidden = !steps.length;
-    if (steps.length) draw(fig, name, steps, tEnd);
+    if (steps.length) draw(fig, name, steps, tEnd, settled);
   }
+  box.querySelector("[data-chn-end]").replaceChildren(
+    settled && moved > X0
+      ? ` The chances last moved at ${clock(moved)} ET on ${day(moved)}, so the charts end at ${closeClock(tEnd)}; calls since then haven't moved them.`
+      : "",
+  );
   table(box.querySelector("[data-chn-table]"), H);
 }
 
@@ -80,8 +110,9 @@ function stepsFor(H, i, tEnd) {
     if (typeof v !== "number") continue;
     const t = Date.parse(H[k][0]);
     const next = H.slice(k + 1).find((p) => typeof p[i] === "number");
-    const to = next ? Date.parse(next[0]) : tEnd;
+    const to = Math.min(next ? Date.parse(next[0]) : tEnd, tEnd);
     if (to <= X0) continue;
+    if (t >= tEnd) break; // after the axis: the table still lists it
     // One step per point, even when the chance didn't move, so each tooltip's
     // time and call count belong together.
     out.push({ from: Math.max(t, X0), to, v, called: H[k][4], t });
@@ -93,7 +124,7 @@ function when(t) {
   return t < X0 ? "Before results (the forecast)" : `${clock(new Date(t).toISOString())} ET`;
 }
 
-function draw(fig, name, steps, tEnd) {
+function draw(fig, name, steps, tEnd, settled) {
   const x = (t) => ((t - X0) / (tEnd - X0)) * W;
   const y = (v) => 100 * (1 - v);
   const plot = fig.querySelector("[data-chn-plot]");
@@ -120,7 +151,7 @@ function draw(fig, name, steps, tEnd) {
     ["50%", 50],
     ["0%", 100],
   ].map(([t, top]) => h("span", { class: "chn-y", style: `top:${top}%` }, t));
-  const ticks = hourTicks(tEnd).map((t) => h("span", { class: t === X0 ? "chn-x is-first" : "chn-x", style: `left:${(x(t) / W) * 100}%` }, closeClock(new Date(t).toISOString())));
+  const ticks = hourTicks(tEnd, settled).map((t) => h("span", { class: t === X0 ? "chn-x is-first" : t === tEnd ? "chn-x is-last" : "chn-x", style: `left:${(x(t) / W) * 100}%` }, closeClock(new Date(t).toISOString())));
   plot.replaceChildren(svg, ...labels, ...ticks, cross, dot);
   const lastStep = steps[steps.length - 1];
   fig.querySelector("[data-chn-now]").replaceChildren("Democrats ", h("strong", {}, pct1(lastStep.v)));
@@ -139,12 +170,14 @@ function draw(fig, name, steps, tEnd) {
   plot.onpointerleave = () => plot.classList.remove("is-hover");
 }
 
-/** Whole hours (ET is a whole number of hours off UTC) from 6 p.m., spaced to fit. */
-function hourTicks(tEnd) {
-  const hours = (tEnd - X0) / 3600000;
+/** Whole hours (ET is a whole number of hours off UTC) from 6 p.m., spaced to fit;
+ *  a settled axis ends on a whole hour, so its end is labelled too. */
+function hourTicks(tEnd, settled) {
+  const hours = (tEnd - X0) / HOUR;
   const every = hours <= 5 ? 1 : hours <= 10 ? 2 : hours <= 18 ? 3 : 6;
   const out = [];
-  for (let t = X0; t <= tEnd - 0.4 * every * 3600000; t += every * 3600000) out.push(t);
+  for (let t = X0; t <= tEnd - 0.4 * every * HOUR; t += every * HOUR) out.push(t);
+  if (settled) out.push(tEnd);
   return out;
 }
 
@@ -162,7 +195,7 @@ function table(wrap, H) {
           h(
             "tr",
             {},
-            h("td", {}, Date.parse(p[0]) < X0 ? "Forecast of record" : clock(p[0])),
+            h("td", {}, Date.parse(p[0]) < X0 ? "Forecast of record" : `${day(p[0])}, ${clock(p[0])}`),
             [1, 2, 3].map((i) => h("td", {}, typeof p[i] === "number" ? pct1(p[i]) : "—")),
             h("td", {}, String(p[4] ?? "")),
           ),

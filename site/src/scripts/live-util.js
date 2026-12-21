@@ -46,6 +46,12 @@ export function clock(iso) {
     .replace("AM", "a.m.")
     .replace("PM", "p.m.");
 }
+/** "Nov 3", the Eastern date */
+export function day(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: ET });
+}
 /** Poll-closing times as people say them: "6 p.m.", "7:30 p.m.", "midnight", "1 a.m." */
 export function closeClock(iso) {
   const d = new Date(iso);

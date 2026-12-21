@@ -788,6 +788,7 @@ details.tableview[open] > summary { margin-bottom: 8px; }
 .chn-y { right: calc(100% + 6px); transform: translateY(-50%); }
 .chn-x { top: calc(100% + 6px); transform: translateX(-50%); }
 .chn-x.is-first { transform: none; }
+.chn-x.is-last { transform: translateX(-100%); }
 .chn-cross { position: absolute; top: 0; bottom: 0; width: 1px; margin-left: -0.5px; background: var(--ink-2); pointer-events: none; display: none; }
 .chn-dot { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--d); box-shadow: 0 0 0 2px var(--surface); pointer-events: none; display: none; }
 .chn-plot.is-hover .chn-cross, .chn-plot.is-hover .chn-dot { display: block; }
@@ -798,7 +799,12 @@ details.tableview[open] > summary { margin-bottom: 8px; }
 .chn-table th:first-child, .chn-table td:first-child { text-align: left; }
 .chn-table th { position: sticky; top: 0; background: var(--surface); color: var(--ink-2); font-weight: 650; }
 .hero-check-lines p { margin: 0 0 6px; }
-@media (max-width: 760px) { .chn-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 880px) { .chn-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) {
+  .chn-table table { font-size: 12px; }
+  .chn-table th, .chn-table td { padding-right: 7px; }
+  .chn-table th:last-child, .chn-table td:last-child { padding-right: 0; }
+}
 
 /* ---------- election night: a race page's county map (CountyMap.astro, scripts/live-counties.js) ---------- */
 /* four steps by margin (under 5, 5–15, 15–30, 30+ points) from the side's own
