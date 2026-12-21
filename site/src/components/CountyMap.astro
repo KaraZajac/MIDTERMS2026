@@ -8,7 +8,7 @@
 // county results arrives; a missing file, null or regions: [] keeps it hidden.
 // House districts cut across counties, so House races have no county map.
 import { surname } from "../lib/format.js";
-import { meta } from "../lib/data.js";
+import { meta, allCalled } from "../lib/data.js";
 
 interface Props {
   r: any;
@@ -77,7 +77,7 @@ const STEPS = ["under 5", "5–15", "15–30", "30+"];
           <span class="cm-key"><span class="cm-sw t" />Tied or unclear</span>
           <span class="cm-key"><span class="cm-sw u" />No votes yet</span>
         </p>
-        <p class="live-small">Margins are in points between {dName} and {rName}, among the votes counted so far. Leads can change as more ballots are counted.</p>
+        <p class="live-small">Margins are in points between {dName} and {rName}, {/* the county counts stopped on Nov 10; the line above says when */}among the votes counted {allCalled() ? "at the time shown" : "so far. Leads can change as more ballots are counted"}.</p>
       </div>
     </figure>
   )

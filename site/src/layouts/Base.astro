@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { meta, buildCommit } from "../lib/data.js";
+import { meta, buildCommit, allCalled } from "../lib/data.js";
 import { fmtStamp, url } from "../lib/format.js";
 import Ago from "../components/Ago.astro";
 
@@ -42,6 +42,7 @@ const nav = [
 const isCurrent = (href: string) =>
   href === "/" ? path === url("/") : path === url(href) || path.startsWith(url(href));
 const phase = m.phase ?? "forecast";
+const over = allCalled();
 ---
 
 <!doctype html>
@@ -134,8 +135,8 @@ const phase = m.phase ?? "forecast";
       phase === "results" && (
         <div class:list={["phase-banner", { "is-short": shortBanner }]}>
           <div class="wrap">
-            <strong>Results are coming in.</strong>{" "}
-            <span class="pb-more">The frozen forecast is being graded race by race —{" "}</span>
+            <strong>{over ? "All races are called." : "Results are coming in."}</strong>{" "}
+            <span class="pb-more">The frozen forecast {over ? "has been" : "is being"} graded race by race —{" "}</span>
             <a href={url("/scorecard/")}><span class="pb-more">see</span><span class="pb-short">See</span> the scorecard</a>.
           </div>
         </div>
@@ -300,7 +301,7 @@ const phase = m.phase ?? "forecast";
               document.getElementById("update-note-text").textContent =
                 b.phase !== note.dataset.phase
                   ? b.phase === "frozen" ? "The forecast is now frozen for scoring."
-                    : b.phase === "results" ? "Results are coming in."
+                    : b.phase === "results" ? "Results are in."
                     : "This page has been updated."
                   : "A newer forecast is out, made " + stampET(b.generated) + ".";
               note.hidden = false;

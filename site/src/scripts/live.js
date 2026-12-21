@@ -14,10 +14,10 @@
 // optional here: without them the page shows what it can.
 import { pct, pct1, url } from "../lib/format.js";
 import {
-  h, ID, TITLE, NOUN, BOARD, clock, stamp, n, sum, fmtInt, reporting, reportingText, tag, credit, expectations,
+  h, ID, TITLE, NOUN, BOARD, clock, day, dayClock, stamp, n, sum, fmtInt, reporting, reportingText, tag, credit, expectations,
   raceLink, winnerName, gainText, setSkew, schedule, closeClock, nextClosing, closedCount, stale,
   majorityLine, changedLine, seatBuckets, topTwo, candName, pairText, partyKey, otherName, settled, PLURAL,
-  voteLead, pairLead, votesText, marginText,
+  voteLead, pairLead, votesText, marginText, allCalled, firstWon, runoffDay,
 } from "./live-util.js";
 const ADJ = { D: "Democratic", R: "Republican" };
 import { renderBoard } from "./live-board.js";
@@ -106,6 +106,8 @@ function chamberCard(key, c, N, data) {
   const sub = key === "senate" ? "51 for Democrats; 50 + Vance for Republicans" : key === "governor" ? `${c.majority} of 50 for a majority` : `${c.majority} seats for control`;
   const fav = c.favorites ?? {};
   const ups = (Array.isArray(c.upsets) ? c.upsets : []).filter((id) => ID.test(id));
+  const over = allCalled(data);
+  const given = over ? "with every race called" : "given the races called so far";
   const upList = ups.slice(0, 8).flatMap((id, i) => [i ? ", " : "", raceLink(N, id, 1)]);
   return h(
     "article",
@@ -130,9 +132,9 @@ function chamberCard(key, c, N, data) {
               { k: "x", p: pc.unclear ?? 0, name: unclearName },
               { k: "r", p: pc.R, name: "Republicans" },
             ],
-            `Chance of winning ${what}, given the races called so far`,
+            `Chance of winning ${what}, ${given}`,
           ),
-          h("p", { class: "live-small" }, `Chance of control given the races called so far. Before results: Democrats ${pct1(pp.D)}, Republicans ${pct1(pp.R)}.`),
+          h("p", { class: "live-small" }, `Chance of control ${given}. Before results: Democrats ${pct1(pp.D)}, Republicans ${pct1(pp.R)}.`),
         ],
     cardSeats(key, c, data, N),
     L.seats ? h("p", { class: "live-seats" }, "Democrats' median now: ", h("strong", {}, `${L.seats.p50} ${NOUN[key]}`), ` · 80% range ${L.seats.p10}–${L.seats.p90}`) : null,
@@ -141,7 +143,7 @@ function chamberCard(key, c, N, data) {
           "p",
           { class: "live-small" },
           `The forecast's favorite won ${fav.won} of ${fav.called} called races. `,
-          ups.length ? ["Upsets: ", upList, ups.length > 8 ? ` and ${ups.length - 8} more` : "", "."] : "No upsets so far.",
+          ups.length ? ["Upsets: ", upList, ups.length > 8 ? ` and ${ups.length - 8} more` : "", "."] : over ? "No upsets." : "No upsets so far.",
         )
       : null,
   );
@@ -160,7 +162,7 @@ function ticker(data, N, chambers) {
     return h(
       "li",
       { class: [e.upset && !gone ? "is-upset" : "", flip ? "is-flip" : ""].filter(Boolean).join(" ") || null },
-      h("time", { class: "live-t", datetime: e.t }, clock(e.t)),
+      h("time", { class: "live-t", datetime: e.t }, day(e.t), h("br"), clock(e.t)),
       h(
         "div",
         {},
@@ -285,16 +287,17 @@ function raceBanner(box, data) {
   const t2 = topTwo(r);
   // An uncontested seat shows only with a count between two candidates
   // (California's same-party races): who won or leads it.
-  const fixed = r.status === "uncontested" ? settled(r, who) : null;
+  const over = allCalled(data);
+  const fixed = r.status === "uncontested" ? settled(r, who, over) : null;
   if (r.status === "uncontested" && !fixed) return null;
 
   let status;
   if (fixed) {
-    status = [h("strong", {}, fixed.text), fixed.at ? ` · called ${clock(fixed.at)} ET` : "", fixed.same ? [" · ", h("span", { class: "nowrap" }, "same-party race")] : ""];
+    status = [h("strong", {}, fixed.text), fixed.at ? ` · called ${dayClock(fixed.at)} ET` : "", fixed.same ? [" · ", h("span", { class: "nowrap" }, "same-party race")] : ""];
   } else if (called) {
     status = [
       h("strong", {}, `${who(r.winner)} wins`),
-      r.called_at ? ` · called ${clock(r.called_at)} ET` : "",
+      r.called_at ? ` · called ${dayClock(r.called_at)} ET` : "",
       r.called_by === "wikipedia" ? " per Wikipedia's results" : "",
       r.flip === true ? tag(gainText(r.party, r.held), "gain") : null,
       r.upset ? tag("Upset", "upset") : null,
@@ -343,19 +346,23 @@ function raceBanner(box, data) {
   const rcv = box.dataset.rcv === "1";
   // Under "Pingree (D) wins", "leads" reads oddly; the count goes on after a
   // call, so a decided race says "is ahead of … so far" (MIDTERMS2026, Nov 5).
+  // Once every race is called the counts are finished, and the winner "beat" the
+  // other side. Alaska's and Maine's counts are first choices, which alone don't
+  // settle the race, so there the leader "led", as would one who didn't win.
   const done = r.status === "called" || r.status === "uncontested";
-  const ahead = (a, b, by) => (done ? `${a} is ahead of ${b} by ${by} so far` : `${a} leads ${b} by ${by}`);
+  const ahead = (a, b, by, won) =>
+    over ? `${a} ${won && !rcv ? "beat" : "led"} ${b} by ${by}` : done ? `${a} is ahead of ${b} by ${by} so far` : `${a} leads ${b} by ${by}`;
   let lead = null;
   if (typeof r.margin === "number" && Number.isFinite(r.margin)) {
     const vl = voteLead(r);
     const mt = marginText(r.margin, vl, side.D.label || "D", side.R.label || "R");
     if (!vl) lead = `Two-party margin: ${mt}`;
     else if (!vl.side) lead = [h("strong", {}, `${who("D")} and ${who("R")} are tied`), ` at ${votesText(n(v?.D), rcv)} each`];
-    else lead = [h("strong", {}, ahead(who(vl.side), who(vl.side === "D" ? "R" : "D"), votesText(vl.by, rcv))), " · ", h("span", { class: "nowrap" }, `two-party margin ${mt}`)];
+    else lead = [h("strong", {}, ahead(who(vl.side), who(vl.side === "D" ? "R" : "D"), votesText(vl.by, rcv), vl.side === r.winner)), " · ", h("span", { class: "nowrap" }, `two-party margin ${mt}`)];
   } else {
     const pl = pairLead(r);
     if (pl) {
-      const text = pl.by ? ahead(candName(pl.first), candName(pl.second), votesText(pl.by)) : `${candName(pl.first)} and ${candName(pl.second)} are tied`;
+      const text = pl.by ? ahead(candName(pl.first), candName(pl.second), votesText(pl.by), firstWon(r, pl)) : `${candName(pl.first)} and ${candName(pl.second)} are tied`;
       lead = [r.status === "runoff" ? "First round: " : "", h("strong", {}, text)];
     }
   }
@@ -388,6 +395,9 @@ function raceBanner(box, data) {
       r.disputed ? " civicAPI and Wikipedia call this race differently, so it isn't treated as called." : "",
     ];
   }
+  // LA-05 and LA-06: the count above isn't November's.
+  const held = runoffDay(r, "long");
+  if (held) chance = [`This count is from the ${held} runoff, held because no candidate won a majority on November 3.`, chance ? " " : "", chance ?? ""];
 
   return h(
     "div",

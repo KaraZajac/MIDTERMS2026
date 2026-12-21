@@ -16,34 +16,17 @@ const NAMES: Record<string, string> = {
 };
 const board = sc ? Object.entries(sc.scoreboard ?? {}).sort((a: any, b: any) => (a[1].brier ?? 9) - (b[1].brier ?? 9)) : [];
 
-// Election night (Kara's ask, Nov 4, through MIDTERMS2026): every contender graded
-// on the races *called* so far, from scorecard.json's `provisional` (docs/site-data.md).
-// Calls aren't results, so it stands apart from the record below and says so.
-const prov = sc?.provisional && typeof sc.provisional === "object" && sc.provisional.scoreboard ? sc.provisional : null;
-const provBoard = prov ? Object.entries(prov.scoreboard).filter(([, v]: any) => v && typeof v.brier === "number").sort((a: any, b: any) => a[1].brier - b[1].brier) : [];
-const etClock = (iso: string) => {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "";
-  const t = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }).replace("AM", "a.m.").replace("PM", "p.m.");
-  const day = d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" });
-  return day === "Nov 3" ? `${t} ET` : `${day}, ${t} ET`;
-};
-// The chance the headline gave the winner: 1 decimal where whole percents would round to 50%.
-const pWin = (p: number) => (p >= 0.495 && p < 0.505 ? `${(p * 100).toFixed(1)}%` : pct(p));
-const provUpsets = prov
-  ? (Array.isArray(prov.races) ? prov.races : [])
-      .filter((x: any) => Array.isArray(x) && typeof x[2] === "number" && x[2] < 0.5)
-      .sort((a: any, b: any) => a[2] - b[2])
-  : [];
 const resolvedCount = typeof sc?.resolved === "number" ? sc.resolved : (sc?.races?.length ?? 0);
 // The record's "How the others did" (scorecard.json `others`) shows itself once
 // this many races have resolved: with fewer, each row is too small to mean much
-// (MIDTERMS2026, Nov 4; 11 had resolved then). The provisional one shows always.
+// (MIDTERMS2026, Nov 4; 11 had resolved then).
+// scorecard.json also has a `provisional` block, graded on race calls: shown from
+// Nov 4 until the record was complete (Dec 21, Kara's OK), not read since.
 const RECORD_OTHERS_MIN = 100;
 const scored = [...(sc?.races ?? [])].sort((a: any, b: any) => (a.p_winner ?? 1) - (b.p_winner ?? 1));
 ---
 
-<Base title="Scorecard" description="How MIDTERMS2026 will be graded: the frozen pre-election forecast against the results, race by race, next to the raters, a lean-only baseline and a coin flip.">
+<Base title="Scorecard" description={`How MIDTERMS2026 ${sc ? "did" : "will be graded"}: the frozen pre-election forecast against the results, race by race, next to the raters, a lean-only baseline and a coin flip.`}>
   <section class="page-head">
     <p class="eyebrow">Scorecard</p>
     <h1>{sc ? "How the forecast did" : "How the forecast will be graded"}</h1>
@@ -53,48 +36,11 @@ const scored = [...(sc?.races ?? [])].sort((a: any, b: any) => (a.p_winner ?? 1)
     </p>
   </section>
 
-  {prov && provBoard.length > 0 && (
-    <section class="section provisional" id="provisional">
-      <h2>Provisional: graded on the races called so far</h2>
-      <p>
-        {prov.called} race{prov.called === 1 ? "" : "s"} called as of {etClock(prov.asof)} (calls by civicAPI's decision desk, not final results).
-      </p>
-      <div class="table-scroll">
-        <table class="data">
-          <thead><tr><th>Contender</th><th class="num">Brier</th><th class="num">Log loss</th><th class="num">Right calls</th></tr></thead>
-          <tbody>
-            {provBoard.map(([k, v]: any) => (
-              <tr class={k === (sc.headline ?? "deluxe") ? "ours" : undefined}>
-                <td>{NAMES[k] ?? k}{k === (sc.headline ?? "deluxe") ? " (headline)" : ""}</td>
-                <td class="num">{v.brier.toFixed(4)}</td>
-                <td class="num">{typeof v.log_loss === "number" ? v.log_loss.toFixed(4) : "—"}</td>
-                <td class="num">{k === "coin-flip" ? "—" : typeof v.calls === "string" ? v.calls : typeof v.calls === "number" ? `${v.calls}/${v.n}` : "—"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {provUpsets.length > 0 && (
-        <p>
-          <strong>Upsets: </strong>
-          {provUpsets.map((x: any, i: number) => {
-            const r = raceById(x[0]);
-            return <>{i ? "; " : ""}{r ? <a href={url(`/${r.slug}/`)}>{r.chamber === "house" ? r.label : r.title}</a> : x[0]}: {x[1]} won; the forecast gave them {pWin(x[2])}</>;
-          })}.
-        </p>
-      )}
-      <p class="small ink-2">
-        Lower is better for both scores; a coin flip calls no race, so it has no right calls. Most races called so far are safe seats, which flatter every forecast; the close races are the real test. The scorecard of record grades final results from Wikipedia's results tables as editors add them.
-      </p>
-      {prov.others && <OthersTable others={prov.others} id="others" note="Graded on the calls so far, not final results." />}
-    </section>
-  )}
-
   {sc ? (
     <>
       <p class="callout">
-        Grading the forecast made {fmtStamp(sc.forecast_generated)} (<code>{sc.forecast}</code>, the <a href="https://github.com/KaraZajac/MIDTERMS2026/releases/tag/forecast-of-record">forecast of record</a>). {resolvedCount} race{resolvedCount === 1 ? "" : "s"} resolved
-        so far, {sc.open_count} still open. Lower is better for both scores.
+        Grading the forecast made {fmtStamp(sc.forecast_generated)} (<code>{sc.forecast}</code>, the <a href="https://github.com/KaraZajac/MIDTERMS2026/releases/tag/forecast-of-record">forecast of record</a>). {resolvedCount} race{resolvedCount === 1 ? "" : "s"}{" "}
+        {sc.open_count > 0 ? `resolved so far, ${sc.open_count} still open` : "graded"}. Lower is better for both scores.
       </p>
       <div class="table-scroll">
         <table class="data">
@@ -106,13 +52,16 @@ const scored = [...(sc?.races ?? [])].sort((a: any, b: any) => (a.p_winner ?? 1)
                 <td class="num">{v.n}</td>
                 <td class="num">{v.brier?.toFixed(4) ?? "—"}</td>
                 <td class="num">{v.log_loss?.toFixed(3) ?? "—"}</td>
-                <td class="num">{v.calls ?? "—"}</td>
+                <td class="num">{k === "coin-flip" ? "—" : (v.calls ?? "—")}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      {resolvedCount >= RECORD_OTHERS_MIN && sc.others && <OthersTable others={sc.others} id="others-record" level={2} note="Graded on the races resolved so far." />}
+      <p class="small ink-2" style="margin-top:10px">
+        A coin flip calls no race, so it has no right calls. Most races are safe seats, which flatter every forecast; the close races are the real test. Results come from Wikipedia's results tables.
+      </p>
+      {resolvedCount >= RECORD_OTHERS_MIN && sc.others && <OthersTable others={sc.others} note={sc.open_count > 0 ? "Graded on the races resolved so far." : "Graded on the final results."} />}
       {scored.length > 0 && (
         <section class="section">
           <h2>Every resolved race, biggest surprises first</h2>
@@ -184,8 +133,4 @@ const scored = [...(sc?.races ?? [])].sort((a: any, b: any) => (a.p_winner ?? 1)
 
 <style>
   tr.ours td { font-weight: 700; color: var(--ink-strong); background: var(--accent-wash); }
-  @media (max-width: 520px) {
-    .provisional :global(.data th), .provisional :global(.data td) { padding-left: 7px; padding-right: 7px; }
-    .provisional :global(.data th) { letter-spacing: 0.02em; }
-  }
 </style>

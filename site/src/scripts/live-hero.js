@@ -9,7 +9,7 @@
 // place, so the bars slide and nothing jumps under a reader.
 import { pct1, url } from "../lib/format.js";
 import {
-  h, NOUN, n, fmtInt, stamp, credit, nextClosing, schedule, closeClock, seatBuckets, majorityLine, changedLine,
+  h, NOUN, n, fmtInt, stamp, credit, nextClosing, schedule, closeClock, seatBuckets, majorityLine, changedLine, allCalled,
 } from "./live-util.js";
 import { seatBlock, paintSeats } from "./live-seats.js";
 import { feedBlock, paintFeed } from "./live-feed.js";
@@ -36,7 +36,7 @@ function frame() {
   return h(
     "div",
     { class: "hero" },
-    h("h2", { class: "sr-only" }, "Results so far"),
+    h("h2", { class: "sr-only" }, "The results"),
     h(
       "div",
       { class: "hero-top" },
@@ -59,11 +59,17 @@ function frame() {
           h("span", { class: "sb-sw dw", "aria-hidden": "true" }),
           h("span", { class: "sb-sw rw", "aria-hidden": "true" }),
           " Solid: won, uncontested, or not up this year. ",
-          h("span", { class: "sb-sw d3", "aria-hidden": "true" }),
-          h("span", { class: "sb-sw r1", "aria-hidden": "true" }),
-          " Striped: not called yet, shaded by how strongly the forecast favors a side given the calls so far (solid 95%+, likely 75%+, lean 60%+). ",
-          h("span", { class: "sb-sw tu", "aria-hidden": "true" }),
-          " Grey: toss-up (neither side at 60%) or headed to a runoff. Past the middle line is a majority. Click a segment to list its races.",
+          // for races still to be called: gone once there are none
+          h(
+            "span",
+            { "data-key-open": true },
+            h("span", { class: "sb-sw d3", "aria-hidden": "true" }),
+            h("span", { class: "sb-sw r1", "aria-hidden": "true" }),
+            " Striped: not called yet, shaded by how strongly the forecast favors a side given the calls so far (solid 95%+, likely 75%+, lean 60%+). ",
+            h("span", { class: "sb-sw tu", "aria-hidden": "true" }),
+            " Grey: toss-up (neither side at 60%) or headed to a runoff. ",
+          ),
+          "Past the middle line is a majority. Click a segment to list its races.",
         ),
       ),
       h("div", { class: "hero-feedwrap" }, feedBlock()),
@@ -86,7 +92,7 @@ function status(data) {
       ".",
     ];
   }
-  if (data.status === "complete") return [h("strong", {}, `All ${fmtInt(contested)} contested races called.`), " Final update ", stamp(data.generated), "."];
+  if (allCalled(data)) return [h("strong", {}, `All ${fmtInt(contested)} contested races called.`), " Final update ", stamp(data.generated), "."];
   return [
     h("strong", {}, `${fmtInt(c.called)} of ${fmtInt(contested)} contested races called`),
     n(c.counting) ? `, ${fmtInt(c.counting)} counting` : "",
@@ -126,7 +132,7 @@ function lines(key, c, data) {
   if (data.status === "awaiting") {
     out.push(h("p", { class: "live-small" }, `No races called yet: the stripes and the chances are the forecast.`));
   } else if (moved && P.p_control) {
-    out.push(h("p", { class: "live-small" }, `Chances given the races called so far. Before results: Democrats ${pct1(P.p_control.D)}, Republicans ${pct1(P.p_control.R)}.`));
+    out.push(h("p", { class: "live-small" }, `Chances ${allCalled(data) ? "with every race called" : "given the races called so far"}. Before results: Democrats ${pct1(P.p_control.D)}, Republicans ${pct1(P.p_control.R)}.`));
   }
   if (L.seats && L.reliable !== false) {
     out.push(
@@ -153,6 +159,7 @@ export function renderHero(box, data, N) {
   box.hidden = false;
 
   root.querySelector("[data-fixture]").hidden = !data.fixture;
+  root.querySelector("[data-key-open]").hidden = allCalled(data);
   root.querySelector("[data-status]").replaceChildren(...status(data).flat().filter((x) => x != null && x !== ""));
   root.querySelector("[data-live-next]").replaceChildren(data.status === "complete" ? "" : (nextClosing(data) ?? ""));
 

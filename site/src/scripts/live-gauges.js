@@ -9,7 +9,7 @@
 // (the sealed forecast). Under the row, the step charts of how the chances
 // moved, closed by default (live-chances.js).
 import { pct1 } from "../lib/format.js";
-import { h } from "./live-util.js";
+import { h, allCalled } from "./live-util.js";
 import { chancesBlock, paintChances } from "./live-chances.js";
 import { closeBlock, paintClose } from "./live-close.js";
 
@@ -64,7 +64,7 @@ function frame() {
     "div",
     { class: "gauges" },
     h("div", { class: "g-row" }, CHAMBERS.map(([k, name]) => gauge(k, name))),
-    h("p", { class: "live-small g-cap" }, "Chances of control given the races called so far, from the frozen forecast. The tick marks where each stood before results."),
+    h("p", { class: "live-small g-cap", "data-g-cap": true }),
     h("details", { class: "g-history", "data-g-history": true }, h("summary", {}, "How the chances moved on election night"), hist),
     closeBlock(),
   );
@@ -113,6 +113,8 @@ export function renderGauges(box, data, N) {
     fig.querySelector(".g-svg").setAttribute("aria-label", label);
   }
   box.hidden = !any;
+  root.querySelector("[data-g-cap]").textContent =
+    `Chances of control ${allCalled(data) ? "with every race called" : "given the races called so far"}, from the frozen forecast. The tick marks where each stood before results.`;
   const hist = root.querySelector("[data-chances]");
   paintChances(hist, data);
   root.querySelector("[data-g-history]").hidden = hist.hidden;

@@ -8,7 +8,7 @@
 // the lead is also a number of votes (a visitor's ask, through Kara), and the
 // count names the leader where the rounded margin reads 0.0.
 import { pct } from "../lib/format.js";
-import { h, n, raceLink, sideName, reportingText, voteLead, votesText, ranked } from "./live-util.js";
+import { h, n, raceLink, sideName, reportingText, voteLead, votesText, ranked, allCalled } from "./live-util.js";
 
 const FLOOR = 1000, TOP = 10, PHONE = 5;
 const CH = { house: "House", senate: "Senate", governor: "Governor" };
@@ -76,6 +76,7 @@ function row(id, r, N, i) {
 
 export function paintClose(box, data, N) {
   const rows = closest(data);
+  box.hidden = !rows.length && allCalled(data); // nothing left to count
   const list = box.querySelector("[data-close-list]");
   const more = box.querySelector("[data-close-more]");
   if (!rows.length) {

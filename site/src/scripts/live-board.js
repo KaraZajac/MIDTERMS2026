@@ -5,9 +5,9 @@
 // (?chamber=house&show=flips&q=PA), so it can be linked and survives a reload.
 import { pct, STATES, surname } from "../lib/format.js";
 import {
-  h, ID, tag, clock, reportingText, raceLink, sideName, sideLabel, winnerName, winnerParty, partyKey,
+  h, ID, tag, dayClock, reportingText, raceLink, sideName, sideLabel, winnerName, winnerParty, partyKey,
   gainText, decided, windowOf, closingText, stateOf, expectations, n, SEGS, segOf, wonSeg, segLabel,
-  topTwo, candName, pairText, settled, voteLead, pairLead, votesText, marginText, ranked,
+  topTwo, candName, pairText, settled, voteLead, pairLead, votesText, marginText, ranked, allCalled, runoffDay,
 } from "./live-util.js";
 
 const VIEWS = { senate: "Senate", governor: "Governors", house: "House" };
@@ -181,14 +181,14 @@ function row(id, r, data, N) {
 
   if (decided(r) && r.winner) {
     // An uncontested seat with a count between two candidates: who won or leads it.
-    const s = st === "uncontested" ? settled(r, (x) => winnerName(N, id, x, r)) : null;
+    const s = st === "uncontested" ? settled(r, (x) => winnerName(N, id, x, r), allCalled(data)) : null;
     const party = s?.party ?? winnerParty(r, N, id);
     const who = winnerName(N, id, r.winner, r);
     main = [
       h("span", { class: `key ${partyKey(party)}`, "aria-hidden": "true" }),
       h("strong", {}, s ? s.text : st === "uncontested" ? `${who}, uncontested` : `${who} wins`),
-      st === "called" && r.called_at ? h("span", { class: "brow-when" }, ` · called ${clock(r.called_at)} ET`) : null,
-      s?.at ? h("span", { class: "brow-when" }, ` · called ${clock(s.at)} ET`) : null,
+      st === "called" && r.called_at ? h("span", { class: "brow-when" }, ` · called ${dayClock(r.called_at)} ET`) : null,
+      s?.at ? h("span", { class: "brow-when" }, ` · called ${dayClock(s.at)} ET`) : null,
       s?.same ? h("span", { class: "brow-when" }, " · ", h("span", { class: "nowrap" }, "same-party race")) : null,
       r.called_by === "wikipedia" ? h("span", { class: "brow-when" }, " per Wikipedia") : null,
       r.flip === true ? tag(gainText(party, r.held), "gain") : null,
@@ -206,7 +206,10 @@ function row(id, r, data, N) {
     const or = c.lead?.side ? `, or ${votesText(c.lead.by, ranked(N, id))}` : "";
     const gap = c.m == null ? apart(r) : "";
     if (c.m != null) sub.push(`${marginText(c.m, c.lead, sideLabel(N, id, "D"), sideLabel(N, id, "R"))}${or}${or && when ? "," : ""}${when}.`);
-    else if (shares(r, t2)) sub.push(`${shares(r, t2)}${gap}${gap && when ? "," : ""}${when}.`);
+    else if (shares(r, t2)) {
+      const held = runoffDay(r); // "Dec 12 runoff: Firment 60.4%, Moore 39.6%, …"
+      sub.push(`${held ? `${held} runoff: ` : ""}${shares(r, t2)}${gap}${gap && when ? "," : ""}${when}.`);
+    }
   } else if (st === "counting") {
     const c = count(r);
     const lead = leadText(r, N, id, c, t2);
@@ -266,6 +269,7 @@ const EMPTY = {
   flips: "No seat has changed hands yet.",
   upsets: "No upsets so far.",
 };
+const EMPTY_OVER = { flips: "No seat changed hands.", upsets: "No upsets." }; // once every race is called
 
 function draw(box, data, N) {
   const out = box.querySelector("[data-board-list]");
@@ -309,7 +313,7 @@ function draw(box, data, N) {
     body = parts.length ? parts : [h("p", { class: "board-empty" }, EMPTY.all)];
   } else {
     const rows = ui.show === "flips" ? flips : ui.show === "upsets" ? upsets : g[ui.show];
-    body = rows.length ? [list(rows)] : [h("p", { class: "board-empty" }, ui.q.trim() ? EMPTY.all : EMPTY[ui.show])];
+    body = rows.length ? [list(rows)] : [h("p", { class: "board-empty" }, ui.q.trim() ? EMPTY.all : ((allCalled(data) && EMPTY_OVER[ui.show]) || EMPTY[ui.show]))];
     if (ui.show === "flips" && typeof data.held_note === "string" && data.held_note) body.push(h("p", { class: "live-small board-foot" }, data.held_note));
   }
   out.replaceChildren(expectations(), ...body);

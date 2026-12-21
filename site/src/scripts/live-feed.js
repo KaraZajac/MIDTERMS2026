@@ -7,7 +7,7 @@
 // down. New calls get a short highlight, and if the reader has scrolled the
 // list, it keeps their place as calls arrive above them.
 import { pct } from "../lib/format.js";
-import { h, ID, clock, tag, raceLink, winnerName, gainText, schedule, closeClock, now } from "./live-util.js";
+import { h, ID, clock, day, tag, raceLink, winnerName, gainText, schedule, closeClock, now } from "./live-util.js";
 
 const CH = { house: "House", senate: "Senate", governor: "Governor" };
 const FILTERS = [
@@ -88,7 +88,7 @@ function row(c, data, N, fresh) {
   return h(
     "li",
     { class: cls, "data-k": c.k },
-    h("time", { class: "fe-t", datetime: c.t }, clock(c.t)),
+    h("time", { class: "fe-t", datetime: c.t }, day(c.t), h("br"), clock(c.t)),
     h(
       "div",
       { class: "fe-body" },

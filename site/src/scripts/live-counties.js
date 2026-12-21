@@ -8,7 +8,7 @@
 // (Caddy answers null), null, regions: [] or no county that matches a shape
 // hides the map, without an error. Text goes in with textContent and dataset
 // only; names come from civicAPI.
-import { clock, n, reportingText } from "./live-util.js";
+import { dayClock, n, reportingText } from "./live-util.js";
 
 const EVERY = 120000; // ms between fetches while the page is visible
 const FULL = 95; // a county under this percent reporting gets stripes
@@ -87,7 +87,7 @@ function start(box) {
     const a = document.createElement("a");
     a.href = url;
     a.textContent = "civicAPI";
-    asof.replaceChildren(typeof t === "string" && clock(t) ? `County results as of ${clock(t)} ET · ` : "County results · ", a);
+    asof.replaceChildren(typeof t === "string" && dayClock(t) ? `County results as of ${dayClock(t)} ET · ` : "County results · ", a);
   }
 
   function schedule() {

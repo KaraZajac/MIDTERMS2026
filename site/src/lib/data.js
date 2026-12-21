@@ -41,6 +41,11 @@ export const scorecard = () => optional("scorecard.json");
 export const simParams = () => optional("sim.json");
 /** Election night: the copy of live.json the refresh commits (after the deadline). */
 export const liveFile = () => optional("live.json");
+/** Every contested race is called, no runoff left: the same rule as live-util.js's allCalled. */
+export const allCalled = () => {
+  const c = liveFile()?.counts;
+  return (c?.called ?? 0) > 0 && !c.awaiting && !c.counting && !c.runoff;
+};
 /** What each refresh changed (until the deadline). */
 export const changes = () => optional("changes.json");
 

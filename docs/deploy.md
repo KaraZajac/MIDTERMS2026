@@ -77,9 +77,13 @@ writes `/live.json`.
 - A page says "Results feed delayed" when the copy it shows is older than
   the job's cadence allows (`stale()` in `site/src/scripts/live-util.js`):
   5 minutes through Nov 5, then 15 minutes (three missed runs) through
-  Nov 10. After that the only copy is the repository's, refreshed every
-  six hours, so the warning stays off and the "Updated" time beside the
-  results says how old they are.
+  Nov 10. After that the only copy is the repository's. `refresh.yml`
+  updated it a few times a day until Dec 21, 2026, when the count was final
+  and the workflow was switched off, so the warning stays off and the
+  "Updated" time beside the results says how old they are.
+- Once every race is called (`counts` in `live.json` has nothing awaiting,
+  counting or in a runoff), the pages switch to final wording by themselves:
+  `allCalled()` in `site/src/scripts/live-util.js` and `site/src/lib/data.js`.
 - Run it once now: `systemctl start midterms-live.service`. Stop it:
   `systemctl disable --now midterms-live.timer`. Logs:
   `journalctl -u midterms-live.service`.

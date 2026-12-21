@@ -48,7 +48,7 @@ export function chancesBlock() {
     h(
       "p",
       { class: "live-small" },
-      "Democrats' chance of control given the races called so far, from the frozen forecast at 6 p.m. ET. Each step is a batch of calls; the dashed line is 50%.",
+      "Democrats' chance of control through the night, given the races called by then, from the frozen forecast at 6 p.m. ET. Each step is a batch of calls; the dashed line is 50%.",
       h("span", { "data-chn-end": true }),
     ),
     h("details", { class: "chn-table" }, h("summary", {}, "Every step, as a table"), h("div", { class: "chn-table-wrap", "data-chn-table": true })),

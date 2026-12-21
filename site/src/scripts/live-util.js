@@ -52,6 +52,8 @@ export function day(iso) {
   if (Number.isNaN(d.getTime())) return "";
   return d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: ET });
 }
+/** "Nov 4, 2:35 a.m.": a call's time. Calls ran from Nov 3 to Dec 12, so the date always shows. */
+export const dayClock = (iso) => [day(iso), clock(iso)].filter(Boolean).join(", ");
 /** Poll-closing times as people say them: "6 p.m.", "7:30 p.m.", "midnight", "1 a.m." */
 export function closeClock(iso) {
   const d = new Date(iso);
@@ -68,10 +70,17 @@ function closeRange(a, b) {
   const m = /^(.*) (a\.m\.|p\.m\.)$/.exec(x);
   return m && y.endsWith(` ${m[2]}`) ? `${m[1]}–${y}` : `${x}–${y}`;
 }
-// Base.astro turns <time data-ago> into "2 min ago (9:31 p.m. ET)" and keeps it current.
-export const stamp = (iso) => h("time", { datetime: iso, "data-ago": true }, `${clock(iso)} ET`);
+// Base.astro turns <time data-ago> into "2 min ago (Nov 3, 9:31 p.m. ET)" and keeps it current.
+export const stamp = (iso) => h("time", { datetime: iso, "data-ago": true }, `${dayClock(iso)} ET`);
 
 export const n = (x) => (typeof x === "number" && Number.isFinite(x) ? x : 0);
+/** Every contested race is called: nothing waiting, counting or headed to a
+ *  runoff. From then on the pages speak in the past tense (Kara's ask, Dec 21).
+ *  Not `status`, which was "complete" while two runoffs were still to come. */
+export const allCalled = (data) => {
+  const c = data?.counts;
+  return n(c?.called) > 0 && !n(c.awaiting) && !n(c.counting) && !n(c.runoff);
+};
 export const sum = (o) => Object.values(o ?? {}).reduce((a, b) => a + n(b), 0);
 export const fmtInt = (x) => Math.round(n(x)).toLocaleString("en-US");
 export function reporting(x) {
@@ -149,9 +158,11 @@ export const pairText = (t2) => (t2?.length === 2 ? t2.map(candName).join(" vs. 
  *  winner "other" is a call for someone else; winner "D"/"R" means ours was
  *  called or leads, so whether ours leads is read off the count: top_two's
  *  leader has exactly our side's votes. `who(side)` names "D", "R" or "other".
+ *  These races never get a call, so once every other race has one (`over`) the
+ *  leader of the finished count "wins": all 12 match Wikipedia's results (Dec 21).
  *  {text: "Eric Jones (D) leads", party: whose colour, same: one party's two
  *  candidates, at: called_at when it says "wins"}, or null. */
-export function settled(r, who) {
+export function settled(r, who, over = false) {
   const t2 = topTwo(r);
   if (r?.status !== "uncontested" || t2?.length !== 2) return null;
   const same = typeof t2[0].party === "string" && t2[0].party !== "" && t2[0].party === t2[1].party;
@@ -161,8 +172,8 @@ export function settled(r, who) {
   if (r.winner === "other") return { text: `${who("other")} wins`, party: mine, same, at };
   if (a === b) return { text: "Tied", party: mine, same, at: null };
   const ours = r.winner === "D" || r.winner === "R" ? n(r.votes?.[r.winner]) : 0;
-  if (ours > 0 && a === ours) return { text: `${who(r.winner)} ${at ? "wins" : "leads"}`, party: mine, same, at };
-  return { text: `${candName(t2[0])} leads`, party: t2[0].party || mine, same, at: null };
+  if (ours > 0 && a === ours) return { text: `${who(r.winner)} ${at || over ? "wins" : "leads"}`, party: mine, same, at };
+  return { text: `${candName(t2[0])} ${over ? "wins" : "leads"}`, party: t2[0].party || mine, same, at: null };
 }
 
 // --- leads in votes -------------------------------------------------------------
@@ -193,6 +204,19 @@ export function pairLead(r) {
   if (t2?.length !== 2 || !isCount(t2[0].votes) || !isCount(t2[1].votes)) return null;
   const by = Math.round(t2[0].votes - t2[1].votes);
   return by >= 0 ? { first: t2[0], second: t2[1], by } : null;
+}
+/** Whether a top_two's leader is the race's winner: by name when someone other
+ *  than our two sides won, else by our side's votes. */
+export const firstWon = (r, pl) =>
+  r?.winner === "other"
+    ? typeof r.winner_name === "string" && r.winner_name.trim() === pl.first.name.trim()
+    : (r?.winner === "D" || r?.winner === "R") && n(r.votes?.[r.winner]) === n(pl.first.votes);
+/** "December 12" or "Dec 12" when a called race's count is a runoff's, not Nov 3's
+ *  (live.json's optional `runoff`, a date: LA-05 and LA-06), else null. */
+export function runoffDay(r, month = "short") {
+  if (r?.status !== "called" || typeof r.runoff !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(r.runoff)) return null;
+  const d = new Date(`${r.runoff}T12:00:00Z`);
+  return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString("en-US", { month, day: "numeric", timeZone: "UTC" });
 }
 /** Alaska's and Maine's ranked-choice races report first choices: the race
  *  index's seventh field, from races.json `rules` (as RaceList.astro reads it). */
@@ -327,9 +351,9 @@ export const closedCount = (data) => schedule(data).filter((s) => Date.parse(s.t
 // in minutes, by when the server's job runs: every 5 minutes until Nov 3 22:30Z,
 // every minute through Nov 5, then every 5 minutes again from Nov 6 through
 // Nov 10 while late ballots are counted (15 minutes: three missed runs). The job
-// ends with Nov 10. After that the only copy is the repository's, refreshed every
-// six hours, and the page's updated time says enough, so the warning stays off
-// (MIDTERMS2026, Nov 4).
+// ended with Nov 10. After that the only copy is the repository's, refreshed a
+// few times a day until the count was final on Dec 21, and the page's updated
+// time says enough, so the warning stays off (MIDTERMS2026, Nov 4).
 const LIMITS = [
   [Date.parse("2026-11-03T22:30:00Z"), 12],
   [Date.parse("2026-11-06T00:00:00Z"), 5],
