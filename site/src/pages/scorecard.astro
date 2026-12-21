@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import OthersTable from "../components/OthersTable.astro";
-import { scorecard, summary, history, meta } from "../lib/data.js";
+import { scorecard, summary, history, meta, liveFile } from "../lib/data.js";
 import { raceById, sideLabel, sideKey } from "../lib/model.js";
 import { pct, fmtStamp, url, margin } from "../lib/format.js";
 
@@ -23,6 +23,12 @@ const resolvedCount = typeof sc?.resolved === "number" ? sc.resolved : (sc?.race
 // scorecard.json also has a `provisional` block, graded on race calls: shown from
 // Nov 4 until the record was complete (Dec 21, Kara's OK), not read since.
 const RECORD_OTHERS_MIN = 100;
+// Once nothing is open: the contested races, and those the record leaves out
+// (CA-24 and CA-41: no rater's rating in the forecast of record, MIDTERMS2026, Dec 21).
+const calledIds = Object.entries(liveFile()?.races ?? {}).filter(([, r]: any) => r?.status === "called").map(([id]) => id);
+const gradedIds = new Set((sc?.races ?? []).map((x: any) => x.id));
+const leftOut = sc?.open_count === 0 ? calledIds.filter((id) => !gradedIds.has(id)).map((id) => raceById(id)).filter(Boolean) : [];
+const unrated = leftOut.length > 0 && leftOut.every((r: any) => Object.keys(r.ratings ?? {}).length === 0);
 const scored = [...(sc?.races ?? [])].sort((a: any, b: any) => (a.p_winner ?? 1) - (b.p_winner ?? 1));
 ---
 
@@ -39,8 +45,8 @@ const scored = [...(sc?.races ?? [])].sort((a: any, b: any) => (a.p_winner ?? 1)
   {sc ? (
     <>
       <p class="callout">
-        Grading the forecast made {fmtStamp(sc.forecast_generated)} (<code>{sc.forecast}</code>, the <a href="https://github.com/KaraZajac/MIDTERMS2026/releases/tag/forecast-of-record">forecast of record</a>). {resolvedCount} race{resolvedCount === 1 ? "" : "s"}{" "}
-        {sc.open_count > 0 ? `resolved so far, ${sc.open_count} still open` : "graded"}. Lower is better for both scores.
+        Grading the forecast made {fmtStamp(sc.forecast_generated)} (<code>{sc.forecast}</code>, the <a href="https://github.com/KaraZajac/MIDTERMS2026/releases/tag/forecast-of-record">forecast of record</a>). {resolvedCount}
+        {sc.open_count > 0 ? ` race${resolvedCount === 1 ? "" : "s"} resolved so far, ${sc.open_count} still open` : ` of ${calledIds.length} contested races graded`}. Lower is better for both scores.
       </p>
       <div class="table-scroll">
         <table class="data">
@@ -59,7 +65,7 @@ const scored = [...(sc?.races ?? [])].sort((a: any, b: any) => (a.p_winner ?? 1)
         </table>
       </div>
       <p class="small ink-2" style="margin-top:10px">
-        A coin flip calls no race, so it has no right calls. Most races are safe seats, which flatter every forecast; the close races are the real test. Results come from Wikipedia's results tables.
+        A coin flip calls no race, so it has no right calls. Most races are safe seats, which flatter every forecast; the close races are the real test. Results come from Wikipedia's results tables.{unrated && <>{" "}{leftOut.map((r: any, i: number) => <>{i ? " and " : ""}<a href={url(`/${r.slug}/`)}>{r.chamber === "house" ? r.label : r.title}</a></>)} {leftOut.length === 1 ? "isn't" : "aren't"} graded: the forecast of record had no rater's rating for {leftOut.length === 1 ? "it" : "them"}.</>}
       </p>
       {resolvedCount >= RECORD_OTHERS_MIN && sc.others && <OthersTable others={sc.others} note={sc.open_count > 0 ? "Graded on the races resolved so far." : "Graded on the final results."} />}
       {scored.length > 0 && (

@@ -57,6 +57,6 @@ export function paintCheck(box, data, N) {
   box.querySelector("[data-check-lines]").replaceChildren(...lines);
   const card = h("a", { href: url("/scorecard/") }, "scorecard");
   box.querySelector("[data-check-note]").replaceChildren(
-    ...(over ? ["The ", card, " grades the forecast on every race's final result."] : ["Calls aren't final results; the ", card, " grades the forecast once results are in."]),
+    ...(over ? ["The ", card, " grades the forecast against the final results."] : ["Calls aren't final results; the ", card, " grades the forecast once results are in."]),
   );
 }
