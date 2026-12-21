@@ -7,6 +7,46 @@ model and pipeline that produced it. Automated six-hourly refreshes
 
 ## Unreleased — final pre-election forecast
 
+### 2026-12-21 — every race settled, and the refresh is off (no model change)
+- Every race is decided, so the refresh is stopped (Kara's decision): the
+  `refresh` workflow is disabled on GitHub (`gh workflow enable refresh.yml`
+  brings it back). The web server's own polling ended on Nov 10, as
+  scheduled.
+- **Louisiana's runoffs.** LA-05 and LA-06 still read "headed to a runoff"
+  nine days after Dec 12. `midterms live` asked civicAPI only for Nov 3's
+  races, and a runoff is a race of its own there.
+  - A third search now finds them. A runoff with votes replaces its first
+    round in live.json, marked by a new optional field, `runoff:
+    "2026-12-12"`.
+  - Gabe Firment (R) held LA-05, 83,499 to 60,718. Blake Miguez (R) won
+    LA-06 from the Democrats, 80,132 to 62,091. The House is D 260, R 175.
+  - Neither is our R-side there, so in Louisiana the only Republican in a
+    count is no longer taken for ours.
+  - Their `called_at` is civicAPI's own call time, from its race history
+    (02:51Z and 02:44Z on Dec 13), because the job wasn't asking that night.
+- **The scorecard of record is complete.** It had stood at 473 races, with
+  15 open, since Dec 12. All 15 were decided, but their own Wikipedia pages
+  never close them in a way the scorer reads:
+  - no "Republican hold" line in the results box: MI-09, NY-14, PA-15, UT-03;
+  - the box under another heading: CA-24, SC-04, VT-AL, WA-03, WA-04, and
+    the runoffs of LA-05 and LA-06;
+  - a ranked-choice table: AK-AL, ME-02;
+  - no results box: MI-02, MN-06.
+- Those races now resolve from the results table in Wikipedia's article on
+  all the House elections, by the same rules (`racepage.house_table`,
+  `score.from_house_article`), so the record still rests on Wikipedia alone.
+  Read the same way, the table agrees on the winner of all 387 graded House
+  races it could be checked against. Its figures are percentages, so these
+  margins are to a tenth of a point.
+- 487 of the 489 contested races are graded. CA-24 and CA-41 are decided
+  too, but the forecast of record had no rater's rating for either, and the
+  board counts only races every contender priced.
+- Final scores (Brier, right calls): Classic .0433, 459/487; Deluxe, the
+  headline, .0451, 460/487; Lite .0509, 454/487; the raters' consensus
+  .0538, 453/487; partisan lean only .0605, 445/487. Head to head, Deluxe
+  is ahead of 12 of the 14 other forecasters.
+- live.json's `method` sentence no longer says "so far".
+
 ### 2026-11-15 — FEC filings kept when Wikipedia renames a nominee (no model change)
 - After the deadline the build pulls only Wikipedia and carries the
   committed FEC filings over. It kept a filing only while the nominee's

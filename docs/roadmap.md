@@ -19,9 +19,10 @@
 - [x] Model frozen (2026-11-01 05:08 UTC)
 
 ## After Election Day
-- [ ] `midterms pull --only wiki --force` → `midterms score` as results
-      boxes fill in; re-score as runoffs (GA Dec 1, LA Dec 12) and recounts
-      resolve
+- [x] `midterms pull --only wiki --force` → `midterms score` as results
+      boxes fill in; re-score as runoffs (LA Dec 12; Georgia needed none)
+      and recounts resolve. Every race was settled by Dec 21, and the
+      refresh is off
 - [ ] Publish the scorecard (model versions vs. raters' consensus vs.
       baselines; markets compared locally only)
 - [ ] Postmortem: which adjustments helped (population, sponsor, house

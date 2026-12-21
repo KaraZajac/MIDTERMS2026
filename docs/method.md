@@ -372,7 +372,10 @@ Two choices keep it from overreacting:
 
 Calls and counts come from civicAPI (counts from secretaries of state,
 calls by its own decision desk; sources.md §7). The scorecard does not
-use them: it resolves races from Wikipedia's results boxes, as before.
+use them: it resolves races from Wikipedia, as before. That is the results
+box on each race's page, once it carries the line that closes it
+("Republican hold"). A House race whose page never gets there resolves from
+the results table in Wikipedia's article on all the House elections.
 The two are cross-checked: a race they call differently is shown as
 disputed and left out of the update; a race only Wikipedia has settled
 counts as called; and if civicAPI is unreachable, the committed copy

@@ -5,7 +5,8 @@ civicAPI aggregates results from secretaries of state (refreshed every
 decision desk. It is free and needs no key; its terms: "free for all
 personal, non-commercial, or commercial purposes … Attribution is required
 for non-personal projects — please either link to civicapi.org or list our
-name somewhere." Two searches cover every race the model forecasts:
+name somewhere." Two searches cover every race the model forecasts, and a
+third the runoffs held after Election Day:
 
     race/search?…&election_type=General           435 House districts and
                                                   the 35 Senate races (plus
@@ -14,6 +15,8 @@ name somewhere." Two searches cover every race the model forecasts:
     race/search?…&election_type=Statewide&type=Governor
                                                   the 36 governors (plus
                                                   territories, dropped)
+    race/search?…&type=House of Representatives   Louisiana's House runoffs,
+                                                  on Dec 12 (LA-05 and LA-06)
 
 (The governors' search used `query=Governor`, a text search, until civicAPI
 began answering it with 503 DATABASE_TIMEOUT on the morning of Nov 3; the
@@ -42,9 +45,11 @@ from midterms.pipeline.votehub import _name_tokens
 
 SEARCH = "https://civicapi.org/api/v2/race/search"
 ELECTION = "2026-11-03"
+RUNOFF = "2026-12-12"              # Louisiana's House runoffs
 QUERIES = {
     "federal": {"election_type": "General"},
     "governors": {"election_type": "Statewide", "type": "Governor"},
+    "runoffs": {"startDate": RUNOFF, "endDate": RUNOFF, "type": "House of Representatives"},
 }
 PAGE = 1000
 UA = "MIDTERMS2026-live/0.1 (+https://midterms.karazajac.io)"
@@ -52,10 +57,10 @@ ATTRIBUTION = "Results and race calls: civicAPI (civicapi.org)"
 TYPES = {"House of Representatives": "house", "US Senate": "senate", "Governor": "governor"}
 MAJORITY_RULE = {"GA"}             # a runoff when no one passes 50% (Dec 1)
 # Louisiana's House: every candidate on one ballot on Nov 3; a majority wins,
-# else the top two meet on Dec 12. Our D-side and R-side there are one
-# candidate of each party and needn't be the leaders (LA-01's are Jewett and
-# Arrington; Scalise won), so these races get no side margin, their top two
-# instead, and an outright winner's party.
+# else the top two meet on Dec 12 (RUNOFF), a race of its own on civicAPI.
+# Our D-side and R-side there are one candidate of each party and needn't be
+# the leaders (LA-01's are Jewett and Arrington; Scalise won), so these races
+# get no side margin, their top two instead, and the winner's party.
 FIRST_ROUND = "house:LA-"
 PARTY = {"Democratic": "D", "Republican": "R", "Libertarian": "L", "Green": "G"}
 
@@ -64,6 +69,13 @@ def party_code(label) -> str:
     """civicAPI's party label as ours: D, R, L, G; anyone else IND."""
     label = str(label or "")
     return next((code for name, code in PARTY.items() if label.startswith(name)), "IND")
+
+
+def _votes(cand: dict) -> int:
+    try:
+        return int(cand.get("votes") or 0)
+    except (TypeError, ValueError):
+        return 0
 
 
 def url(name: str, offset: int = 0) -> str:
@@ -192,7 +204,7 @@ def fetch_all(*, budget: float = BUDGET, cache: Path | None = None,
             continue
         if cache is not None:
             _keep(cache, name, fetched, answers[name])
-    stood_in, fresh = {}, bool(answers)              # something must be new this run
+    stood_in, fresh = {}, bool(answers.keys() - {"runoffs"})      # something must be new this run
     for name, e in errors.items():
         limit = keep if keep is not None else KEEPS.get(name, KEEP)
         old = _kept(cache, name, limit) if cache is not None and fresh else None
@@ -263,9 +275,10 @@ def result(c: dict, race: dict) -> dict:
     if i_d is not None and i_d == i_r:                   # never one candidate on both sides
         i_d = i_r = None
     # a last resort if a name stops matching on the night: the one candidate
-    # of the side's major party (never for independents, who are many)
+    # of the side's major party (never for independents, who are many, nor in
+    # Louisiana, where a runoff's only Republican needn't be ours)
     for side, want in (("D", "Democratic"), ("R", "Republican")):
-        if (i_d if side == "D" else i_r) is not None or race.get(f"{side.lower()}_side") != side:
+        if first or (i_d if side == "D" else i_r) is not None or race.get(f"{side.lower()}_side") != side:
             continue
         taken = i_r if side == "D" else i_d
         hits = [i for i, x in enumerate(cands) if i != taken and str(x.get("party", "")).startswith(want)]
@@ -279,10 +292,7 @@ def result(c: dict, race: dict) -> dict:
     winners = []
     for i, x in enumerate(cands):
         side = "D" if i == i_d else "R" if i == i_r else "other"
-        try:
-            v = int(x.get("votes") or 0)
-        except (TypeError, ValueError):
-            v = 0
+        v = _votes(x)
         votes[side] += v
         each.append(v)
         if x.get("winner") is True:
@@ -317,18 +327,24 @@ def result(c: dict, race: dict) -> dict:
 
 
 def results(civic_races: list[dict], races: dict[str, dict]) -> dict[str, dict]:
-    """race id -> result, for every forecast race civicAPI lists."""
+    """race id -> result, for every forecast race civicAPI lists. A race with
+    two rows is the later election's once that has votes (a runoff replaces
+    its first round, and says so: `runoff`, the day it was held); of two rows
+    for the same day, the fuller one."""
     ids = set(races)
-    out = {}
+    out, rank = {}, {}
     for c in civic_races:
         rid = race_id(c, ids)
         if rid is None:
             continue
-        if rid in out:                                   # a duplicate row: keep the fuller one
-            if sum(out[rid]["votes"].values()) >= sum(int(x.get("votes") or 0)
-                                                      for x in c.get("candidates") or []):
-                continue
-        out[rid] = result(c, races[rid])
+        day = str(c.get("election_date") or "")[:10]
+        votes = sum(_votes(x) for x in c.get("candidates") or [])
+        this = (votes > 0, day, votes)
+        if rid in out and this <= rank[rid]:
+            continue
+        out[rid], rank[rid] = result(c, races[rid]), this
+        if day == RUNOFF:
+            out[rid]["runoff"] = day
     return out
 
 

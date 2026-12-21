@@ -153,9 +153,12 @@ class TestUndouble(unittest.TestCase):
         self.assertEqual(r["house:NJ-07"]["votes"], {"D": 1000, "R": 900, "other": 10})
 
 
+NO_RUNOFFS = json.dumps({"count": 0, "races": []}).encode()
+
+
 class TestCivic(unittest.TestCase):
     def test_fetch_all(self):
-        # both searches side by side, each paged, in a fixed order; gzip, and a patient timeout
+        # the searches side by side, each paged, in a fixed order; gzip, and a patient timeout
         from unittest import mock
         from urllib.parse import parse_qs, urlparse
         seen = []
@@ -164,13 +167,16 @@ class TestCivic(unittest.TestCase):
             q = parse_qs(urlparse(u).query)
             seen.append((kw.get("gzip"), kw.get("timeout"), kw.get("retries")))
             off = int(q["offset"][0])
+            if q["startDate"] == q["endDate"] == [civic.RUNOFF]:
+                return json.dumps({"count": 1, "races": [{"id": "r0"}]}).encode()
+            self.assertEqual((q["startDate"], q["endDate"]), ([civic.ELECTION], [civic.ELECTION]))
             if q.get("type") == ["Governor"]:
                 return json.dumps({"count": 1, "races": [{"id": "g0"}]}).encode()
             return json.dumps({"count": 3, "races": [{"id": f"f{off}"}] if off < 3 else []}).encode()
 
         with mock.patch.object(civic.fetch, "get", fake_get):
             races, _, stood_in = civic.fetch_all()
-        self.assertEqual([r["id"] for r in races], ["f0", "f1", "f2", "g0"])
+        self.assertEqual([r["id"] for r in races], ["f0", "f1", "f2", "g0", "r0"])
         self.assertEqual(stood_in, {})
         # one attempt per call: civic retries, against its own time budget
         self.assertTrue(all(g and t >= 20 and r == 1 for g, t, r in seen))
@@ -193,6 +199,8 @@ class TestCivic(unittest.TestCase):
         left = list(errors)
 
         def fake_get(u, **kw):
+            if civic.RUNOFF in u:
+                return NO_RUNOFFS
             if "Governor" in u:
                 if left:
                     raise left.pop(0)
@@ -232,6 +240,8 @@ class TestCivic(unittest.TestCase):
         seconds (None: never), timing out like a socket when the read's
         timeout is shorter; the federal one answers at once."""
         def fake_get(u, timeout, **kw):
+            if civic.RUNOFF in u:
+                return NO_RUNOFFS
             if "Governor" not in u:
                 return json.dumps({"count": 1, "races": [{"id": "f0"}]}).encode()
             asked.append(timeout)
@@ -311,8 +321,14 @@ class TestCivic(unittest.TestCase):
 
         def all_fail(u, **kw):
             raise bad
-        with self.assertRaises(SystemExit):
-            run(all_fail)
+
+        def only_runoffs(u, **kw):                  # nothing new about Nov 3's races either
+            if civic.RUNOFF in u:
+                return NO_RUNOFFS
+            raise bad
+        for fake in (all_fail, only_runoffs):
+            with self.assertRaises(SystemExit):
+                run(fake)
         old = dt.datetime.now(dt.timezone.utc) - dt.timedelta(seconds=civic.KEEPS["governors"] + 60)
         kept.write_text(json.dumps({"fetched": old.strftime("%Y-%m-%dT%H:%M:%SZ"), "races": [{"id": "g0"}]}))
         with self.assertRaises(SystemExit) as cm:
@@ -325,6 +341,8 @@ class TestCivic(unittest.TestCase):
         (cache / ".civic-federal.json").write_text(json.dumps({"fetched": mid, "races": [{"id": "f0"}]}))
 
         def federal_fails(u, **kw):
+            if civic.RUNOFF in u:
+                return NO_RUNOFFS
             if "Governor" in u:
                 return json.dumps({"count": 1, "races": [{"id": "g0"}]}).encode()
             raise bad
@@ -434,6 +452,39 @@ class TestCivic(unittest.TestCase):
         self.assertNotIn("party", civic.result(c, RACES["senate:ME"]))
         self.assertEqual([civic.party_code(p) for p in ("Democratic", "Republican", "Libertarian", "Nonpartisan", None)],
                          ["D", "R", "L", "IND", "IND"])
+
+    def test_a_runoff_replaces_its_first_round(self):
+        # Dec 12: civicAPI lists the runoff as a race of its own, and neither
+        # finalist need be one of our sides (LA-05's are McKay and Cathey)
+        five = {"id": "house:LA-05", "state": "LA", "d_cand": "Dan McKay", "r_cand": "Stewart Cathey Jr.",
+                "d_side": "D", "r_side": "R"}
+        row = {"type": "House of Representatives", "province": "LA", "district": "LA-05", "percent_reporting": 100}
+        first = civic_race(**row, id=1, election_date="2026-11-03T05:00:00.000Z", candidates=[
+            {"name": 'Patricia "Pat" Moore', "party": "Democratic", "votes": 40789},
+            {"name": "Gabe Firment", "party": "Republican", "votes": 39131},
+            {"name": "Stewart Cathey, Jr.", "party": "Republican", "votes": 28160},
+            {"name": "Dan McKay", "party": "Democratic", "votes": 16047}])
+        runoff = civic_race(**row, id=2, election_date="2026-12-12T05:00:00.000Z", candidates=[
+            {"name": "Gabe Firment", "party": "Republican", "votes": 83499, "winner": True},
+            {"name": 'Patricia "Pat" Moore', "party": "Democratic", "votes": 60718, "winner": False}])
+        for order in ([first, runoff], [runoff, first]):                    # though the first round has more votes
+            r = civic.results(order, {"house:LA-05": five})["house:LA-05"]
+            self.assertEqual((r["civic_id"], r["status"], r["winner"], r["winner_name"], r["party"], r["runoff"]),
+                             (2, "called", "other", "Gabe Firment", "R", "2026-12-12"))
+            self.assertEqual(r["votes"], {"D": 0, "R": 0, "other": 144217})    # not Cathey's
+            self.assertEqual([(x["name"], x["votes"]) for x in r["top_two"]],
+                             [("Gabe Firment", 83499), ('Patricia "Pat" Moore', 60718)])
+            self.assertNotIn("margin", r)
+        # listed before Dec 12, without votes: still the first round
+        for x in runoff["candidates"]:
+            x.update(votes=0, winner=False)
+        for order in ([first, runoff], [runoff, first]):
+            r = civic.results(order, {"house:LA-05": five})["house:LA-05"]
+            self.assertEqual((r["civic_id"], r["status"], "runoff" in r), (1, "runoff", False))
+        # two rows for one day: the fuller one, as before
+        less = dict(first, id=3, candidates=[dict(x, votes=x["votes"] // 2) for x in first["candidates"]])
+        for order in ([first, less], [less, first]):
+            self.assertEqual(civic.results(order, {"house:LA-05": five})["house:LA-05"]["civic_id"], 1)
 
     def test_a_same_party_race(self):
         # California's top two, both Democrats: settled by party before Election
@@ -589,6 +640,19 @@ class TestSeatsAndClosings(unittest.TestCase):
             self.assertEqual((six["status"], "winner" in six, [x["name"] for x in six["top_two"]]),
                              ("runoff", False, ["Chauna Banks", "Blake Miguez"]))
             self.assertEqual(doc["events"][0]["party"], "R")
+            self.assertNotIn("runoff", one)
+        # and once the runoff has settled it
+        res["house:LA-06"] = {"status": "called", "winner": "other", "winner_name": "Blake Miguez", "party": "R",
+                              "pct_reporting": 100.0, "votes": {"D": 62091, "R": 0, "other": 80132},
+                              "runoff": "2026-12-12",
+                              "top_two": [{"name": "Blake Miguez", "party": "R", "votes": 80132},
+                                          {"name": "Chauna Banks", "party": "D", "votes": 62091}]}
+        doc = F.assemble(fc, "latest.json", False, F.race_rows(), res, None, None, "2026-12-13T03:00:00Z",
+                         draws=2000, held={"house:LA-01": "R", "house:LA-06": "D"})
+        six = doc["races"]["house:LA-06"]
+        self.assertEqual((six["winner_name"], six["flip"], six["runoff"], six["p_live"]),
+                         ("Blake Miguez", True, "2026-12-12", 0.0))
+        self.assertEqual((doc["chambers"]["house"]["called"], doc["counts"]["runoff"]), ({"R": 2}, 0))
 
     def test_a_same_party_winner_we_didnt_name(self):
         from midterms.paths import FORECAST

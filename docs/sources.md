@@ -87,7 +87,8 @@ counted. Two searches (`election_type=General`, and `query=Governor` with
 `election_type=Statewide`) list all 435 House districts, the 35 Senate
 races and the 36 governorships; `civic.py` maps each to a forecast race
 by office, state and district and each candidate to a side by name (the
-map was checked on Nov 1: 506 of 506 races, every nominee). Terms: free
+map was checked on Nov 1: 506 of 506 races, every nominee). A third search,
+for December 12, finds Louisiana's two House runoffs. Terms: free
 for any use, *"Attribution is required for non-personal projects —
 please either link to civicapi.org or list our name somewhere."* Used
 only on election night, by `midterms live` (method §10); never a model

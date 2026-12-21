@@ -162,7 +162,7 @@ $ make web-test    # the browser simulator must reproduce the Python forecast
 - **Election night never touches the record.** The live view
   (`midterms live`) conditions the frozen forecast on races as they are
   called — counts and calls from civicAPI — and the scorecard grades the
-  forecast of record against Wikipedia's results boxes.
+  forecast of record against Wikipedia's results tables.
 - **Every input is traceable.** Each Wikipedia page is pinned by revision
   id; each file by sha256 (`data/meta.yaml`). The build is deterministic:
   the same revisions and files reproduce `data/` exactly.

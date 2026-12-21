@@ -192,8 +192,16 @@ so far (civicAPI's decision desk, or Wikipedia where it called first), from
 the newest live.json (the web server's, else the committed copy), as of
 `asof`. Calls are not final results: show it apart from the scorecard of
 record (`resolved`, `scoreboard`, `races`), which resolves races from
-Wikipedia's results boxes alone. Updated with every scoring run (every 10
-minutes on election night, then with each refresh).
+Wikipedia alone: the results box on the race's page or, where a House
+race's page never closes one, the results table in Wikipedia's article on
+all the House elections (its percentages, so `margin` is to a tenth of a
+point). Updated with every scoring run (every 10 minutes on election night,
+then with each refresh).
+
+Every contender is scored on the same races, so one that some contender has
+no probability for is left out of `resolved` even once it is decided (CA-24
+and CA-41: the raters' ratings weren't in the forecast of record).
+`resolved + open_count` can be short of the contested races by those.
 
 Louisiana's House races (first round, then a Dec 12 runoff) are scored by
 the winner's party:
@@ -299,6 +307,8 @@ the newer `generated`. Every string is plain text.
                               // once two candidates have votes: the two
                               // leading candidates in the count, most votes
                               // first; party "D" | "R" | "L" | "G" | "IND"
+    runoff?,                  // "2026-12-12": this count is the runoff's, held
+                              // that day (LA-05 and LA-06), not Nov 3's
     p_pre,                    // P(D-side wins), forecast of record
     p_live                    // P(D-side wins | calls so far); 1 or 0 once called
   }},
@@ -326,9 +336,11 @@ one ballot on Nov 3: a majority wins, else the top two meet on Dec 12. Our
 D-side and R-side there are one candidate of each party, not necessarily
 the leaders, so these races have no `margin` and carry `top_two` instead
 (name a runoff's pair from it, not from the sides). `status` is `runoff`
-once 99% is counted with no one past 50%. A winner who isn't one of our
-sides is `winner: "other"` with `winner_name` and `party` (Scalise, LA-01:
-"R"). The same holds when Wikipedia's results settle it (`called_by:
+once 99% is counted with no one past 50%. When the Dec 12 runoff has votes,
+the race becomes its runoff: `votes`, `top_two`, `pct_reporting` and the
+call are the runoff's, and `runoff` is its date. A winner who isn't one of
+our sides is `winner: "other"` with `winner_name` and `party` (Scalise,
+LA-01: "R"). The same holds when Wikipedia's results settle it (`called_by:
 "wikipedia"`, e.g. a Dec 12 runoff). Such a winner counts for that party
 in `chambers` (`called`, `bloc`, `gains`) and in the conditioned forecast.
 

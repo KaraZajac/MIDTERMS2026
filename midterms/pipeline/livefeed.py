@@ -46,9 +46,9 @@ EVENTS_KEPT = 120
 MIN_MAPPED = 480          # of 506: fewer means civicAPI returned a partial list
 RELIABLE_ESS = 400
 FIXTURE_SEED = 3
-METHOD = ("The frozen forecast of record, updated only for the races called so far: each "
-          "call shifts the errors races share (national, regional, state), and the races "
-          "still out follow. Partial vote counts are not used.")
+METHOD = ("The frozen forecast of record, updated only for the races called: each call "
+          "shifts the errors races share (national, regional, state), and the races not "
+          "yet called follow. Partial vote counts are not used.")
 
 
 def now_utc() -> str:
@@ -233,6 +233,8 @@ def assemble(fc: dict, snapshot: str, of_record: bool, rows: dict, res: dict[str
                 row["margin"] = r["margin"]
             if r.get("top_two"):
                 row["top_two"] = r["top_two"]
+            if r.get("runoff"):
+                row["runoff"] = r["runoff"]                     # these votes are that day's
         row["p_pre"] = _r(p_pre)
         row["p_live"] = _r(out["races"][rid])
         races[rid] = row
@@ -371,7 +373,8 @@ def fixture_results(fc: dict, rows: dict, hour_et: float, seed: int = FIXTURE_SE
 
 # --------------------------------------------------------------------- main
 
-STOOD_IN = {"federal": "House and Senate results", "governors": "governors' results"}
+STOOD_IN = {"federal": "House and Senate results", "governors": "governors' results",
+            "runoffs": "Louisiana's runoffs"}
 HALVED_NOTE = "New York's vote counts halved: civicAPI's New York feed counts every vote twice"
 
 

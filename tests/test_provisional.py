@@ -77,6 +77,35 @@ class TestResolve(unittest.TestCase):
         self.assertEqual(S.resolve("senate:NH", m, c, "NH")["winner_side"], "D")   # plurality
         self.assertIsNone(S.resolve("senate:NH", m, c[:1], "NH"))                  # one side only
 
+    def test_the_house_article_settles_what_a_page_leaves_open(self):
+        def cand(name, party, share):
+            return {"candidate": name, "party_code": party, "votes": share}
+        left = {
+            # no results box on Michigan's page, and another spelling here
+            "house:MI-02": {"state": "MI", "d_cand": "Benjamin Ambrose", "d_side": "D",
+                            "r_cand": "John Moolenaar", "r_side": "R"},
+            # Louisiana's runoff, by the winner's party
+            "house:LA-05": {"state": "LA", "d_cand": "Dan McKay", "d_side": "D",
+                            "r_cand": "Stewart Cathey Jr.", "r_side": "R"},
+            # ranked choice: the final round, and an independent on our D-side
+            "house:AK-AL": {"state": "AK", "d_cand": "Bill Hill", "d_side": "IND",
+                            "r_cand": "Nick Begich III", "r_side": "R"},
+            "house:ME-02": {"state": "ME", "d_cand": "A", "d_side": "D", "r_cand": "B", "r_side": "R"},
+            "house:TX-01": {"state": "TX", "d_cand": "A", "d_side": "D", "r_cand": "B", "r_side": "R"},
+            "house:TX-02": {"state": "TX", "d_cand": "A", "d_side": "D", "r_cand": "B", "r_side": "R"}}
+        table = {
+            "MI-02": {"party_code": "R", "cands": [cand("John Moolenaar", "R", 61.5), cand("Ben Ambrose", "D", 37.0),
+                                                   cand("Charlotte Magoon", "G", 1.1)]},
+            "LA-05": {"party_code": "R", "cands": [cand("Gabe Firment", "R", 57.9), cand("Patricia Moore", "D", 42.1)]},
+            "AK-AL": {"party_code": "R", "cands": [cand("Nick Begich III", "R", 51.4), cand("Bill Hill", "IND", 48.6)]},
+            "ME-02": {"party_code": "R", "cands": [cand("B", "R", 48.0), cand("A", "D", 47.0), cand("C", "IND", 5.0)]},
+            "TX-01": {"party_code": "IND", "cands": [cand("C", "IND", 50.0), cand("B", "R", 30.0), cand("A", "D", 20.0)]}}
+        self.assertEqual(S.from_house_article(left, table), {
+            "house:MI-02": {"winner_side": "R", "margin": -24.9},
+            "house:LA-05": {"winner_side": "R", "winner_name": "Gabe Firment", "margin": None},
+            "house:AK-AL": {"winner_side": "R", "margin": -2.8}})
+        # still open: no majority (ME-02), a winner who is neither side (TX-01), not in the table (TX-02)
+
     def test_maine_ranks_choices_for_congress_not_governor(self):
         m = {"d_cand": "A", "d_side": "D", "r_cand": "B", "r_side": "R"}
         c = [{"candidate": "A", "votes": 120}, {"candidate": "B", "votes": 100},

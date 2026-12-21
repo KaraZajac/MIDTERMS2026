@@ -8,9 +8,13 @@ close later but nothing generated after the first polls open is scored).
 Results come from the same Wikipedia results boxes that named the
 candidates (`midterms pull --only wiki --force` after Election Day), so
 the resolution source is CC BY-SA and pinned by revision like every input.
-A race resolves when its box carries votes for both sides; races whose
-winner isn't settled (a Georgia runoff, a Louisiana Dec 12 runoff, RCV
-tabulation, a recount) stay open and are listed.
+A race resolves when its box carries votes for both sides and the line that
+closes it ('Republican hold'); races whose winner isn't settled (a Georgia
+runoff, a Louisiana Dec 12 runoff, RCV tabulation, a recount) stay open and
+are listed. Some House races' own pages never get there: no closing line,
+no box, a ranked-choice table, a runoff in a section of its own. Those
+resolve from the results table in Wikipedia's article on all the House
+elections, once it says how the race ended (from_house_article).
 
 Scored, on identical resolved races, for every contender:
 
@@ -109,8 +113,9 @@ def resolve(rid: str, m: dict, cands: list[dict], state: str) -> dict | None:
 def outcomes() -> dict:
     """race id -> {'winner_side': 'D'|'R', 'margin', ...} (resolve()) for
     races that are *called*: the results box carries its hold/gain line, so
-    partial election-night counts never resolve a race. Everything else
-    stays open until a later refresh."""
+    partial election-night counts never resolve a race. A House race its own
+    page leaves open takes its result from the House article's table, if
+    that has one. Everything else stays open until a later refresh."""
     meta = {}
     for ch in ("house", "senate", "governor"):
         with open(RACES / f"{ch}.csv", newline="") as f:
@@ -137,6 +142,40 @@ def outcomes() -> dict:
             o = resolve(x["id"], m, r["cands"], x["state"])
             if o:
                 out[x["id"]] = o
+    left = {rid: m for rid, m in meta.items()
+            if rid.startswith("house:") and not m.get("fixed") and rid not in out}
+    if left:
+        page = wiki.fetch_page(states.OVERVIEW["house"], max_age_hours=None)
+        found = from_house_article(left, rp.house_table(extract_tables(page["html"])))
+        if found:
+            print(f"  from the House article's table: {', '.join(sorted(r.split(':')[1] for r in found))}")
+        out.update(found)
+    return out
+
+
+def from_house_article(left: dict[str, dict], table: dict[str, dict]) -> dict:
+    """Outcomes of the House races their own pages leave open (`left`: race id
+    -> its row in data/races), from the House article's table
+    (racepage.house_table): by the same rules (resolve()), on the final
+    round's percentages, so the margin is to a tenth of a point. A winner
+    whose party isn't the one the table names leaves the race open."""
+    out = {}
+    for rid, m in left.items():
+        row = table.get(rid.split(":")[1])
+        if row is None:
+            continue
+        # the table's spelling of our two candidates ('Ben Ambrose') -> ours
+        names = [c["candidate"] for c in row["cands"]]
+        ours = {rp.best_label(names, m[k]): m[k] for k in ("d_cand", "r_cand") if m.get(k)}
+        o = resolve(rid, m, [{**c, "candidate": ours.get(c["candidate"], c["candidate"])}
+                             for c in row["cands"]], m["state"])
+        if o is None:
+            continue
+        side = o["winner_side"]
+        if (m["d_side"] if side == "D" else m.get("r_side") or "R") != row["party_code"]:
+            continue
+        out[rid] = {"winner_side": side, "margin": None if o["margin"] is None else round(o["margin"], 1),
+                    **({"winner_name": o["winner_name"]} if o.get("winner_name") else {})}
     return out
 
 

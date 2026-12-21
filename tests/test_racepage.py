@@ -137,6 +137,55 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class TestHouseTable(unittest.TestCase):
+    """The per-state tables of Wikipedia's article on all the House elections."""
+
+    HEAD = """<table class="wikitable"><tr><th colspan="2">District</th><th colspan="3">Incumbent</th>
+    <th colspan="2">This race</th></tr><tr><th>District</th><th>PVI</th><th>Member</th><th>Party</th>
+    <th>First elected</th><th>Results</th><th>Candidates</th></tr>"""
+
+    @staticmethod
+    def row(district, party, result, *cands):
+        items = "".join(f"<div>{c}</div>" if c.endswith(":") else f"<ul><li>▌{c}</li></ul>" for c in cands)
+        return (f"<tr><th>{district}</th><td>R+1</td><td>Someone</td><td>{party}</td><td>2020</td>"
+                f"<td>{result}</td><td>{items}</td></tr>")
+
+    def test_settled_districts(self):
+        heading = '<div class="mw-heading mw-heading2"><h2>{}</h2></div>'
+        special = """<table class="wikitable"><tr><th>District</th><th colspan="3">Incumbent</th>
+        <th colspan="2">This race</th></tr><tr><th>District</th><th>Member</th><th>Party</th>
+        <th>First elected</th><th>Results</th><th>Candidates</th></tr><tr><th>Texas&#160;18</th><td>X</td>
+        <td>Democratic</td><td>2024</td><td>Republican gain.</td><td>▌ Old Seat (Republican) 60.0%</td></tr></table>"""
+        both = ("▌ Ken Calvert (Republican) 52.5%", "▌Young Kim (Republican) 47.5%")
+        html = heading.format("Special elections") + special + heading.format("States") + self.HEAD + "".join([
+            self.row("Louisiana&#160;5", "Republican", "Incumbent retired.<br>Republican hold.",
+                     "General election:", " Patricia Moore (Democratic) 17.9%", " Gabe Firment (Republican) 17.2%",
+                     "Dan McKay (Democratic) 7.0%", "Runoff:", " Gabe Firment (Republican) 57.9%",
+                     "Patricia Moore (Democratic) 42.1%"),
+            self.row("Alaska&#160;at-large", "Republican", "Incumbent re-elected.",
+                     "First round:", " Nick Begich III (Republican) 47.5%", " Bill Hill (Independent) 41.8%",
+                     'James C. "Jim" McDermott (Libertarian) 2.6%', "Instant runoff:",
+                     " Nick Begich III (Republican) 51.4%", "Bill Hill (Independent) 48.6%"),
+            # two incumbents in one new district: a row each
+            self.row("California&#160;40", "Republican", "Incumbent lost re-election.<br>Republican loss.", *both),
+            self.row("California&#160;40", "Republican", "Incumbent re-elected.", *both),
+            self.row("Minnesota&#160;1", "Republican", "Incumbent lost re-election.<br><b>DFL gain.</b>",
+                     " Jake Johnson (DFL) 49.6%", "Brad Finstad (Republican) 49.5%"),
+            self.row("Texas&#160;18", "Democratic", "Incumbent running.", "A (Democratic)", "B (Republican)"),
+            self.row("Ohio&#160;9", "Democratic", "Incumbent re-elected.",             # the leader isn't a Democrat
+                     " A (Republican) 50.2%", "B (Democratic) 49.8%"),
+            self.row("Guam&#160;at-large", "Republican", "Incumbent re-elected.", " C (Republican) 60.0%"),
+        ]) + "</table>"
+        got = rp.house_table(extract_tables(html))
+        self.assertEqual(sorted(got), ["AK-AL", "CA-40", "LA-05", "MN-01"])
+        self.assertEqual([(c["candidate"], c["party_code"], c["votes"]) for c in got["LA-05"]["cands"]],
+                         [("Gabe Firment", "R", 57.9), ("Patricia Moore", "D", 42.1)])
+        self.assertEqual([(c["candidate"], c["party_code"], c["votes"]) for c in got["AK-AL"]["cands"]],
+                         [("Nick Begich III", "R", 51.4), ("Bill Hill", "IND", 48.6)])
+        self.assertEqual({k: v["party_code"] for k, v in got.items()},
+                         {"AK-AL": "R", "CA-40": "R", "LA-05": "R", "MN-01": "D"})
+
+
 class TestCalled(unittest.TestCase):
     BOX = """<div class="mw-heading mw-heading2"><h2>General election</h2></div>
     <div class="mw-heading mw-heading3"><h3>Results</h3></div>

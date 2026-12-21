@@ -208,6 +208,9 @@ def check_live(g: Gate) -> None:
                     and isinstance(top, list) and len(top) == 2
                     and all(isinstance(x.get("votes"), int) and x.get("party") in ("D", "R", "L", "G", "IND")
                             for x in top), f"live {rid}: top_two {top!r}")
+        if "runoff" in r:
+            g.check(rid.startswith(civic.FIRST_ROUND) and r["runoff"] == civic.RUNOFF and "votes" in r,
+                    f"live {rid}: runoff {r['runoff']!r}")
     for c in ("house", "senate", "governor"):
         ch = (doc.get("chambers") or {}).get(c)
         g.check(ch is not None, f"live.json lacks {c}")

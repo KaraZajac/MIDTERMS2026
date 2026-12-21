@@ -19,6 +19,7 @@ import re
 
 from midterms.pipeline import wikipolls as wp
 from midterms.pipeline.htmltable import Table
+from midterms.pipeline.states import ABBR
 
 PARTY_CODES = {
     "democratic": "D", "democratic party": "D", "democratic–farmer–labor": "D",
@@ -351,6 +352,46 @@ def infobox_nominees(lead: list[Table]) -> list[dict]:
         if out:
             return out
     return []
+
+
+_DISTRICT = re.compile(r"^(.+?)\s(\d+|at-large)$")
+_SHARE = re.compile(r"^▌?\s*(.+?)\s*\(([^()]+)\)\s*(\d+(?:\.\d+)?)%")
+
+
+def house_table(tables: list[Table]) -> dict[str, dict]:
+    """The results in Wikipedia's article on all the House elections: one
+    table per state (… | Party | … | Results | Candidates), one row per
+    incumbent. {'LA-05': {'party_code': the winner's party, 'cands': the
+    candidates as results_box gives them, their percentages as `votes`}},
+    for each district whose Results cell says how it ended ('Incumbent
+    re-elected', 'Republican hold', 'Democratic gain').
+
+    Where a first round decided nothing, its list is followed by a 'Runoff:'
+    or 'Instant runoff:' one, and the last list counts. A district whose
+    leader isn't of the party its Results cell names is left out."""
+    out = {}
+    for t in tables:
+        g = t.grid()
+        head = [c.text if c else "" for c in g[1]] if len(g) > 2 else []
+        if head[-2:] != ["Results", "Candidates"] or "Party" not in head or t.heading.startswith("Special"):
+            continue                                    # special elections fill the old Congress's seats
+        for row in g[2:]:
+            if len(row) < len(head) or row[0] is None or row[-1] is None or row[-2] is None:
+                continue
+            m = _DISTRICT.match(row[0].text)
+            if not m or m[1] not in ABBR:               # the delegates' seats
+                continue
+            won = re.search(r"(\S+) (?:hold|gain)\b", row[-2].text)
+            holder = row[head.index("Party")]
+            party = (party_code(won[1]) if won else party_code(holder.text)
+                     if holder is not None and re.search(r"\bre-elected\b", row[-2].text) else None)
+            last = max((i for i, ln in enumerate(row[-1].lines) if ln.endswith(":")), default=-1)
+            cands = [{"party": x[2], "party_code": party_code(x[2]), "candidate": x[1], "votes": float(x[3])}
+                     for x in map(_SHARE.match, row[-1].lines[last + 1:]) if x]
+            if party and cands and max(cands, key=lambda c: c["votes"])["party_code"] == party:
+                label = f"{ABBR[m[1]]}-" + ("AL" if m[2] == "at-large" else f"{int(m[2]):02d}")
+                out[label] = {"party_code": party, "cands": cands}
+    return out
 
 
 _CALLED = re.compile(r"\b(hold|gain|flip|pickup|win)\b", re.I)
