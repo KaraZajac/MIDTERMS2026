@@ -7,6 +7,15 @@ model and pipeline that produced it. Automated six-hourly refreshes
 
 ## Unreleased — final pre-election forecast
 
+### 2026-12-23 — one wrong margin on the scorecard (no model change)
+- Alabama's 5th read R+9.8 and is now R+6.4. The results box on Wikipedia's
+  Alabama page gives Dale Strong 152,386 votes. Its own total and percentages
+  need 142,386, which is what the page's summary table and infobox say, and
+  civicAPI too.
+- The scorer now puts that one figure right (`score.TYPOS`), so grading the
+  races again can't bring it back.
+- The winner is the same, so no grade or score changes.
+
 ### 2026-12-21 — every race settled, and the refresh is off (no model change)
 - Every race is decided, so the refresh is stopped (Kara's decision): the
   `refresh` workflow is disabled on GitHub (`gh workflow enable refresh.yml`

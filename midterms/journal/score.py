@@ -69,6 +69,10 @@ def frozen_forecast() -> tuple[dict, Path]:
 
 MAJORITY_RULE = {"GA"}            # statewide: runoff (Dec 1) below 50%
 RCV = {"ME", "AK"}                 # ranked-choice: first-round totals can mislead
+# Votes a results box has wrong, by its own page: (race, candidate, what the box
+# says) -> the votes. AL-05's has one digit off. The page's summary table and
+# infobox have 142,386, and only that fits the box's total and percentages.
+TYPOS = {("house:AL-05", "Dale Strong", 152386): 142386}
 
 
 def needs_majority(rid: str, state: str) -> bool:
@@ -90,7 +94,8 @@ def resolve(rid: str, m: dict, cands: list[dict], state: str) -> dict | None:
     the leader, with a majority, wins for the side of their party; the
     model forecasts the eventual party winner (method §9). A winner of
     neither side's party leaves the race open."""
-    votes = {c["candidate"]: c["votes"] for c in cands if c.get("votes")}
+    votes = {c["candidate"]: TYPOS.get((rid, c["candidate"], c["votes"]), c["votes"])
+             for c in cands if c.get("votes")}
     total = sum(votes.values())
     if rid.startswith(civic.FIRST_ROUND):
         lead = max((c for c in cands if c.get("votes")), key=lambda c: c["votes"], default=None)

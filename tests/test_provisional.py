@@ -77,6 +77,17 @@ class TestResolve(unittest.TestCase):
         self.assertEqual(S.resolve("senate:NH", m, c, "NH")["winner_side"], "D")   # plurality
         self.assertIsNone(S.resolve("senate:NH", m, c[:1], "NH"))                  # one side only
 
+    def test_a_known_typo_is_put_right(self):
+        """Wikipedia's box for AL-05 has one digit wrong; once it's fixed there, nothing changes."""
+        m = {"d_cand": "Andrew Sneed", "d_side": "D", "r_cand": "Dale Strong", "r_side": "R"}
+        right = {"winner_side": "R", "d_votes": 125311, "r_votes": 142386, "margin": -6.38}
+        for strong in (152386, 142386):
+            box = [{"candidate": "Dale Strong", "votes": strong}, {"candidate": "Andrew Sneed", "votes": 125311},
+                   {"candidate": "Write-in", "votes": 294}]
+            self.assertEqual(S.resolve("house:AL-05", m, box, "AL"), right)
+        box[0]["votes"] = 152386                                        # the same number anywhere else stands
+        self.assertEqual(S.resolve("house:AL-04", m, box, "AL")["margin"], -9.75)
+
     def test_the_house_article_settles_what_a_page_leaves_open(self):
         def cand(name, party, share):
             return {"candidate": name, "party_code": party, "votes": share}

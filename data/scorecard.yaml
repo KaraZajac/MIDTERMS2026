@@ -534,7 +534,7 @@ races:
   label: AL-05
   winner: R
   winner_name: Dale Strong
-  margin: -9.75
+  margin: -6.38
   p_winner: 0.9996
   p_d_side:
     lite: 0.0181
