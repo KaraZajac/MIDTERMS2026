@@ -2,7 +2,7 @@
 
 [![validate](https://github.com/KaraZajac/MIDTERMS2026/actions/workflows/ci.yml/badge.svg)](https://github.com/KaraZajac/MIDTERMS2026/actions/workflows/ci.yml)
 [![refresh](https://github.com/KaraZajac/MIDTERMS2026/actions/workflows/refresh.yml/badge.svg)](https://github.com/KaraZajac/MIDTERMS2026/actions/workflows/refresh.yml)
-[![code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![code: BSD-3-Clause](https://img.shields.io/badge/code-BSD--3--Clause-blue.svg)](LICENSE)
 [![data: CC BY-SA 4.0](https://img.shields.io/badge/data-CC%20BY--SA%204.0-lightgrey.svg)](DATA-RIGHTS.md)
 
 **An open, FiveThirtyEight-style forecast of the 2026 U.S. midterm elections:
@@ -203,7 +203,7 @@ Questions and ideas are welcome in this project's thread in [The Abyss](https://
 
 ## Licensing
 
-Code: [MIT](LICENSE). Derived data in `data/`: **CC BY-SA 4.0**, because it
+Code: [BSD-3-Clause](LICENSE). Derived data in `data/`: **CC BY-SA 4.0**, because it
 builds on Wikipedia and Dave's Redistricting App, both share-alike — with
 the attribution chain in [DATA-RIGHTS.md](DATA-RIGHTS.md).
 

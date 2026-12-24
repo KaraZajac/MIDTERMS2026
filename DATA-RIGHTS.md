@@ -1,7 +1,7 @@
 # Data rights and attribution
 
 This repository is original code plus **derived research tables** built from
-third-party election data. Rights are layered: the code is [MIT](LICENSE);
+third-party election data. Rights are layered: the code is [BSD-3-Clause](LICENSE);
 the derived data in `data/` is **CC BY-SA 4.0** — share-alike because it
 incorporates Wikipedia content and Dave's Redistricting App data, both
 licensed CC BY-SA 4.0 — and inherits the attribution requirements below.
@@ -22,7 +22,7 @@ with `midterms pull`) and are not redistributed here.
 | Election-night results | `data/site/live.json` (each race's count, share reported and call, with the forecast conditioned on the calls) | civicAPI (`civicapi.org/api/v2/race/search`): counts from secretaries of state; race calls by civicAPI's decision desk | Free for personal, non-commercial and commercial use, including publishing live results; **attribution required**: "Results and race calls: civicAPI (civicapi.org)" |
 | Seat holders | `data/holders/holders.csv` (the party holding each seat now: the baseline for seats changing hands) | Clerk of the U.S. House of Representatives, member list (`clerk.house.gov/xml/lists/MemberData.xml`, published October 1, 2026); Senate and governor incumbents from the Wikipedia pages above | Clerk: **public domain** (U.S. government); Wikipedia: CC BY-SA 4.0 |
 | Poll closing times | `curated/poll_closing.yaml` | 270toWin, "Poll Closing Times" (`270towin.com/poll-closing-times`) | Facts (closing hours set by state law), entered by hand with the source cited; nothing copied beyond the times |
-| Original contributions | the pipeline, model and journal code; adjustments, averages, forecasts, the backtest and scorecard | this project | code MIT; data outputs CC BY-SA 4.0 (attribution chains to the sources above) |
+| Original contributions | the pipeline, model and journal code; adjustments, averages, forecasts, the backtest and scorecard | this project | code BSD-3-Clause; data outputs CC BY-SA 4.0 (attribution chains to the sources above) |
 
 ## Deliberately not used
 
