@@ -8,11 +8,12 @@
 // (Caddy answers null), null, regions: [] or no county that matches a shape
 // hides the map, without an error. Text goes in with textContent and dataset
 // only; names come from civicAPI.
-import { dayClock, n, reportingText } from "./live-util.js";
+import { say } from "./say.js";
+import { decimal } from "./words.js";
+import { SIDE, dayClock, n, reportingText } from "./live-util.js";
 
 const EVERY = 120000; // ms between fetches while the page is visible
 const FULL = 95; // a county under this percent reporting gets stripes
-const fmt = new Intl.NumberFormat("en-US");
 
 const box = document.querySelector("[data-county-map]");
 if (box) start(box);
@@ -20,7 +21,7 @@ if (box) start(box);
 function start(box) {
   const src = box.dataset.src;
   const paths = new Map([...box.querySelectorAll("path.cty")].map((p) => [p.dataset.fips, p]));
-  const names = { D: box.dataset.dname || "D-side", R: box.dataset.rname || "R-side" };
+  const names = { D: box.dataset.dname || SIDE.D, R: box.dataset.rname || SIDE.R };
   const from = Date.parse(box.dataset.from ?? "");
   const local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
   const asof = box.querySelector("[data-cm-asof]");
@@ -46,7 +47,7 @@ function start(box) {
     for (const p of paths.values()) {
       p.dataset.c = "u";
       p.removeAttribute("data-partial");
-      p.dataset.tipValue = `${p.dataset.name}: no votes yet`;
+      p.dataset.tipValue = say("{county}: no votes yet", { county: p.dataset.name });
     }
     let matched = 0;
     for (const g of regions) {
@@ -58,25 +59,27 @@ function start(box) {
       // civicAPI's own name, without a trailing note like New York's
       // "(Active Registered Voters: 211,266)"; the Census name if it has none
       const raw = typeof g.name === "string" ? g.name.replace(/\s*\([^)]*\)\s*$/, "").trim() : "";
-      const name = raw || p.dataset.name;
+      const county = raw || p.dataset.name;
       if (total <= 0) {
-        p.dataset.tipValue = `${name}: no votes yet`;
+        p.dataset.tipValue = say("{county}: no votes yet", { county });
         continue;
       }
       const m = typeof g.margin === "number" && Number.isFinite(g.margin) ? g.margin : null;
-      const rep = reportingText({ pct_reporting: g.pct_reporting, votes: v });
-      const tail = `${rep ? `${rep}, ` : ""}${fmt.format(total)} votes`;
+      // with votes there is always a word on how much is in
+      const t = { county, reporting: reportingText({ pct_reporting: g.pct_reporting, votes: v }), votes: say("{n} votes", { n: total }) };
       if (m == null) {
         p.dataset.c = "n"; // votes, but no two-way margin: a side didn't match
-        p.dataset.tipValue = `${name}: ${tail}`;
+        p.dataset.tipValue = say("{county}: {reporting}, {votes}##Kent: 45% reporting, 4,321 votes", t);
       } else if (m === 0) {
         p.dataset.c = "t";
-        p.dataset.tipValue = `${name}: tied, ${tail}`;
+        p.dataset.tipValue = say("{county}: tied, {reporting}, {votes}##Kent: tied, 45% reporting, 4,321 votes", t);
       } else {
         const a = Math.abs(m);
         const side = m > 0 ? "D" : "R";
         p.dataset.c = side.toLowerCase() + (a < 5 ? 1 : a < 15 ? 2 : a < 30 ? 3 : 4);
-        p.dataset.tipValue = `${name}: ${names[side]} +${a < 0.05 ? "<0.1" : a.toFixed(1)}, ${tail}`;
+        t.who = names[side];
+        t.points = decimal(a < 0.05 ? "<0.1" : a.toFixed(1));
+        p.dataset.tipValue = say("{county}: {who} +{points}, {reporting}, {votes}##Kent: Brown +12.3, 45% reporting, 4,321 votes", t);
       }
       const pr = g.pct_reporting;
       if (typeof pr !== "number" || pr < FULL) p.setAttribute("data-partial", "");
@@ -87,7 +90,7 @@ function start(box) {
     const a = document.createElement("a");
     a.href = url;
     a.textContent = "civicAPI";
-    asof.replaceChildren(typeof t === "string" && dayClock(t) ? `County results as of ${dayClock(t)} ET · ` : "County results · ", a);
+    asof.replaceChildren(typeof t === "string" && dayClock(t) ? say("County results as of {when} ET", { when: dayClock(t) }) : say("County results"), " · ", a);
   }
 
   function schedule() {

@@ -124,6 +124,8 @@ const lamText = (() => {
 
 <script>
   import { createEngine } from "../../../sim/simulator.mjs";
+  import { num, say } from "../scripts/say.js";
+  import { decimal, margin, pct1, sayNodes } from "../scripts/words.js";
 
   type Out = any;
   const $ = (sel: string, el: ParentNode = document) => el.querySelector(sel) as HTMLElement;
@@ -136,9 +138,7 @@ const lamText = (() => {
   let base: Out = null;
   const forced: Record<string, "D" | "R"> = {};
   const ver = () => document.documentElement.dataset.version || "deluxe";
-  const fmtM = (v: number) => (Math.abs(v) < 0.05 ? "Even" : `${v > 0 ? "D" : "R"}+${Math.abs(v).toFixed(1)}`);
   const pctS = (p: number) => (p < 0.005 ? "<1%" : p > 0.995 ? ">99%" : `${Math.round(p * 100)}%`);
-  const pct1 = (p: number) => (p < 0.0005 ? "<0.1%" : p > 0.9995 ? ">99.9%" : `${(p * 100).toFixed(1)}%`);
 
   function readHash() {
     const h = new URLSearchParams(location.hash.slice(1));
@@ -178,7 +178,7 @@ const lamText = (() => {
       if (!p) continue;
       const h = (p / max) * 84;
       const cls = x >= majority ? "f-d" : ch === "governor" && x === majority - 1 ? "f-tu" : "f-r";
-      html += `<rect class="${cls}" x="${((x - s0) * band + gap / 2).toFixed(1)}" y="${(90 - h).toFixed(1)}" width="${(band - gap).toFixed(1)}" height="${h.toFixed(1)}"><title>${x}: ${(p * 100).toFixed(1)}%</title></rect>`;
+      html += `<rect class="${cls}" x="${((x - s0) * band + gap / 2).toFixed(1)}" y="${(90 - h).toFixed(1)}" width="${(band - gap).toFixed(1)}" height="${h.toFixed(1)}"><title>${x}: ${decimal((p * 100).toFixed(1))}%</title></rect>`;
     }
     const xl = (majority - s0) * band;
     html += `<line class="nss" x1="${xl}" x2="${xl}" y1="0" y2="90" stroke="var(--ink-2)" />`;
@@ -203,12 +203,18 @@ const lamText = (() => {
       bx.style.flex = `${c.p.unclear || 0} 1 0`;
       bx.style.display = (c.p.unclear || 0) > 0.002 ? "" : "none";
       br.style.flex = `${c.p.R} 1 0`;
-      const noun = ch === "governor" ? "governorships" : "seats";
-      $('[data-out="seats"]', card).innerHTML = `Democrats' median: <strong>${c.seats.p50} ${noun}</strong> · 80% range ${c.seats.p10}–${c.seats.p90}`;
+      const median = document.createElement("strong");
+      median.textContent = ch === "governor" ? say("{n} governorships", { n: c.seats.p50 }) : say("{n} seats", { n: c.seats.p50 });
+      $('[data-out="seats"]', card).replaceChildren(
+        ...sayNodes((v: any) => say("Democrats' median: {seats}", v), { seats: median }),
+        " · ",
+        say("80% range {low}–{high}##of seats", { low: c.seats.p10, high: c.seats.p90 }),
+      );
       drawHist($('[data-out="hist"]', card) as unknown as SVGElement, $('[data-out="axis"]', card), c.hist, maj, ch);
       const b = base?.chambers[ch];
       const d = b ? c.p.D - b.p.D : 0;
-      $('[data-out="delta"]', card).textContent = Math.abs(d) >= 0.0005 ? `${d > 0 ? "+" : "−"}${Math.abs(d * 100).toFixed(1)} points for Democrats vs. no changes` : "Same as with no changes";
+      const change = (d > 0 ? "+" : "−") + decimal(Math.abs(d * 100).toFixed(1));
+      $('[data-out="delta"]', card).textContent = Math.abs(d) >= 0.0005 ? say("{change} points for Democrats vs. no changes##percentage points more or less than without the reader's changes: +3.2", { change }) : say("Same as with no changes");
     }
     for (const li of document.querySelectorAll<HTMLElement>(".sim-race")) {
       const p = out.races[li.dataset.id!];
@@ -217,10 +223,13 @@ const lamText = (() => {
       (li.querySelector(".sr-num strong") as HTMLElement).textContent = pctS(p);
     }
     const share = out.accepted / out.nSims;
+    const match = { count: num(out.accepted), n: out.nSims };
     status.textContent =
       out.accepted === 0
-        ? "No simulation matches every call you've made. Undo one."
-        : `${out.accepted.toLocaleString("en-US")} of ${out.nSims.toLocaleString("en-US")} simulations match your scenario${share < 0.05 ? " — few enough that the numbers get noisy" : ""}.`;
+        ? say("No simulation matches every call you've made. Undo one.")
+        : share < 0.05
+          ? say("{count} of {n} simulations match your scenario — few enough that the numbers get noisy.", match)
+          : say("{count} of {n} simulations match your scenario.", match);
   }
 
   let queued = false;
@@ -230,9 +239,12 @@ const lamText = (() => {
     requestAnimationFrame(() => {
       queued = false;
       const sh = +shift.value, ns = +natscale.value;
-      $("#shift-out").textContent = sh === 0 ? "No shift" : `${Math.abs(sh).toFixed(1)} pts toward ${sh > 0 ? "Democrats" : "Republicans"}`;
-      $("#shift-env").textContent = `Generic ballot ${fmtM(sim.national_mu + sh)}`;
-      $("#natscale-out").textContent = ns === 1 ? `As modeled (±${sim.shared.sd_national} pts)` : ns === 0 ? "None: the polls are exactly right nationally" : `${ns}× as modeled (±${(sim.shared.sd_national * ns).toFixed(1)} pts)`;
+      const points = decimal(Math.abs(sh).toFixed(1));
+      $("#shift-out").textContent = sh === 0 ? say("No shift") : sh > 0 ? say("{points} pts toward Democrats", { points }) : say("{points} pts toward Republicans", { points });
+      $("#shift-env").textContent = say("Generic ballot {margin}", { margin: margin(sim.national_mu + sh, "D", "R") });
+      $("#natscale-out").textContent = ns === 1 ? say("As modeled (±{points} pts)", { points: decimal(String(sim.shared.sd_national)) })
+        : ns === 0 ? say("None: the polls are exactly right nationally")
+          : say("{times}× as modeled (±{points} pts)", { times: decimal(String(ns)), points: decimal((sim.shared.sd_national * ns).toFixed(1)) });
       const out = engine.run({ version: ver(), shift: sh, natScale: ns, forced });
       render(out);
       writeHash();
@@ -273,7 +285,7 @@ const lamText = (() => {
   $("#share").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(location.href);
-      status.textContent = "Link copied.";
+      status.textContent = say("Link copied.");
     } catch {
       status.textContent = location.href;
     }
@@ -290,13 +302,13 @@ const lamText = (() => {
       sim = await res.json();
       readHash();
       paintCalls();
-      status.textContent = "Drawing 10,000 simulations…";
+      status.textContent = say("Drawing {n} simulations…", { n: N });
       await new Promise((r) => setTimeout(r, 30));
       engine = createEngine(sim, { nSims: N, seed: 20261103 });
       base = engine.run({ version: ver() });
       rerun();
     } catch (err) {
-      status.textContent = "The simulator could not load. Try reloading the page.";
+      status.textContent = say("The simulator could not load. Try reloading the page.");
       console.error(err);
     }
   })();

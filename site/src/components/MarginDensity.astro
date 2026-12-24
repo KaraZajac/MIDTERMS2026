@@ -106,14 +106,15 @@ const cdf = JSON.stringify({ x: x.map((v) => +v.toFixed(2)), F: F.map((v) => +v.
 </figure>
 
 <script>
+  import { say } from "../scripts/say.js";
   import { showTip, hideTip } from "../scripts/tooltip.js";
+  import { decimal } from "../scripts/words.js";
   for (const plot of document.querySelectorAll<HTMLElement>("[data-cdf]")) {
     if (plot.dataset.wired) continue;
     plot.dataset.wired = "1";
     const d = JSON.parse(plot.dataset.cdf!);
     const line = plot.querySelector<HTMLElement>(".xhair")!;
     const lo = d.x[0], hi = d.x[d.x.length - 1];
-    const fmt = (v: number) => (Math.abs(v) < 0.05 ? "Even" : `${v > 0 ? d.dl : d.rl}+${Math.abs(v).toFixed(1)}`);
     plot.addEventListener("pointermove", (e) => {
       const r = plot.getBoundingClientRect();
       const fx = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1);
@@ -127,8 +128,15 @@ const cdf = JSON.stringify({ x: x.map((v) => +v.toFixed(2)), F: F.map((v) => +v.
       line.classList.add("on");
       const better = v >= 0 ? 1 - F : F;
       const who = v >= 0 ? d.dn : d.rn;
-      showTip(`${(better * 100).toFixed(0)}% of simulations`, `${who} by ${fmt(v).replace(/^.*\+/, "")} points or more`, e.clientX, e.clientY);
-      if (Math.abs(v) < 0.05) showTip(`${((1 - F) * 100).toFixed(0)}% ${d.dn} · ${(F * 100).toFixed(0)}% ${d.rn}`, "Win either way", e.clientX, e.clientY);
+      if (Math.abs(v) < 0.05) showTip(`${((1 - F) * 100).toFixed(0)}% ${d.dn} · ${(F * 100).toFixed(0)}% ${d.rn}`, say("Win either way"), e.clientX, e.clientY);
+      else {
+        showTip(
+          say("{share} of simulations##above the next line: Brown by 3.4 points or more", { share: `${(better * 100).toFixed(0)}%` }),
+          say("{who} by {points} points or more##wins by that margin", { who, points: decimal(Math.abs(v).toFixed(1)) }),
+          e.clientX,
+          e.clientY,
+        );
+      }
     });
     plot.addEventListener("pointerleave", () => { line.classList.remove("on"); hideTip(); });
   }

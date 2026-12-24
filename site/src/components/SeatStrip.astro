@@ -73,11 +73,11 @@ const order = sorted("deluxe");
 </figure>
 
 <script>
+  import { say } from "../scripts/say.js";
+  import { RATINGS } from "../scripts/words.js";
+
   const V = ["lite", "classic", "deluxe"];
-  const LABEL: Record<string, string> = {
-    d3: "Solid D", d2: "Likely D", d1: "Lean D", tu: "Toss-up", r1: "Lean R", r2: "Likely R", r3: "Solid R",
-    i3: "Solid Ind.", i2: "Likely Ind.", i1: "Lean Ind.", na: "No forecast",
-  };
+  const LABEL: Record<string, string> = RATINGS;
   const pct = (p: number) => (p < 0.005 ? "<1%" : p > 0.995 ? ">99%" : `${Math.round(p * 100)}%`);
   const strip = document.getElementById("seat-strip");
   let painted = "deluxe";
@@ -95,7 +95,7 @@ const order = sorted("deluxe");
       const fav = r.p >= 0.5;
       r.e.className = `sq ${r.k}${i === 217 ? " pivot" : ""}`;
       r.e.dataset.tipValue = `${r.e.dataset.l}: ${pct(fav ? r.p : 1 - r.p)} ${fav ? r.e.dataset.cd : r.e.dataset.cr}`;
-      r.e.dataset.tipLabel = `Seat ${i + 1} of 435 · ${LABEL[r.k] ?? ""}`;
+      r.e.dataset.tipLabel = `${say("Seat {rank} of 435##the House's seats, from the safest Democratic one to the safest Republican one", { rank: i + 1 })} · ${LABEL[r.k] ?? ""}`;
     });
     strip.append(...rows.map((r) => r.e));
   }

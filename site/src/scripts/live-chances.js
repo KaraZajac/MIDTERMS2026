@@ -9,16 +9,17 @@
 // chances move; once they have settled it ends soon after the last move (axis()).
 // One series per chart (no legend: the caption names it), a dashed 50% line,
 // a crosshair with the site's tooltip on hover, and every step as a table.
-import { pct1 } from "../lib/format.js";
-import { h, now, clock, closeClock, day } from "./live-util.js";
+import { say } from "./say.js";
+import { pct1, sayNodes } from "./words.js";
+import { h, CHAMBER, now, clock, closeClock, day, dayClock, et } from "./live-util.js";
 
 const HOUR = 3600000;
 const X0 = Date.parse("2026-11-03T23:00:00Z"); // 6 p.m. ET, when the first polls closed
 const QUIET = 12 * HOUR; // no move for this long: the chances have settled
 const KEYS = [
-  ["house", "House", 1],
-  ["senate", "Senate", 2],
-  ["governor", "Governors", 3],
+  ["house", CHAMBER.house, 1],
+  ["senate", CHAMBER.senate, 2],
+  ["governor", CHAMBER.governor, 3],
 ];
 const W = 1000; // viewBox units across; 100 down
 const SVG = "http://www.w3.org/2000/svg";
@@ -48,10 +49,10 @@ export function chancesBlock() {
     h(
       "p",
       { class: "live-small" },
-      "Democrats' chance of control through the night, given the races called by then, from the frozen forecast at 6 p.m. ET. Each step is a batch of calls; the dashed line is 50%.",
+      say("Democrats' chance of control through the night, given the races called by then, from the frozen forecast at 6 p.m. ET. Each step is a batch of calls; the dashed line is 50%."),
       h("span", { "data-chn-end": true }),
     ),
-    h("details", { class: "chn-table" }, h("summary", {}, "Every step, as a table"), h("div", { class: "chn-table-wrap", "data-chn-table": true })),
+    h("details", { class: "chn-table" }, h("summary", {}, say("Every step, as a table")), h("div", { class: "chn-table-wrap", "data-chn-table": true })),
   );
 }
 
@@ -94,10 +95,9 @@ export function paintChances(box, data) {
     fig.hidden = !steps.length;
     if (steps.length) draw(fig, name, steps, tEnd, settled);
   }
+  const ends = { time: clock(moved), day: day(moved), end: closeClock(tEnd) };
   box.querySelector("[data-chn-end]").replaceChildren(
-    settled && moved > X0
-      ? ` The chances last moved at ${clock(moved)} ET on ${day(moved)}, so the charts end at ${closeClock(tEnd)}; calls since then haven't moved them.`
-      : "",
+    settled && moved > X0 ? ` ${say("The chances last moved at {time} ET on {day}, so the charts end at {end}; calls since then haven't moved them.", ends)}` : "",
   );
   table(box.querySelector("[data-chn-table]"), H);
 }
@@ -121,7 +121,7 @@ function stepsFor(H, i, tEnd) {
 }
 
 function when(t) {
-  return t < X0 ? "Before results (the forecast)" : `${clock(new Date(t).toISOString())} ET`;
+  return t < X0 ? say("Before results (the forecast)") : et(clock(new Date(t).toISOString()));
 }
 
 function draw(fig, name, steps, tEnd, settled) {
@@ -140,7 +140,7 @@ function draw(fig, name, steps, tEnd, settled) {
   // A hit area per step, the full height: the site's tooltip reads it.
   for (const st of steps) {
     const r = s("rect", { class: "chn-hit", x: x(st.from).toFixed(1), y: 0, width: Math.max(0.5, x(st.to) - x(st.from)).toFixed(1), height: 100 });
-    r.dataset.tipValue = `${when(st.t)} · Democrats ${pct1(st.v)} · ${st.called ?? 0} called`;
+    r.dataset.tipValue = [when(st.t), say("Democrats {chance}", { chance: pct1(st.v) }), say("{n} called##races, by that time", { n: st.called ?? 0 })].join(" · ");
     r.dataset.tipLabel = name;
     svg.append(r);
   }
@@ -154,9 +154,9 @@ function draw(fig, name, steps, tEnd, settled) {
   const ticks = hourTicks(tEnd, settled).map((t) => h("span", { class: t === X0 ? "chn-x is-first" : t === tEnd ? "chn-x is-last" : "chn-x", style: `left:${(x(t) / W) * 100}%` }, closeClock(new Date(t).toISOString())));
   plot.replaceChildren(svg, ...labels, ...ticks, cross, dot);
   const lastStep = steps[steps.length - 1];
-  fig.querySelector("[data-chn-now]").replaceChildren("Democrats ", h("strong", {}, pct1(lastStep.v)));
+  fig.querySelector("[data-chn-now]").replaceChildren(...sayNodes((v) => say("Democrats {chance}", v), { chance: h("strong", {}, pct1(lastStep.v)) }).filter(Boolean));
   plot.setAttribute("role", "img");
-  plot.setAttribute("aria-label", `${name}: Democrats' chance of control, ${pct1(steps[0].v)} at 6 p.m. ET, ${pct1(lastStep.v)} now.`);
+  plot.setAttribute("aria-label", say("{chamber}: Democrats' chance of control, {start} at 6 p.m. ET, {last} now.", { chamber: name, start: pct1(steps[0].v), last: pct1(lastStep.v) }));
   plot.onpointermove = (e) => {
     const b = plot.getBoundingClientRect();
     const f = Math.min(1, Math.max(0, (e.clientX - b.left) / b.width));
@@ -187,7 +187,7 @@ function table(wrap, H) {
     h(
       "table",
       {},
-      h("thead", {}, h("tr", {}, ["Time (ET)", "House", "Senate", "Governors", "Called"].map((t) => h("th", { scope: "col" }, t)))),
+      h("thead", {}, h("tr", {}, [say("Time (ET)"), CHAMBER.house, CHAMBER.senate, CHAMBER.governor, say("Called##table heading: how many races had been called by then")].map((t) => h("th", { scope: "col" }, t)))),
       h(
         "tbody",
         {},
@@ -195,13 +195,13 @@ function table(wrap, H) {
           h(
             "tr",
             {},
-            h("td", {}, Date.parse(p[0]) < X0 ? "Forecast of record" : `${day(p[0])}, ${clock(p[0])}`),
+            h("td", {}, Date.parse(p[0]) < X0 ? say("Forecast of record##the forecast that counts, frozen before the polls opened") : dayClock(p[0])),
             [1, 2, 3].map((i) => h("td", {}, typeof p[i] === "number" ? pct1(p[i]) : "—")),
             h("td", {}, String(p[4] ?? "")),
           ),
         ),
       ),
     ),
-    H.length > 200 ? h("p", { class: "live-small" }, `The latest 200 of ${H.length} steps.`) : "",
+    H.length > 200 ? h("p", { class: "live-small" }, say("The latest 200 of {n} steps.", { n: H.length })) : "",
   );
 }

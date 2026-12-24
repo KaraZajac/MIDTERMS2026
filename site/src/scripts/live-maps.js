@@ -10,7 +10,12 @@
 // night, when civicAPI's desk called races slowly): the leader's lighter colour
 // under stripes, like a seat bar's projected segments (data-res-lead). It is
 // never a call, so the label says "Leading", never "wins" or "projected".
-import { ID, dayClock, allCalled, reportingText, winnerName, winnerParty, partyKey, gainText, decided, windowOf, closingText, sideName, n, settled, voteLead, votesText, ranked } from "./live-util.js";
+import { say } from "./say.js";
+import { decimal } from "./words.js";
+import {
+  ID, COUNTING, RUNOFF, SAME_PARTY, calledOn, allCalled, raceName, reportingText, winnerName, winnerParty, wins, uncontested, partyKey, gainText, decided, windowOf, closingText,
+  sideName, n, settled, voteLead, votesText, ranked,
+} from "./live-util.js";
 
 const FIGS = "[data-live-map]";
 const CELLS = "[data-res-id], #seat-strip .sq[data-id]";
@@ -37,7 +42,7 @@ function paintCell(el, data, N) {
   const id = el.dataset.resId ?? el.dataset.id;
   const r = ID.test(id ?? "") ? data.races?.[id] : null;
   if (!r || typeof r !== "object") return;
-  const title = N?.[id]?.[0] ?? id.split(":")[1];
+  const title = raceName(N, id);
   const done = decided(r) && r.winner;
   // An uncontested seat with a count between two candidates: who won or leads it.
   const s = done && r.status === "uncontested" ? settled(r, (x) => winnerName(N, id, x, r), allCalled(data)) : null;
@@ -51,28 +56,32 @@ function paintCell(el, data, N) {
 
   let value, label = title;
   if (done) {
-    value = s ? s.text : r.status === "uncontested" ? `${winnerName(N, id, r.winner, r)}, uncontested` : `${winnerName(N, id, r.winner, r)} wins`;
+    const who = winnerName(N, id, r.winner, r);
+    value = s ? s.text : r.status === "uncontested" ? uncontested(who) : wins(who);
     const bits = [title];
-    if (r.status === "called" && r.called_at) bits.push(`called ${dayClock(r.called_at)} ET`);
-    if (s?.at) bits.push(`called ${dayClock(s.at)} ET`);
-    if (s?.same) bits.push("same-party race");
+    if (r.status === "called" && r.called_at) bits.push(calledOn(r.called_at));
+    if (s?.at) bits.push(calledOn(s.at));
+    if (s?.same) bits.push(SAME_PARTY);
     if (r.flip === true) bits.push(gainText(party, r.held));
-    if (r.upset === true) bits.push("upset");
+    if (r.upset === true) bits.push(say("upset##the forecast's favorite lost this race"));
     label = bits.join(" · ");
   } else if (ahead) {
     // "Leading: Kaine (D) +12.3 (45,210 votes), 45% reporting"
-    const by = Math.abs(r.margin) < 0.05 ? "<0.1" : Math.abs(r.margin).toFixed(1);
-    const who = sideName(N, id, ahead) ?? (ahead === "D" ? "Democratic side" : "Republican side");
-    const rep = reportingText(r);
     const vl = voteLead(r);
-    value = `Leading: ${who} +${by}${vl?.side ? ` (${votesText(vl.by, ranked(N, id))})` : ""}${rep ? `, ${rep}` : ""}`;
+    const v = {
+      who: sideName(N, id, ahead) ?? (ahead === "D" ? say("Democratic side") : say("Republican side")),
+      points: decimal(Math.abs(r.margin) < 0.05 ? "<0.1" : Math.abs(r.margin).toFixed(1)),
+      votes: vl?.side ? votesText(vl.by, ranked(N, id)) : "",
+      reporting: reportingText(r), // never null here: a leader has votes
+    };
+    value = v.votes ? say("Leading: {who} +{points} ({votes}), {reporting}##reporting: 45% reporting", v) : say("Leading: {who} +{points}, {reporting}##reporting: 45% reporting", v);
   } else if (r.status === "counting") {
     const m = typeof r.margin === "number" && Math.abs(r.margin) >= 0.05 ? r.margin : null;
     const lead = m == null ? null : sideName(N, id, m > 0 ? "D" : "R");
-    value = ["Counting", reportingText(r)].filter(Boolean).join(" · ");
-    label = lead ? `${title} · ${lead} leads by ${Math.abs(m).toFixed(1)}` : title;
+    value = [COUNTING, reportingText(r)].filter(Boolean).join(" · ");
+    label = lead ? `${title} · ${say("{who} leads by {points}##percentage points", { who: lead, points: decimal(Math.abs(m).toFixed(1)) })}` : title;
   } else if (r.status === "runoff") {
-    value = "Headed to a runoff";
+    value = RUNOFF;
   } else {
     value = closingText(windowOf(data, id));
   }

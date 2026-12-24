@@ -3,7 +3,9 @@
 // status, upset flag and p_pre (the D-side's chance before results), and
 // chambers.*.upsets (race ids, biggest upset first). Calls aren't results; the
 // scorecard grades the forecast once they're in.
-import { pct, url } from "../lib/format.js";
+import { url } from "./words.js";
+import { say } from "./say.js";
+import { pct, sayNodes } from "./words.js";
 import { h, raceLink, sideLabel, allCalled } from "./live-util.js";
 
 const COMPETITIVE = 0.75; // "competitive": the favorite had under 75% before results
@@ -13,13 +15,11 @@ export function checkBlock() {
   return h(
     "section",
     { class: "hero-check", "data-check": true, hidden: true },
-    h("h3", {}, "Forecast check"),
+    h("h3", {}, say("Forecast check")),
     h("div", { class: "hero-check-lines", "data-check-lines": true }),
     h("p", { class: "live-small", "data-check-note": true }),
   );
 }
-
-const plural = (k, word) => `${k} ${word}${k === 1 ? "" : "s"}`;
 
 /** The winner's chance before results: p_pre for the D-side, 1 − p_pre for the R-side. */
 function winnerPre(r) {
@@ -35,11 +35,16 @@ export function paintCheck(box, data, N) {
   const comp = called.filter(([, r]) => typeof r.p_pre === "number" && Math.max(r.p_pre, 1 - r.p_pre) < COMPETITIVE);
   const compWon = comp.filter(([, r]) => r.upset !== true).length;
   const over = allCalled(data);
+  const score = h("strong", {}, say("{won} of {n}##races", { won: called.length - upsets, n: called.length }));
+  const one = called.length === 1;
   const lines = [
-    h("p", {}, `The forecast's favorite ${over ? "won" : "has won"} `, h("strong", {}, `${called.length - upsets} of ${called.length}`), ` ${called.length === 1 ? "race" : "races"} called${over ? "" : " so far"}.`),
+    h("p", {}, over
+      ? sayNodes((v) => say(one ? "The forecast's favorite won {score} race called." : "The forecast's favorite won {score} races called.", v), { score })
+      : sayNodes((v) => say(one ? "The forecast's favorite has won {score} race called so far." : "The forecast's favorite has won {score} races called so far.", v), { score })),
   ];
   if (comp.length) {
-    lines.push(h("p", {}, `In the ${plural(comp.length, "competitive race")} called (the favorite under 75%), the favorite won ${compWon}.`));
+    const v = { n: comp.length, won: compWon };
+    lines.push(h("p", {}, say(comp.length === 1 ? "In the {n} competitive race called (the favorite under 75%), the favorite won {won}." : "In the {n} competitive races called (the favorite under 75%), the favorite won {won}.", v)));
   }
   // Each chamber lists its upsets biggest first; across chambers, order by the
   // winner's chance before results, smallest first.
@@ -49,14 +54,19 @@ export function paintCheck(box, data, N) {
   ids.sort((a, b) => winnerPre(data.races[a]) - winnerPre(data.races[b]));
   if (ids.length) {
     const items = ids.slice(0, SHOW).flatMap((id, i) => {
-      const r = data.races[id];
-      return [i ? "; " : "", raceLink(N, id, id.startsWith("house:") ? 1 : 0), ` (${sideLabel(N, id, r.winner)} won; the forecast gave the ${r.winner}-side ${pct(winnerPre(r))})`];
+      const r = data.races[id], dem = r.winner === "D";
+      const v = { race: raceLink(N, id, id.startsWith("house:") ? 1 : 0), winner: sideLabel(N, id, r.winner), chance: pct(winnerPre(r)) };
+      return [
+        i ? "; " : "",
+        dem ? sayNodes((x) => say("{race} ({winner} won; the forecast gave the D-side {chance})##one of a list of upsets: TN-04 (D won; the forecast gave the D-side 3%)", x), v)
+          : sayNodes((x) => say("{race} ({winner} won; the forecast gave the R-side {chance})##one of a list of upsets: OH-09 (R won; the forecast gave the R-side 31%)", x), v),
+      ];
     });
-    lines.push(h("p", {}, h("strong", {}, "Upsets: "), ...items, ids.length > SHOW ? `; and ${ids.length - SHOW} more` : "", "."));
+    lines.push(h("p", {}, h("strong", {}, say("Upsets:##before a list of races"), " "), ...items, ids.length > SHOW ? ["; ", say("and {n} more##races, at the end of a list", { n: ids.length - SHOW })] : "", "."));
   }
   box.querySelector("[data-check-lines]").replaceChildren(...lines);
-  const card = h("a", { href: url("/scorecard/") }, "scorecard");
+  const scorecard = h("a", { href: url("/scorecard/") }, say("scorecard##a link inside a sentence: The scorecard grades the forecast"));
   box.querySelector("[data-check-note]").replaceChildren(
-    ...(over ? ["The ", card, " grades the forecast against the final results."] : ["Calls aren't final results; the ", card, " grades the forecast once results are in."]),
+    ...sayNodes((v) => (over ? say("The {scorecard} grades the forecast against the final results.", v) : say("Calls aren't final results; the {scorecard} grades the forecast once results are in.", v)), { scorecard }),
   );
 }

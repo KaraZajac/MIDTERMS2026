@@ -7,21 +7,20 @@
 // forecast's favourite. A phone shows 5 and a button for the rest. Since Nov 5
 // the lead is also a number of votes (a visitor's ask, through Kara), and the
 // count names the leader where the rounded margin reads 0.0.
-import { pct } from "../lib/format.js";
-import { h, n, raceLink, sideName, reportingText, voteLead, votesText, ranked, allCalled } from "./live-util.js";
+import { say } from "./say.js";
+import { decimal, pct } from "./words.js";
+import { h, n, OFFICE, SIDE, TIED, raceLink, sideName, reportingText, voteLead, votesText, ranked, allCalled } from "./live-util.js";
 
 const FLOOR = 1000, TOP = 10, PHONE = 5;
-const CH = { house: "House", senate: "Senate", governor: "Governor" };
-const fmt = new Intl.NumberFormat("en-US");
 
 export function closeBlock() {
   return h(
     "section",
     { class: "close-races", "data-close": true, "aria-labelledby": "close-title" },
-    h("h2", { class: "close-title", id: "close-title" }, "Closest races still counting"),
+    h("h2", { class: "close-title", id: "close-title" }, say("Closest races still counting")),
     h("ol", { class: "close-list", "data-close-list": true }),
     h("button", { type: "button", class: "btn close-more", "data-close-more": true, hidden: true }),
-    h("p", { class: "live-small" }, "Uncalled races with at least 1,000 votes counted, closest first by the margin in percentage points, not votes. Leads can change as more ballots are counted."),
+    h("p", { class: "live-small" }, say("Uncalled races with at least 1,000 votes counted, closest first by the margin in percentage points, not votes. Leads can change as more ballots are counted.")),
   );
 }
 
@@ -34,7 +33,7 @@ function gap(r) {
 /** [[id, race], ...]: the closest races counting, at most TOP. */
 export function closest(data) {
   return Object.entries(data?.races ?? {})
-    .filter(([id, r]) => CH[id.split(":")[0]] && r && r.status === "counting" && typeof r.margin === "number" && Number.isFinite(r.margin) && n(r.votes?.D) + n(r.votes?.R) >= FLOOR)
+    .filter(([id, r]) => OFFICE[id.split(":")[0]] && r && r.status === "counting" && typeof r.margin === "number" && Number.isFinite(r.margin) && n(r.votes?.D) + n(r.votes?.R) >= FLOOR)
     .sort((a, b) => gap(a[1]) - gap(b[1]) || (a[0] < b[0] ? -1 : 1))
     .slice(0, TOP);
 }
@@ -46,30 +45,30 @@ function row(id, r, N, i) {
   const side = vl ? vl.side : r.margin > 0 ? "D" : r.margin < 0 ? "R" : null;
   const a = Math.abs(r.margin);
   const lead = side
-    ? h("span", { class: `close-lead ${side === "D" ? "d" : "r"}` }, `${sideName(N, id, side) ?? (side === "D" ? "D-side" : "R-side")} +${a < 0.05 ? "<0.1" : a.toFixed(1)}`)
-    : h("span", { class: "close-lead t" }, "Tied");
+    ? h("span", { class: `close-lead ${side === "D" ? "d" : "r"}` }, `${sideName(N, id, side) ?? SIDE[side]} +${decimal(a < 0.05 ? "<0.1" : a.toFixed(1))}`)
+    : h("span", { class: "close-lead t" }, TIED);
   const v = r.votes && typeof r.votes === "object" ? r.votes : {};
   const total = n(v.D) + n(v.R) + n(v.other);
   const fav = typeof r.p_pre === "number" ? (r.p_pre >= 0.5 ? "D" : "R") : null;
   return h(
     "li",
     { class: `close-row${i >= PHONE ? " is-extra" : ""}`, "data-race": id },
-    h("span", { class: "close-ch" }, CH[ch]),
+    h("span", { class: "close-ch" }, OFFICE[ch]),
     h("span", { class: "close-name" }, raceLink(N, id, ch === "house" ? 1 : 0)),
     h("span", { class: "close-leadcell" }, lead),
     // one grid cell each on a desktop (display: contents); its own line on a phone
     h(
       "span",
       { class: "close-meta" },
-      h("span", { class: "close-ahead" }, vl?.side ? `${votesText(vl.by, ranked(N, id))} ahead` : ""),
+      h("span", { class: "close-ahead" }, vl?.side ? say("{votes} ahead##how far the leader is ahead: 1,795 votes ahead", { votes: votesText(vl.by, ranked(N, id)) }) : ""),
       // reporting over votes counted on a desktop; inline on a phone
       h(
         "span",
         { class: "close-count" },
         h("span", { class: "close-rep" }, reportingText(r) ?? ""),
-        h("span", { class: "close-votes" }, `${fmt.format(total)} votes`),
+        h("span", { class: "close-votes" }, say("{n} votes", { n: total })),
       ),
-      h("span", { class: "close-fc" }, fav ? `Forecast: ${sideName(N, id, fav) ?? `${fav}-side`} ${pct(Math.max(r.p_pre, 1 - r.p_pre))}` : ""),
+      h("span", { class: "close-fc" }, fav ? say("Forecast: {who} {chance}", { who: sideName(N, id, fav) ?? SIDE[fav], chance: pct(Math.max(r.p_pre, 1 - r.p_pre)) }) : ""),
     ),
   );
 }
@@ -80,14 +79,14 @@ export function paintClose(box, data, N) {
   const list = box.querySelector("[data-close-list]");
   const more = box.querySelector("[data-close-more]");
   if (!rows.length) {
-    list.replaceChildren(h("li", { class: "close-empty" }, "No close races counting right now."));
+    list.replaceChildren(h("li", { class: "close-empty" }, say("No close races counting right now.")));
     more.hidden = true;
     return;
   }
   list.replaceChildren(...rows.map(([id, r], i) => row(id, r, N, i)));
   const extra = rows.length - PHONE;
   more.hidden = extra <= 0;
-  const label = () => (box.classList.contains("is-open") ? "Show fewer" : `Show ${extra} more`);
+  const label = () => (box.classList.contains("is-open") ? say("Show fewer##races") : say("Show {n} more##races", { n: extra }));
   more.textContent = label();
   more.onclick = () => {
     box.classList.toggle("is-open");

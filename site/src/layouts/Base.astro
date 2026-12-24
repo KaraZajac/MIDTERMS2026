@@ -199,6 +199,17 @@ const over = allCalled();
         var d = document.documentElement;
         function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
+        // scripts/say.js in small, which a script in the page can't import:
+        // sentences go through it whole, so that other languages have their own.
+        // It fills in only ages and a time of day, never a large number or a name.
+        var page = d.lang || "en", locale = page === "en" ? "en-US" : page === "ar" ? "ar-u-nu-latn" : page;
+        function say(text, values) {
+          var forms = text.split("##")[0].split("||"), t = forms.shift();
+          var form = values && typeof values.n === "number" ? new Intl.PluralRules(locale).select(values.n) + ":" : ":";
+          forms.forEach(function (f) { if (f.indexOf(form) === 0) t = f.slice(form.length); });
+          return t.replace(/\{(\w+)\}/g, function (_, k) { return values[k]; });
+        }
+
         // theme
         var tb = document.getElementById("theme-toggle");
         function theme() { return d.dataset.theme === "mocha" ? "mocha" : "latte"; }
@@ -248,12 +259,12 @@ const over = allCalled();
         var skew = 0;
         function ago(ms) {
           var m = Math.floor(ms / 60000);
-          if (m < 1) return "just now";
-          if (m < 60) return m + " min ago";
+          if (m < 1) return say("just now");
+          if (m < 60) return say("{n} min ago", { n: m });
           var h = Math.floor(m / 60);
-          if (h < 24) return h + (h === 1 ? " hour ago" : " hours ago");
+          if (h < 24) return say(h === 1 ? "{n} hour ago" : "{n} hours ago", { n: h });
           var n = Math.floor(h / 24);
-          return n + (n === 1 ? " day ago" : " days ago");
+          return say(n === 1 ? "{n} day ago" : "{n} days ago", { n: n });
         }
         function paintAges() {
           document.querySelectorAll("time[data-ago]").forEach(function (t) {
@@ -279,11 +290,11 @@ const over = allCalled();
         var note = document.getElementById("update-note");
         var mine = note.dataset.generated + "|" + note.dataset.phase;
         var shown = mine;
-        function stampET(iso) {
+        function timeET(iso) {
           return new Date(iso)
-            .toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" })
+            .toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" })
             .replace("AM", "a.m.")
-            .replace("PM", "p.m.") + " ET";
+            .replace("PM", "p.m.");
         }
         function checkBuild() {
           if (document.hidden) return;
@@ -300,10 +311,10 @@ const over = allCalled();
               shown = key;
               document.getElementById("update-note-text").textContent =
                 b.phase !== note.dataset.phase
-                  ? b.phase === "frozen" ? "The forecast is now frozen for scoring."
-                    : b.phase === "results" ? "Results are in."
-                    : "This page has been updated."
-                  : "A newer forecast is out, made " + stampET(b.generated) + ".";
+                  ? b.phase === "frozen" ? say("The forecast is now frozen for scoring.")
+                    : b.phase === "results" ? say("Results are in.")
+                    : say("This page has been updated.")
+                  : say("A newer forecast is out, made {time} ET.", { time: timeET(b.generated) });
               note.hidden = false;
             })
             .catch(function () {});

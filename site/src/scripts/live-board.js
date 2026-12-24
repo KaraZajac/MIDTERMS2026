@@ -3,10 +3,13 @@
 // filtered to called, counting, not yet, changed hands or upsets; narrowed by
 // a state, district or candidate. The view lives in the URL
 // (?chamber=house&show=flips&q=PA), so it can be linked and survives a reload.
-import { pct, STATES, surname } from "../lib/format.js";
+import { STATES, surname } from "../lib/format.js";
+import { say } from "./say.js";
+import { decimal, pct } from "./words.js";
 import {
-  h, ID, tag, dayClock, reportingText, raceLink, sideName, sideLabel, winnerName, winnerParty, partyKey,
-  gainText, decided, windowOf, closingText, stateOf, expectations, n, SEGS, segOf, wonSeg, segLabel,
+  h, ID, COUNTING, RUNOFF, TIED, UPSET, SAME_PARTY, DISPUTED, DISPUTE, SIDE, tag, calledOn, earlyReturns, reporting, reportingText,
+  raceName, raceLink, sideName, sideLabel, winnerName, winnerParty, partyKey, wins, leads, uncontested, versus, forecastGave,
+  gainText, decided, windowOf, closingText, stateOf, expectations, fileText, n, SEGS, segOf, wonSeg, segLabel,
   topTwo, candName, pairText, settled, voteLead, pairLead, votesText, marginText, ranked, allCalled, runoffDay,
 } from "./live-util.js";
 
@@ -130,31 +133,50 @@ function count(r) {
   const m = typeof r.margin === "number" && Number.isFinite(r.margin) ? r.margin : null;
   return { m, lead: m == null ? null : voteLead(r), rep: reportingText(r) }; // "45% reporting" or "early returns"
 }
-/** ", 1,658 votes apart": the gap within a top_two, for the shares line. */
+/** "1,658 votes": the gap within a top_two, for the shares line, or null. */
 function apart(r) {
   const pl = pairLead(r);
-  return pl && pl.by > 0 ? `, ${votesText(pl.by)} apart` : "";
+  return pl && pl.by > 0 ? votesText(pl.by) : null;
+}
+/** "D+18.0, or 751,813 votes, with 89% reporting.": a margin and, if there is
+ *  one, the `lead` in votes; or a first round's shares and the `gap` in votes.
+ *  Where there are votes, there is a word on how much is in (reportingText). */
+function counted(r, count, { lead, gap }) {
+  const early = earlyReturns(r), share = early ? null : reporting(r.pct_reporting);
+  const v = { count, votes: lead ?? gap, share };
+  if (lead) {
+    return early ? say("{count}, or {votes}, in early returns.##count is a margin: D+18.0", v)
+      : say("{count}, or {votes}, with {share} reporting.##count is a margin: D+18.0, or 751,813 votes, with 89% reporting.", v);
+  }
+  if (gap) {
+    return early ? say("{count}, {votes} apart, in early returns.##count is a list of shares: Moore 33.1%, Firment 20.8%", v)
+      : say("{count}, {votes} apart, with {share} reporting.##count is a list of shares: Moore 33.1%, Firment 20.8%", v);
+  }
+  return early ? say("{count} in early returns.##count is a margin or a list of shares: D+18.0", v)
+    : share ? say("{count} with {share} reporting.##count is a margin or a list of shares: D+18.0 with 89% reporting.", v) : `${count}.`;
 }
 /** A race still counting: "Colom (D) leads by 1,795 votes (0.2 points)", "Tied",
  *  a first round's "Moore (D) leads by 1,658 votes", or null. */
 function leadText(r, N, id, c, t2) {
   if (c.m != null) {
-    const pts = Math.abs(c.m) < 0.05 ? "under 0.1 points" : `${Math.abs(c.m).toFixed(1)} points`;
-    const who = (s) => sideName(N, id, s) ?? `${s}-side`;
-    if (c.lead) return c.lead.side ? `${who(c.lead.side)} leads by ${votesText(c.lead.by, ranked(N, id))} (${pts})` : "Tied";
-    return Math.abs(c.m) < 0.05 ? "Tied" : `${who(c.m > 0 ? "D" : "R")} leads by ${pts}`;
+    const side = c.lead ? c.lead.side : Math.abs(c.m) < 0.05 ? null : c.m > 0 ? "D" : "R";
+    if (!side) return TIED;
+    const v = { who: sideName(N, id, side) ?? SIDE[side], points: decimal(Math.abs(c.m).toFixed(1)) };
+    if (!c.lead) return say("{who} leads by {points} points", v);
+    v.votes = votesText(c.lead.by, ranked(N, id));
+    return Math.abs(c.m) < 0.05 ? say("{who} leads by {votes} (under 0.1 points)", v) : say("{who} leads by {votes} ({points} points)", v);
   }
   if (!t2?.length) return null;
   const pl = pairLead(r);
-  if (!pl) return `${candName(t2[0])} leads`;
-  return pl.by ? `${candName(pl.first)} leads by ${votesText(pl.by)}` : "Tied";
+  if (!pl) return leads(candName(t2[0]));
+  return pl.by ? say("{who} leads by {votes}", { who: candName(pl.first), votes: votesText(pl.by) }) : TIED;
 }
 /** A first round's count: "Moore 33.1%, Firment 20.8%", or null. */
 function shares(r, t2) {
   const v = r.votes && typeof r.votes === "object" ? r.votes : null;
   const total = v ? n(v.D) + n(v.R) + n(v.other) : 0;
   if (!t2?.length || total <= 0 || !t2.every((c) => n(c.votes) > 0 && n(c.votes) <= total)) return null;
-  return t2.map((c) => `${surname(c.name)} ${((100 * n(c.votes)) / total).toFixed(1)}%`).join(", ");
+  return t2.map((c) => `${surname(c.name)} ${decimal(((100 * n(c.votes)) / total).toFixed(1))}%`).join(", ");
 }
 function chance(r, N, id) {
   // The forecast is for our D-side against our R-side, which a first round isn't.
@@ -163,18 +185,18 @@ function chance(r, N, id) {
   const live = typeof r.p_live === "number" ? r.p_live : pre;
   if (live == null) return null;
   const side = live >= 0.5 ? "D" : "R";
-  const who = sideName(N, id, side) ?? (side === "D" ? "The D-side" : "The R-side");
+  const who = sideName(N, id, side) ?? (side === "D" ? say("The D-side##the Democrats' side of a race, in place of a name") : say("The R-side##the Republicans' side of a race, in place of a name"));
   const p = side === "D" ? live : 1 - live;
   const pp = pre == null ? null : side === "D" ? pre : 1 - pre;
-  if (pp == null || Math.abs(p - pp) < 0.005) return `Forecast: ${who} ${pct(p)}.`;
-  return `Chance given the calls so far: ${who} ${pct(p)} (${pct(pp)} before results).`;
+  if (pp == null || Math.abs(p - pp) < 0.005) return say("Forecast: {who} {chance}.", { who, chance: pct(p) });
+  return say("Chance given the calls so far: {who} {chance} ({before} before results).", { who, chance: pct(p), before: pct(pp) });
 }
 
 function row(id, r, data, N) {
   const ch = id.split(":")[0];
   const st = r.status;
   const cls = ["brow", `s-${st}`];
-  const vs = [sideName(N, id, "D"), sideName(N, id, "R")].filter(Boolean).join(" vs. ");
+  const vs = versus([sideName(N, id, "D"), sideName(N, id, "R")].filter(Boolean));
   const t2 = topTwo(r);
   let main = [];
   const sub = [];
@@ -186,49 +208,51 @@ function row(id, r, data, N) {
     const who = winnerName(N, id, r.winner, r);
     main = [
       h("span", { class: `key ${partyKey(party)}`, "aria-hidden": "true" }),
-      h("strong", {}, s ? s.text : st === "uncontested" ? `${who}, uncontested` : `${who} wins`),
-      st === "called" && r.called_at ? h("span", { class: "brow-when" }, ` · called ${dayClock(r.called_at)} ET`) : null,
-      s?.at ? h("span", { class: "brow-when" }, ` · called ${dayClock(s.at)} ET`) : null,
-      s?.same ? h("span", { class: "brow-when" }, " · ", h("span", { class: "nowrap" }, "same-party race")) : null,
-      r.called_by === "wikipedia" ? h("span", { class: "brow-when" }, " per Wikipedia") : null,
+      h("strong", {}, s ? s.text : st === "uncontested" ? uncontested(who) : wins(who)),
+      st === "called" && r.called_at ? h("span", { class: "brow-when" }, ` · ${calledOn(r.called_at)}`) : null,
+      s?.at ? h("span", { class: "brow-when" }, ` · ${calledOn(s.at)}`) : null,
+      s?.same ? h("span", { class: "brow-when" }, " · ", h("span", { class: "nowrap" }, SAME_PARTY)) : null,
+      r.called_by === "wikipedia" ? h("span", { class: "brow-when" }, " ", say("per Wikipedia##follows when the race was called: called Nov 4, 2:35 a.m. ET per Wikipedia")) : null,
       r.flip === true ? tag(gainText(party, r.held), "gain") : null,
-      r.upset === true ? tag("Upset", "upset") : null,
+      r.upset === true ? tag(UPSET, "upset") : null,
     ];
     if (r.flip === true) cls.push("flip");
     if (r.upset === true) cls.push("upset");
     if (st === "called" && typeof r.p_pre === "number" && (r.winner === "D" || r.winner === "R")) {
       const pw = r.winner === "D" ? r.p_pre : 1 - r.p_pre;
-      sub.push(`The forecast gave ${sideName(N, id, r.winner) ?? "the winner"} ${pct(pw)}.`);
+      sub.push(forecastGave(sideName(N, id, r.winner), pct(pw)));
     }
+    // The count goes on after a call.
     const c = count(r);
-    const when = c.rep ? (c.rep === "early returns" ? " in early returns" : ` with ${c.rep}`) : "";
-    // "D+18.0, or 751,813 votes, with 89% reporting." The count goes on after a call.
-    const or = c.lead?.side ? `, or ${votesText(c.lead.by, ranked(N, id))}` : "";
-    const gap = c.m == null ? apart(r) : "";
-    if (c.m != null) sub.push(`${marginText(c.m, c.lead, sideLabel(N, id, "D"), sideLabel(N, id, "R"))}${or}${or && when ? "," : ""}${when}.`);
-    else if (shares(r, t2)) {
-      const held = runoffDay(r); // "Dec 12 runoff: Firment 60.4%, Moore 39.6%, …"
-      sub.push(`${held ? `${held} runoff: ` : ""}${shares(r, t2)}${gap}${gap && when ? "," : ""}${when}.`);
+    if (c.m != null) {
+      const lead = c.lead?.side ? votesText(c.lead.by, ranked(N, id)) : null;
+      sub.push(counted(r, marginText(c.m, c.lead, sideLabel(N, id, "D"), sideLabel(N, id, "R")), { lead }));
+    } else if (shares(r, t2)) {
+      const held = runoffDay(r), line = counted(r, shares(r, t2), { gap: apart(r) });
+      sub.push(held ? say("{day} runoff: {count}##Dec 12 runoff: Firment 60.4%, Moore 39.6%, 34,000 votes apart.", { day: held, count: line }) : line);
     }
   } else if (st === "counting") {
     const c = count(r);
     const lead = leadText(r, N, id, c, t2);
     main = [
-      h("strong", {}, "Counting"),
+      h("strong", {}, COUNTING),
       c.rep ? ` · ${c.rep}` : "",
       lead ? ` · ${lead}` : "",
-      r.disputed === true ? tag("Disputed") : null,
+      r.disputed === true ? tag(DISPUTED) : null,
     ];
     const ch2 = chance(r, N, id);
     if (ch2) sub.push(ch2);
-    if (t2 && shares(r, t2)) sub.push(`So far: ${shares(r, t2)}. A majority wins outright; otherwise the top two meet in a runoff.`);
-    sub.push("Early returns can mislead.");
-    if (r.disputed === true) sub.push("civicAPI and Wikipedia call this race differently, so it isn't treated as called.");
+    if (t2 && shares(r, t2)) sub.push(say("So far: {shares}. A majority wins outright; otherwise the top two meet in a runoff.", { shares: shares(r, t2) }));
+    sub.push(say("Early returns can mislead."));
+    if (r.disputed === true) sub.push(DISPUTE);
   } else if (st === "runoff") {
     // A first round's pair is its top two, never our sides; an unusable list names no one.
     const pair = t2 ? pairText(t2) : vs;
-    main = [h("strong", {}, "Headed to a runoff"), pair ? ` · ${pair}` : ""];
-    if (t2 && shares(r, t2)) sub.push(`First round: ${shares(r, t2)}${apart(r)}.`);
+    main = [h("strong", {}, RUNOFF), pair ? ` · ${pair}` : ""];
+    if (t2 && shares(r, t2)) {
+      const v = { shares: shares(r, t2), votes: apart(r) };
+      sub.push(v.votes ? say("First round: {shares}, {votes} apart.", v) : say("First round: {shares}.", v));
+    }
   } else {
     const w = windowOf(data, id);
     main = [h("span", {}, closingText(w))];
@@ -246,7 +270,7 @@ function row(id, r, data, N) {
       "div",
       { class: "brow-race" },
       h("span", { class: "brow-name" }, raceLink(N, id, 1)),
-      ch === "house" && nm?.[0] ? h("span", { class: "brow-title" }, nm[0]) : null,
+      ch === "house" && nm?.[0] ? h("span", { class: "brow-title" }, raceName(N, id)) : null,
     ),
     h("div", { class: "brow-what" }, h("p", { class: "brow-main" }, main), sub.length ? h("p", { class: "brow-sub" }, sub.join(" ")) : null),
   );
@@ -254,22 +278,23 @@ function row(id, r, data, N) {
 
 // --- the board -----------------------------------------------------------------
 
+const CLOSEST = say("Closest races first, by the forecast.");
 const GROUPS = [
-  ["counting", "Counting", "Closest races first, by the forecast."],
-  ["called", "Called", "Newest call first."],
-  ["runoff", "Headed to a runoff", ""],
-  ["awaiting", "Not yet", "Closest races first, by the forecast."],
-  ["uncontested", "Uncontested", "Settled for one party before Election Day."],
+  ["counting", COUNTING, CLOSEST],
+  ["called", say("Called##heading: the races that have been called"), say("Newest call first.")],
+  ["runoff", RUNOFF, ""],
+  ["awaiting", say("Not yet##heading: the races with no votes counted yet"), CLOSEST],
+  ["uncontested", say("Uncontested"), say("Settled for one party before Election Day.")],
 ];
 const EMPTY = {
-  all: "No race matches that.",
-  called: "No race has been called yet.",
-  counting: "No race is counting right now.",
-  awaiting: "Every race has votes counted.",
-  flips: "No seat has changed hands yet.",
-  upsets: "No upsets so far.",
+  all: say("No race matches that."),
+  called: say("No race has been called yet."),
+  counting: say("No race is counting right now."),
+  awaiting: say("Every race has votes counted."),
+  flips: say("No seat has changed hands yet."),
+  upsets: say("No upsets so far."),
 };
-const EMPTY_OVER = { flips: "No seat changed hands.", upsets: "No upsets." }; // once every race is called
+const EMPTY_OVER = { flips: say("No seat changed hands."), upsets: say("No upsets.") }; // once every race is called
 
 function draw(box, data, N) {
   const out = box.querySelector("[data-board-list]");
@@ -285,7 +310,7 @@ function draw(box, data, N) {
     pill.hidden = !ui.seg;
     if (ui.seg) {
       const runoffs = all.filter(([, r]) => r.status === "runoff").length;
-      pill.querySelector("[data-board-seg-name]").textContent = `${segLabel(ui.seg, runoffs)} (${all.length} race${all.length === 1 ? "" : "s"})`;
+      pill.querySelector("[data-board-seg-name]").textContent = say(all.length === 1 ? "{segment} ({n} race)" : "{segment} ({n} races)", { segment: segLabel(ui.seg, runoffs), n: all.length });
     }
   }
   const g = Object.fromEntries(GROUPS.map(([k]) => [k, []]));
@@ -314,7 +339,7 @@ function draw(box, data, N) {
   } else {
     const rows = ui.show === "flips" ? flips : ui.show === "upsets" ? upsets : g[ui.show];
     body = rows.length ? [list(rows)] : [h("p", { class: "board-empty" }, ui.q.trim() ? EMPTY.all : ((allCalled(data) && EMPTY_OVER[ui.show]) || EMPTY[ui.show]))];
-    if (ui.show === "flips" && typeof data.held_note === "string" && data.held_note) body.push(h("p", { class: "live-small board-foot" }, data.held_note));
+    if (ui.show === "flips" && typeof data.held_note === "string" && data.held_note) body.push(h("p", { class: "live-small board-foot" }, fileText(data.held_note)));
   }
   out.replaceChildren(expectations(), ...body);
 }

@@ -6,16 +6,16 @@
 // The list sits in a box of fixed height, so a new call never pushes the page
 // down. New calls get a short highlight, and if the reader has scrolled the
 // list, it keeps their place as calls arrive above them.
-import { pct } from "../lib/format.js";
-import { h, ID, clock, day, tag, raceLink, winnerName, gainText, schedule, closeClock, now } from "./live-util.js";
+import { say } from "./say.js";
+import { pct } from "./words.js";
+import { h, ID, CHAMBER, OFFICE, EXPECT, UPSET, clock, day, tag, raceLink, winnerName, wins, forecastGave, gainText, schedule, closeClock, now } from "./live-util.js";
 
-const CH = { house: "House", senate: "Senate", governor: "Governor" };
 const FILTERS = [
-  ["all", "All"],
-  ["senate", "Senate"],
-  ["house", "House"],
-  ["governor", "Governors"],
-  ["flips", "Changed hands"],
+  ["all", say("All##a button: show the calls for every chamber")],
+  ["senate", CHAMBER.senate],
+  ["house", CHAMBER.house],
+  ["governor", CHAMBER.governor],
+  ["flips", say("Changed hands")],
 ];
 const TYPES = ["call", "changed", "retracted"];
 // On a phone the list sits inline in the page: the newest few, then "Show more".
@@ -82,9 +82,9 @@ function row(c, data, N, fresh) {
   const surname = c.winner === "D" ? N?.[c.race]?.[2] : c.winner === "R" ? N?.[c.race]?.[4] : null;
   const cls = ["fe", `is-${c.type}`, c.flip && !gone ? "is-flip" : "", c.upset && !gone ? "is-upset" : "", fresh ? "is-new" : ""].filter(Boolean).join(" ");
   const sub = [];
-  if (!gone && c.pw != null) sub.push(`The forecast gave ${surname || "the winner"} ${pct(c.pw)}.`);
-  if (!gone && r?.called_by === "wikipedia" && r.status === "called") sub.push("Called per Wikipedia's results.");
-  if (gone) sub.push("Back to counting.");
+  if (!gone && c.pw != null) sub.push(forecastGave(surname, pct(c.pw)));
+  if (!gone && r?.called_by === "wikipedia" && r.status === "called") sub.push(say("Called per Wikipedia's results."));
+  if (gone) sub.push(say("Back to counting."));
   return h(
     "li",
     { class: cls, "data-k": c.k },
@@ -92,16 +92,16 @@ function row(c, data, N, fresh) {
     h(
       "div",
       { class: "fe-body" },
-      h("p", { class: "fe-race" }, h("span", { class: "fe-ch" }, CH[ch]), raceLink(N, c.race, 1)),
+      h("p", { class: "fe-race" }, h("span", { class: "fe-ch" }, OFFICE[ch]), raceLink(N, c.race, 1)),
       h(
         "p",
         { class: "fe-what" },
-        c.type === "changed" ? h("span", { class: "fe-kind" }, "Call changed") : null,
-        gone ? h("span", { class: "fe-kind" }, "Call withdrawn") : null,
+        c.type === "changed" ? h("span", { class: "fe-kind" }, say("Call changed")) : null,
+        gone ? h("span", { class: "fe-kind" }, say("Call withdrawn")) : null,
         gone ? null : h("span", { class: `key ${keyOf(party)}`, "aria-hidden": "true" }),
-        gone ? h("span", { class: "fe-gone" }, `${who} wins`) : h("strong", {}, `${who} wins`),
+        gone ? h("span", { class: "fe-gone" }, wins(who)) : h("strong", {}, wins(who)),
         c.flip && !gone ? tag(gainText(party, r?.held), "gain") : null,
-        c.upset && !gone ? tag("Upset", "upset") : null,
+        c.upset && !gone ? tag(UPSET, "upset") : null,
       ),
       sub.length ? h("p", { class: "fe-sub" }, sub.join(" ")) : null,
     ),
@@ -109,16 +109,20 @@ function row(c, data, N, fresh) {
 }
 
 // "No calls yet. The first polls close at 6 p.m. ET." (then "the next", from the schedule)
+const NONE = {
+  flips: say("No seat has changed hands yet."),
+  senate: say("No Senate calls yet."),
+  house: say("No House calls yet."),
+  governor: say("No governor calls yet."),
+};
 function empty(filter, data) {
-  const label = FILTERS.find(([k]) => k === filter)?.[1];
-  let text;
-  if (filter === "flips") text = "No seat has changed hands yet.";
-  else if (filter !== "all") text = `No ${filter === "governor" ? "governor" : label} calls yet.`;
-  else {
+  let text = NONE[filter];
+  if (!text) {
     const t = now(), sch = schedule(data);
     const next = sch.find((s) => Date.parse(s.t) > t);
     const closed = sch.some((s) => Date.parse(s.t) <= t);
-    text = next ? `No calls yet. The ${closed ? "next" : "first"} polls close at ${closeClock(next.t)} ET.` : "No calls yet.";
+    text = say("No calls yet.");
+    if (next) text += " " + say(closed ? "The next polls close at {time} ET." : "The first polls close at {time} ET.", { time: closeClock(next.t) });
   }
   return h("li", { class: "fe-empty" }, text);
 }
@@ -128,18 +132,14 @@ export function feedBlock() {
   return h(
     "section",
     { class: "feed card", "data-anchor": "feed", "aria-labelledby": "feed-h" },
-    h("div", { class: "feed-head" }, h("h3", { id: "feed-h" }, "Latest calls"), h("span", { class: "live-small" }, "Newest first · Eastern time")),
+    h("div", { class: "feed-head" }, h("h3", { id: "feed-h" }, say("Latest calls")), h("span", { class: "live-small" }, say("Newest first · Eastern time"))),
     h(
       "div",
-      { class: "seg feed-seg", role: "group", "aria-label": "Which calls" },
+      { class: "seg feed-seg", role: "group", "aria-label": say("Which calls") },
       FILTERS.map(([k, label]) => h("button", { type: "button", "data-feed": k, "aria-pressed": String(k === "all") }, label, h("span", { class: "ct", "data-feed-ct": k }))),
     ),
-    h("ol", { class: "feed-list", "data-feed-list": true, tabindex: "0", "aria-label": "Race calls, newest first" }),
-    h(
-      "p",
-      { class: "live-small feed-foot" },
-      "Calls come from civicAPI's decision desk, checked against Wikipedia (which follows AP and the networks). A call here can come before or after the one on TV.",
-    ),
+    h("ol", { class: "feed-list", "data-feed-list": true, tabindex: "0", "aria-label": say("Race calls, newest first") }),
+    h("p", { class: "live-small feed-foot" }, EXPECT),
   );
 }
 
@@ -173,7 +173,7 @@ function draw(block, st, keepPlace) {
   list.replaceChildren(
     ...(shown.length ? visible.map((c) => row(c, data, N, isNew.has(c.k))) : [empty(st.filter, data)]),
     ...(rest > 0
-      ? [h("li", { class: "fe-more" }, h("button", { type: "button", class: "btn", "data-feed-more": true }, `Show ${Math.min(MORE, rest)} more (${rest} earlier)`))]
+      ? [h("li", { class: "fe-more" }, h("button", { type: "button", class: "btn", "data-feed-more": true }, say("Show {n} more ({rest} earlier)##calls", { n: Math.min(MORE, rest), rest })))]
       : []),
   );
   if (place) {

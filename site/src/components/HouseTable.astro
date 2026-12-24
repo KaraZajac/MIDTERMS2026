@@ -92,6 +92,9 @@ const cand = (c: any) => (c?.name ? c.name : "—");
 </p>
 
 <script>
+  import { say } from "../scripts/say.js";
+  import { RATINGS, margin } from "../scripts/words.js";
+
   const table = document.getElementById("house-table") as HTMLTableElement;
   const tbody = table.tBodies[0];
   const rows = [...tbody.rows];
@@ -129,7 +132,7 @@ const cand = (c: any) => (c?.name ? c.name : "—");
       tr.hidden = !ok;
       if (ok) n++;
     }
-    count.textContent = `Showing ${n} of ${rows.length} districts`;
+    count.textContent = say("Showing {shown} of {n} districts", { shown: n, n: rows.length });
   }
   function value(tr: HTMLTableRowElement, key: string, v: string): number | string {
     if (key === "p" || key === "m") return Number(at(tr, key, v));
@@ -161,12 +164,8 @@ const cand = (c: any) => (c?.name ? c.name : "—");
   for (const el of [q, cat, st]) el.addEventListener("input", apply);
   // Cells are rendered for Deluxe; other versions are painted from the row's
   // data attributes (rendering all three tripled the page).
-  const LABEL: Record<string, string> = {
-    d3: "Solid D", d2: "Likely D", d1: "Lean D", tu: "Toss-up", r1: "Lean R", r2: "Likely R", r3: "Solid R",
-    i3: "Solid Ind.", i2: "Likely Ind.", i1: "Lean Ind.", na: "No forecast",
-  };
+  const LABEL: Record<string, string> = RATINGS;
   const pctS = (p: number) => (p < 0.005 ? "<1%" : p > 0.995 ? ">99%" : `${Math.round(p * 100)}%`);
-  const marginS = (m: number, dl: string, rl: string) => (Math.abs(m) < 0.05 ? "Even" : `${m > 0 ? dl : rl}+${Math.abs(m).toFixed(1)}`);
   let painted = "deluxe";
   function paintCells() {
     const v = ver();
@@ -177,7 +176,7 @@ const cand = (c: any) => (c?.name ? c.name : "—");
       const m = Number(at(tr, "m", v));
       const k = at(tr, "k", v) || "na";
       (tr.querySelector('[data-cell="p"]') as HTMLElement).textContent = pctS(p);
-      (tr.querySelector('[data-cell="m"]') as HTMLElement).textContent = tr.dataset.fixed ? "Uncontested" : marginS(m, tr.dataset.dl!, tr.dataset.rl!);
+      (tr.querySelector('[data-cell="m"]') as HTMLElement).textContent = tr.dataset.fixed ? say("Uncontested") : margin(m, tr.dataset.dl!, tr.dataset.rl!);
       const chip = tr.querySelector('[data-cell="k"]') as HTMLElement;
       chip.className = `chip ${k}`;
       chip.textContent = LABEL[k] ?? k;

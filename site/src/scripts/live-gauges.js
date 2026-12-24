@@ -8,15 +8,16 @@
 // with calls, not with partial counts. A tick marks where the night started
 // (the sealed forecast). Under the row, the step charts of how the chances
 // moved, closed by default (live-chances.js).
-import { pct1 } from "../lib/format.js";
-import { h, allCalled } from "./live-util.js";
+import { say } from "./say.js";
+import { pct1 } from "./words.js";
+import { h, CHAMBER, allCalled } from "./live-util.js";
 import { chancesBlock, paintChances } from "./live-chances.js";
 import { closeBlock, paintClose } from "./live-close.js";
 
 const CHAMBERS = [
-  ["house", "House", "control"],
-  ["senate", "Senate", "control"],
-  ["governor", "Governors", "a majority"],
+  ["house", CHAMBER.house],
+  ["senate", CHAMBER.senate],
+  ["governor", CHAMBER.governor],
 ];
 // viewBox 0 0 200 106: the arc's centre line has radius R about (CX, CY)
 const CX = 100, CY = 98, R = 80, BAND = 18, GAP = 0.006;
@@ -65,9 +66,16 @@ function frame() {
     { class: "gauges" },
     h("div", { class: "g-row" }, CHAMBERS.map(([k, name]) => gauge(k, name))),
     h("p", { class: "live-small g-cap", "data-g-cap": true }),
-    h("details", { class: "g-history", "data-g-history": true }, h("summary", {}, "How the chances moved on election night"), hist),
+    h("details", { class: "g-history", "data-g-history": true }, h("summary", {}, say("How the chances moved on election night")), hist),
     closeBlock(),
   );
+}
+
+// What a gauge shows, for a screen reader.
+function reading(key, chamber, dFav, chance) {
+  const v = { chamber, chance };
+  if (key === "governor") return dFav ? say("{chamber}: Democrats' chance of a majority {chance}", v) : say("{chamber}: Republicans' chance of a majority {chance}", v);
+  return dFav ? say("{chamber}: Democrats' chance of control {chance}", v) : say("{chamber}: Republicans' chance of control {chance}", v);
 }
 
 export function renderGauges(box, data, N) {
@@ -79,7 +87,7 @@ export function renderGauges(box, data, N) {
     box.replaceChildren(root);
   }
   let any = false;
-  for (const [key, name, what] of CHAMBERS) {
+  for (const [key, name] of CHAMBERS) {
     const fig = root.querySelector(`[data-gauge="${key}"]`);
     const c = data.chambers?.[key];
     const live = c?.live ?? {}, pre = c?.pre?.p_control ?? {};
@@ -100,21 +108,25 @@ export function renderGauges(box, data, N) {
       const [x1, y1] = at(pre0, R - BAND / 2 - 3), [x2, y2] = at(pre0, R + BAND / 2 + 3);
       for (const [k, v] of Object.entries({ x1, y1, x2, y2 })) tick.setAttribute(k, f(v));
     }
-    const party = dFav ? "Democrats" : "Republicans";
+    const chance = pct1(dFav ? pD : pR);
     const val = fig.querySelector("[data-g-val]");
     val.className = `g-val ${dFav ? "d" : "r"}`;
-    val.replaceChildren(steady ? `${party} ${pct1(dFav ? pD : pR)}` : "Not steady yet");
+    val.replaceChildren(!steady ? say("Not steady yet") : dFav ? say("Democrats {chance}", { chance }) : say("Republicans {chance}", { chance }));
     const was = pre0 == null ? null : dFav ? pre0 : num(pre.R) ?? 1 - pre0;
-    fig.querySelector("[data-g-was]").replaceChildren(was == null ? "" : `was ${pct1(was)} before results`);
+    fig.querySelector("[data-g-was]").replaceChildren(was == null ? "" : say("was {chance} before results", { chance: pct1(was) }));
     const label = steady
-      ? `${name}: ${party}' chance of ${what} ${pct1(dFav ? pD : pR)}${was == null ? "" : `; ${pct1(was)} before results`}`
-      : `${name}: chance of ${what} not steady yet; Democrats ${pct1(pre0)} before results`;
+      ? reading(key, name, dFav, chance) + (was == null ? "" : `; ${say("{chance} before results##the same chance, earlier", { chance: pct1(was) })}`)
+      : key === "governor"
+        ? say("{chamber}: chance of a majority not steady yet; Democrats {chance} before results", { chamber: name, chance: pct1(pre0) })
+        : say("{chamber}: chance of control not steady yet; Democrats {chance} before results", { chamber: name, chance: pct1(pre0) });
     fig.querySelector(".g-svg").setAttribute("role", "img");
     fig.querySelector(".g-svg").setAttribute("aria-label", label);
   }
   box.hidden = !any;
-  root.querySelector("[data-g-cap]").textContent =
-    `Chances of control ${allCalled(data) ? "with every race called" : "given the races called so far"}, from the frozen forecast. The tick marks where each stood before results.`;
+  root.querySelector("[data-g-cap]").textContent = [
+    allCalled(data) ? say("Chances of control with every race called, from the frozen forecast.") : say("Chances of control given the races called so far, from the frozen forecast."),
+    say("The tick marks where each stood before results."),
+  ].join(" ");
   const hist = root.querySelector("[data-chances]");
   paintChances(hist, data);
   root.querySelector("[data-g-history]").hidden = hist.hidden;

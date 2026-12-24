@@ -11,17 +11,25 @@
 // A bar is built once (seatBlock) and then updated in place (paintSeats), so
 // a new call slides the segments instead of redrawing them. Clicking a
 // segment, or its legend entry, narrows the results board to those races.
-import { h, n, sum, fmtInt, SEGS, segLabel, caucusing } from "./live-util.js";
+import { say } from "./say.js";
+import { h, n, int, sum, fmtInt, SEGS, raceName, segLabel, short, caucusing } from "./live-util.js";
 
-const NOUN1 = { house: ["seat", "seats"], senate: ["seat", "seats"], governor: ["governorship", "governorships"] };
-const noun = (key, x) => NOUN1[key][x === 1 ? 0 : 1];
+/** "32 seats", "1 governorship" */
+const seats = (key, x) => (key === "governor" ? say(x === 1 ? "{n} governorship" : "{n} governorships", { n: int(x) }) : say(x === 1 ? "{n} seat" : "{n} seats", { n: int(x) }));
 // Legend words: the side is told by where the entry sits and by its group label.
-const WORD = { dw: "won", d3: "solid", d2: "likely", d1: "lean", ow: "others won", o: "others favored", tu: "toss-up", r1: "lean", r2: "likely", r3: "solid", rw: "won" };
-const MAJ = {
-  house: (c) => `${fmtInt(c.majority)} for a majority`,
-  senate: () => "50 + Vance for Republicans · 51 for Democrats",
-  governor: (c) => `${fmtInt(c.majority)} for a majority`,
+const WON = say("won##seats, after their number in a legend: 260 won");
+const SOLID = say("solid##seats leaning strongly one way, after their number in a legend: 12 solid, 8 likely, 5 lean");
+const LIKELY = say("likely##seats that will likely go one way, after their number in a legend: 12 solid, 8 likely, 5 lean");
+const LEAN = say("lean##seats leaning slightly one way, after their number in a legend: 12 solid, 8 likely, 5 lean");
+const TOSS = say("toss-up##seats either side could win, after their number in a legend: 14 toss-up");
+const TOSS_RUNOFF = say("toss-up or runoff##seats, after their number in a legend: 14 toss-up or runoff");
+const WORD = {
+  dw: WON, d3: SOLID, d2: LIKELY, d1: LEAN, tu: TOSS, r1: LEAN, r2: LIKELY, r3: SOLID, rw: WON,
+  ow: say("others won##seats won by neither party, after their number in a legend: 1 others won"),
+  o: say("others favored##seats an independent is favored to win, after their number in a legend: 2 others favored"),
 };
+const majority = (c) => say("{n} for a majority##seats: 218 for a majority", { n: int(c.majority) });
+const MAJ = { house: majority, senate: () => say("50 + Vance for Republicans · 51 for Democrats"), governor: majority };
 
 function legendItem(s) {
   return h(
@@ -39,14 +47,15 @@ function legendItem(s) {
 
 /** The frame of one chamber's bar; paintSeats() fills it. */
 export function seatBlock(key, { compact = false } = {}) {
+  const dem = say("Democrats"), rep = say("Republicans"), held = say("won or held##seats a party has won, or holds with no election this year");
   return h(
     "div",
     { class: `sb${compact ? " sb-compact" : ""}`, "data-sb": key },
     h(
       "div",
       { class: "sb-ends" },
-      h("div", { class: "sb-end" }, h("span", { class: "sb-party" }, h("span", { class: "key d", "aria-hidden": "true" }), "Democrats"), h("strong", { class: "sb-num", "data-end": "dw" }, "0"), h("span", { class: "sb-cap" }, "won or held")),
-      h("div", { class: "sb-end r" }, h("span", { class: "sb-party" }, "Republicans", h("span", { class: "key r after", "aria-hidden": "true" })), h("strong", { class: "sb-num", "data-end": "rw" }, "0"), h("span", { class: "sb-cap" }, "won or held")),
+      h("div", { class: "sb-end" }, h("span", { class: "sb-party" }, h("span", { class: "key d", "aria-hidden": "true" }), dem), h("strong", { class: "sb-num", "data-end": "dw" }, "0"), h("span", { class: "sb-cap" }, held)),
+      h("div", { class: "sb-end r" }, h("span", { class: "sb-party" }, rep, h("span", { class: "key r after", "aria-hidden": "true" })), h("strong", { class: "sb-num", "data-end": "rw" }, "0"), h("span", { class: "sb-cap" }, held)),
     ),
     h(
       "div",
@@ -58,9 +67,9 @@ export function seatBlock(key, { compact = false } = {}) {
     h(
       "div",
       { class: "sb-legend" },
-      h("ul", { class: "sb-lg", "aria-label": "Democrats" }, h("li", { class: "sb-lg-k" }, "Democrats"), ["dw", "d3", "d2", "d1"].map(legendItem)),
-      h("ul", { class: "sb-lg", "aria-label": "Republicans" }, h("li", { class: "sb-lg-k" }, "Republicans"), ["rw", "r3", "r2", "r1"].map(legendItem)),
-      h("ul", { class: "sb-lg", "aria-label": "Neither side yet" }, h("li", { class: "sb-lg-k", "aria-hidden": "true" }), ["tu", "ow", "o"].map(legendItem)),
+      h("ul", { class: "sb-lg", "aria-label": dem }, h("li", { class: "sb-lg-k" }, dem), ["dw", "d3", "d2", "d1"].map(legendItem)),
+      h("ul", { class: "sb-lg", "aria-label": rep }, h("li", { class: "sb-lg-k" }, rep), ["rw", "r3", "r2", "r1"].map(legendItem)),
+      h("ul", { class: "sb-lg", "aria-label": say("Neither side yet") }, h("li", { class: "sb-lg-k", "aria-hidden": "true" }), ["tu", "ow", "o"].map(legendItem)),
     ),
     h("p", { class: "live-small sb-note" }),
   );
@@ -74,9 +83,9 @@ function raceList(ids, data, N, max = 10) {
     return Math.abs(p - 0.5);
   };
   const sorted = [...ids].sort((a, b) => close(a) - close(b) || a.localeCompare(b));
-  const names = sorted.slice(0, max).map((id) => N?.[id]?.[1] ?? id.split(":")[1]);
+  const names = sorted.slice(0, max).map((id) => raceName(N, id, 1));
   const more = sorted.length - names.length;
-  return more > 0 ? `${names.join(", ")} and ${more} more` : names.join(", ");
+  return more > 0 ? say("{races} and {n} more##races", { races: names.join(", "), n: more }) : names.join(", ");
 }
 // "Kiley (Ind.), CA-06": a lone amber sliver should explain itself.
 function othersList(ids, data, N) {
@@ -86,8 +95,8 @@ function othersList(ids, data, N) {
       const dSide = typeof r?.p_live === "number" ? r.p_live >= 0.5 : typeof r?.p_pre === "number" ? r.p_pre >= 0.5 : true;
       const who = dSide ? row?.[2] : row?.[4];
       const party = dSide ? row?.[3] : row?.[5];
-      const where = row?.[1] ?? id.split(":")[1];
-      return who ? `${who} (${party === "IND" || party === "I" ? "Ind." : party}), ${where}` : where;
+      const where = raceName(N, id, 1);
+      return who ? `${who} (${party === "IND" || party === "I" ? short(party) : party}), ${where}` : where;
     })
     .join("; ");
 }
@@ -98,16 +107,19 @@ function wonDetail(sb, s) {
   const p = s === "dw" ? "D" : s === "rw" ? "R" : null;
   if (!p) {
     const ids = sb.races.ow;
-    return ids.length ? `Includes ${ids.map((id) => sb.N?.[id]?.[1] ?? id.split(":")[1]).join(", ")}` : "";
+    return ids.length ? say("Includes {races}##seats won by neither party", { races: ids.map((id) => raceName(sb.N, id, 1)).join(", ") }) : "";
   }
   const held = n(c.not_up?.[p]), caucus = caucusing(c, p), fixed = n(c.fixed?.[p]), called = n(c.called?.[p]);
+  const v = { n: int(caucus) };
   const bits = [
-    held ? `${fmtInt(held)} not up this year` : "",
-    caucus ? `${fmtInt(caucus)} independent${caucus === 1 ? "" : "s"} who caucus with ${p === "D" ? "Democrats" : "Republicans"}` : "",
-    fixed ? `${fmtInt(fixed)} uncontested` : "",
-    called ? `${fmtInt(called)} called` : "",
+    held ? say("{n} not up this year##seats, in a list of what a party's seats include", { n: int(held) }) : "",
+    !caucus ? ""
+      : p === "D" ? say(caucus === 1 ? "{n} independent who caucus with Democrats" : "{n} independents who caucus with Democrats", v)
+        : say(caucus === 1 ? "{n} independent who caucus with Republicans" : "{n} independents who caucus with Republicans", v),
+    fixed ? say("{n} uncontested##seats, in a list of what a party's seats include", { n: int(fixed) }) : "",
+    called ? say("{n} called##seats, in a list of what a party's seats include", { n: int(called) }) : "",
   ].filter(Boolean);
-  return bits.length ? `Includes ${bits.join(", ")}` : "";
+  return bits.length ? say("Includes {list}##list: 32 not up this year, 2 independents who caucus with Democrats, 11 called", { list: bits.join(", ") }) : "";
 }
 
 /** Fill or update a bar from seatBuckets(). */
@@ -127,7 +139,7 @@ export function paintSeats(block, sb, data, N) {
     el.classList.toggle("is-empty", !x);
     el.classList.toggle("no-races", !races[s].length);
     if (x) {
-      el.dataset.tipValue = `${fmtInt(x)} ${noun(key, x)} · ${segLabel(s, runoffs)}`;
+      el.dataset.tipValue = `${seats(key, x)} · ${segLabel(s, runoffs)}`;
       el.dataset.tipLabel =
         s === "dw" || s === "rw" || s === "ow" ? wonDetail(sb, s) : s === "o" ? othersList(races.o, data, N) : raceList(races[s], data, N);
     } else {
@@ -149,25 +161,23 @@ export function paintSeats(block, sb, data, N) {
     li.hidden = (s === "ow" || s === "o") && !x;
     li.classList.toggle("is-zero", !x);
     block.querySelector(`[data-lgn="${s}"]`).textContent = fmtInt(x);
-    if (s === "tu") block.querySelector('[data-lgt="tu"]').textContent = runoffs ? "toss-up or runoff" : "toss-up";
+    if (s === "tu") block.querySelector('[data-lgt="tu"]').textContent = runoffs ? TOSS_RUNOFF : TOSS;
     const btn = li.querySelector("button");
     btn.disabled = !races[s].length; // seats not up this year aren't races: nothing to list
-    btn.setAttribute(
-      "aria-label",
-      `${segLabel(s, runoffs)}: ${fmtInt(x)} ${noun(key, x)}${races[s].length ? ". Show these races on the board" : ""}`,
-    );
+    const label = `${segLabel(s, runoffs)}: ${seats(key, x)}`;
+    btn.setAttribute("aria-label", races[s].length ? say("{label}. Show these races on the board##label: Lean Democratic: 5 seats", { label }) : label);
   }
 
   bar.setAttribute(
     "aria-label",
     [
-      `${key === "governor" ? "Governorships" : key === "senate" ? "Senate seats" : "House seats"}:`,
-      `Democrats ${fmtInt(count.dw)} won or held;`,
-      `not yet called, favoring Democrats ${count.d3} solid, ${count.d2} likely, ${count.d1} lean;`,
-      count.o || count.ow ? `others ${count.ow} won, ${count.o} favored;` : "",
-      `${runoffs ? "toss-up or runoff" : "toss-up"} ${count.tu};`,
-      `favoring Republicans ${count.r1} lean, ${count.r2} likely, ${count.r3} solid;`,
-      `Republicans ${fmtInt(count.rw)} won or held.`,
+      key === "governor" ? say("Governorships:") : key === "senate" ? say("Senate seats:") : say("House seats:"),
+      say("Democrats {n} won or held;", { n: int(count.dw) }),
+      say("not yet called, favoring Democrats {solid} solid, {likely} likely, {lean} lean;", { solid: count.d3, likely: count.d2, lean: count.d1 }),
+      count.o || count.ow ? say("others {won} won, {favored} favored;", { won: count.ow, favored: count.o }) : "",
+      runoffs ? say("toss-up or runoff {n};", { n: count.tu }) : say("toss-up {n};", { n: count.tu }),
+      say("favoring Republicans {lean} lean, {likely} likely, {solid} solid;", { lean: count.r1, likely: count.r2, solid: count.r3 }),
+      say("Republicans {n} won or held.", { n: int(count.rw) }),
       `${MAJ[key](c)}.`,
     ]
       .filter(Boolean)
@@ -175,11 +185,13 @@ export function paintSeats(block, sb, data, N) {
   );
 
   const notUp = sum(c.not_up), fixed = sum(c.fixed), caucus = caucusing(c, "D");
-  const parts = [notUp ? `${fmtInt(notUp)} ${noun(key, notUp)} not up this year` : "", fixed ? `${fmtInt(fixed)} uncontested` : ""].filter(Boolean);
+  const included = { seats: seats(key, notUp), n: int(fixed) };
   const note = [
-    parts.length ? `Won or held includes ${parts.join(" and ")}.` : "",
-    caucus ? `The Democrats' ${fmtInt(count.dw)} include ${caucus} independent${caucus === 1 ? "" : "s"} who caucus with them.` : "",
-    sb.usePre ? `Too few simulations fit the calls so far, so the stripes use the forecast from before results.` : "",
+    notUp && fixed ? say("Won or held includes {seats} not up this year and {n} uncontested.", included)
+      : notUp ? say("Won or held includes {seats} not up this year.", included)
+        : fixed ? say("Won or held includes {n} uncontested.", included) : "",
+    caucus ? say(caucus === 1 ? "The Democrats' {total} include {n} independent who caucus with them." : "The Democrats' {total} include {n} independents who caucus with them.", { total: fmtInt(count.dw), n: caucus }) : "",
+    sb.usePre ? say("Too few simulations fit the calls so far, so the stripes use the forecast from before results.") : "",
   ].filter(Boolean);
   block.querySelector(".sb-note").textContent = note.join(" ");
 }
