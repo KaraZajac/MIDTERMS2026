@@ -28,8 +28,9 @@ export function pct(p, digits = 0, exact = false) {
   if (p == null || Number.isNaN(p)) return "—";
   if (exact && (p === 0 || p === 1)) return `${p * 100}%`;
   const lo = digits ? 0.0005 : 0.005;
-  if (p < lo) return digits ? "<0.1%" : "<1%";
-  if (p > 1 - lo) return digits ? ">99.9%" : ">99%";
+  // 99.5% is ">99%", not "100%"
+  if (p <= lo) return digits ? "<0.1%" : "<1%";
+  if (p >= 1 - lo) return digits ? ">99.9%" : ">99%";
   return (p * 100).toFixed(digits) + "%";
 }
 /** "a 59%", "an 80%", "an 18%", "a better than 99%": pct() with its article. */
@@ -45,8 +46,8 @@ export function aPct(p, digits = 0) {
 /** One decimal, for the chamber headlines. Tails still clamp. */
 export function pct1(p) {
   if (p == null) return "—";
-  if (p < 0.0005) return "<0.1%";
-  if (p > 0.9995) return ">99.9%";
+  if (p <= 0.0005) return "<0.1%";
+  if (p >= 0.9995) return ">99.9%";
   return (p * 100).toFixed(1) + "%";
 }
 

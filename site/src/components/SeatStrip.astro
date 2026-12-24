@@ -78,7 +78,7 @@ const order = sorted("deluxe");
 
   const V = ["lite", "classic", "deluxe"];
   const LABEL: Record<string, string> = RATINGS;
-  const pct = (p: number) => percent(p < 0.005 ? "<1%" : p > 0.995 ? ">99%" : `${Math.round(p * 100)}%`);
+  const pct = (p: number) => percent(p <= 0.005 ? "<1%" : p >= 0.995 ? ">99%" : `${Math.round(p * 100)}%`);
   const strip = document.getElementById("seat-strip");
   let painted = "deluxe";
   function paint() {

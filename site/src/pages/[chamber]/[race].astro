@@ -94,7 +94,7 @@ const desc = fixed
     {result && (
       <p class="callout result">
         <strong>Result: {result.winner_name ?? result.winner} won</strong>
-        {result.margin != null && <>, {margin(result.margin, dL, rL)}</>}. The frozen forecast gave {resultWho} {aPct(result.p_winner)} chance
+        {result.margin != null && <>, {margin(result.margin, dL, rL)}</>}. The frozen forecast gave {resultWho} {aPct(result.p_winner, Math.round(result.p_winner * 100) === 50 ? 1 : 0)} chance
         {result.called_right ? "." : " — an upset by the forecast's own odds."} <a href={url("/scorecard/")}>Scorecard →</a>
       </p>
     )}
