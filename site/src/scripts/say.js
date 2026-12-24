@@ -20,9 +20,12 @@ export const num = (n) => n.toLocaleString(locale);
 // Between Arabic words a Latin name needs a wall around it, or its full stop changes sides.
 const name = (v) => (page === "ar" && /[A-Za-z]/.test(v) ? `\u2068${v}\u2069` : v);
 
+// Nor may "+49" become "49+", or ">99%" "99%<": the sign belongs in front.
+const signs = (t) => (page === "ar" ? t.replace(/(?<![\p{L}\d\u2066>+/])[<>≥≤+−]\d+(?:[.,]\d+)*%?/gu, "\u2066$&\u2069") : t);
+
 export function say(text, values = {}) {
   const [other, ...forms] = text.split("##")[0].split("||");
   const form = typeof values.n === "number" ? rules.select(values.n) + ":" : ":";
   const t = forms.find((f) => f.startsWith(form))?.slice(form.length) ?? other;
-  return t.replace(/\{(\w+)\}/g, (_, k) => (typeof values[k] === "number" ? num(values[k]) : name(values[k])));
+  return signs(t.replace(/\{(\w+)\}/g, (_, k) => (typeof values[k] === "number" ? num(values[k]) : name(values[k]))));
 }
