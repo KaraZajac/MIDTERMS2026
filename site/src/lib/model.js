@@ -14,9 +14,20 @@ export const CHAMBERS = ["house", "senate", "governor"];
 export const CHAMBER_NAMES = { house: "House", senate: "Senate", governor: "Governors" };
 
 let _races;
+/** The data lacks the names of ten incumbents who ran (FL-10, the four of
+ *  Mississippi …), and their seats read as open. The year they were first
+ *  elected is there, so the incumbent is the candidate of their party, or the
+ *  only candidate named. */
+function sitting(r) {
+  const i = r.incumbent;
+  if (!i || i.name || !i.first_elected) return i;
+  const c = i.party === "R" || !r.d?.name ? r.r : i.party === "D" || !r.r?.name ? r.d : null;
+  return c?.name ? { ...i, name: c.name, party: c.party, running: true } : i;
+}
+
 export function races() {
   if (!_races) {
-    _races = racesFile().races.map((r) => ({ ...r, title: raceTitle(r), short: raceShort(r) }));
+    _races = racesFile().races.map((r) => ({ ...r, incumbent: sitting(r), title: raceTitle(r), short: raceShort(r) }));
   }
   return _races;
 }
