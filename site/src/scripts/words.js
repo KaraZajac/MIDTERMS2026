@@ -12,8 +12,13 @@ export const file = format.url;
 /** Decimals the way the page's language writes them: "D+51.2" is "D+51,2" in German. */
 export const decimal = (text) =>
   text.replace(/\d+\.\d+/g, (x) => Number(x).toLocaleString(locale, { minimumFractionDigits: x.split(".")[1].length, useGrouping: false }));
-/** The percent sign the way the page's language sets it: "62 %" in German, French, Russian and Ukrainian. */
-export const percent = (text) => (/^(?:de|fr|ru|uk)$/.test(locale) ? text.replace(/(\d)%/g, "$1\u00a0%") : text);
+/** The percent sign the way the page's language sets it: "62 %" in German,
+ *  French, Russian and Ukrainian. In Arabic a number with a sign in front gets
+ *  a wall around it (two invisible marks), or ">99%" would read "99%<". */
+export const percent = (text) => {
+  if (/^(?:de|fr|ru|uk)$/.test(locale)) return text.replace(/(\d)%/g, "$1\u00a0%");
+  return locale.startsWith("ar") ? text.replace(/[<>]\d[\d.]*%?/g, "\u2066$&\u2069") : text;
+};
 export const pct = (p, digits) => percent(decimal(format.pct(p, digits)));
 export const pct1 = (p) => percent(decimal(format.pct1(p)));
 /** "D+3.4", "Kiley+0.2" or "Even" */

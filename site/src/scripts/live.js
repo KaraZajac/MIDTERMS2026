@@ -97,7 +97,7 @@ function oddsBar(segs, label) {
   );
 }
 // The likelier party's chance is the big figure; the other is set smaller.
-const fig = (p, other) => h("div", { class: n(p) < n(other) ? "hero-fig lesser" : "hero-fig" }, pct1(p).replace(/\s*%/, ""), h("span", { class: "unit" }, "%"));
+const fig = (p, other) => h("div", { class: n(p) < n(other) ? "hero-fig lesser" : "hero-fig" }, h("bdi", { dir: "ltr" }, pct1(p).replace(/[\s%\u2066\u2069]/g, ""), h("span", { class: "unit" }, "%")));
 
 // The same seat bar as /results/, smaller: seats won or held, then the races
 // not yet called by how strongly they lean, with the majority in the middle.

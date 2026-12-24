@@ -334,13 +334,13 @@ const lamText = (() => {
   .sim-races { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 8px; }
   @media (max-width: 420px) { .sim-races { grid-template-columns: minmax(0, 1fr); } }
   .sim-race {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; align-items: center;
+    display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, auto); gap: 6px 10px; align-items: center;
     padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
   }
   .sim-race.called { border-color: var(--accent); }
   .sr-name { font-weight: 700; color: var(--ink-strong); text-decoration: none; min-width: 0; line-height: 1.25; }
-  .sr-call { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-  .call { border: 0; background: var(--surface-2); color: var(--ink-2); font: inherit; font-size: 12.5px; font-weight: 650; padding: 4px 8px; cursor: pointer; max-width: 108px; line-height: 1.2; }
+  .sr-call { display: inline-flex; min-width: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .call { border: 0; background: var(--surface-2); color: var(--ink-2); font: inherit; font-size: 12.5px; font-weight: 650; padding: 4px 8px; cursor: pointer; max-width: 108px; min-width: 0; overflow-wrap: anywhere; line-height: 1.2; }
   .call + .call { border-left: 1px solid var(--border); }
   .call[aria-pressed="true"].d { background: var(--d); color: var(--on-d3); }
   .call[aria-pressed="true"].r { background: var(--r); color: var(--on-r3); }
