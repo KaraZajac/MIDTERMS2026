@@ -9,7 +9,7 @@
 // languages can have their own.
 import { bucket, ordinal, PARTY_SHORT, STATES } from "../lib/format.js";
 import { locale, num, say } from "./say.js";
-import { decimal, margin, pct1, sayNodes, url } from "./words.js";
+import { decimal, margin, pct1, percent, sayNodes, url } from "./words.js";
 
 export const ID = /^(house|senate|governor):[A-Za-z0-9-]+$/;
 /** The chambers as headings, and what one race is a race for. */
@@ -109,10 +109,7 @@ export const int = (x) => Math.round(n(x));
 export const fmtInt = (x) => num(int(x));
 export function reporting(x) {
   if (typeof x !== "number") return null;
-  if (x >= 100) return "100%";
-  if (x > 99) return ">99%";
-  if (x > 0 && x < 1) return "<1%";
-  return `${Math.round(x)}%`;
+  return percent(x >= 100 ? "100%" : x > 99 ? ">99%" : x > 0 && x < 1 ? "<1%" : `${Math.round(x)}%`);
 }
 /** Votes are in but the percent is 0 or missing: civicAPI's percent often stays
  *  at 0 until precincts finish, and "0%" next to thousands of votes reads as an

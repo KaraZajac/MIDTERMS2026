@@ -125,7 +125,7 @@ const lamText = (() => {
 <script>
   import { createEngine } from "../../../sim/simulator.mjs";
   import { num, say } from "../scripts/say.js";
-  import { decimal, margin, pct1, sayNodes } from "../scripts/words.js";
+  import { decimal, margin, pct1, percent, sayNodes } from "../scripts/words.js";
 
   type Out = any;
   const $ = (sel: string, el: ParentNode = document) => el.querySelector(sel) as HTMLElement;
@@ -138,7 +138,7 @@ const lamText = (() => {
   let base: Out = null;
   const forced: Record<string, "D" | "R"> = {};
   const ver = () => document.documentElement.dataset.version || "deluxe";
-  const pctS = (p: number) => (p < 0.005 ? "<1%" : p > 0.995 ? ">99%" : `${Math.round(p * 100)}%`);
+  const pctS = (p: number) => percent(p < 0.005 ? "<1%" : p > 0.995 ? ">99%" : `${Math.round(p * 100)}%`);
 
   function readHash() {
     const h = new URLSearchParams(location.hash.slice(1));

@@ -35,13 +35,13 @@ const label = (r: Race) => `${r.state} ${r.chamber === "senate" ? "Senate" : "go
     <text x={X(-L) + 6} y={Y(L) + 14} class="tl corner">polls R, result D</text>
     <text x={X(L) - 6} y={Y(-L) - 6} class="tl corner" text-anchor="end">polls D, result R</text>
     {races.filter((r) => !wrong(r)).map((r) => (
-      <g data-tip-value={`${label(r)}: result ${margin(r.actual)}`} data-tip-label={`${r.d} vs. ${r.r} · polls ${margin(r.poll_avg)} (${r.n_polls} polls)`}>
+      <g data-tip-value={`${label(r)}: result ${margin(r.actual)}`} data-tip-label={`${r.d} vs. ${r.r} · polls ${margin(r.poll_avg)} (${r.n_polls} poll${r.n_polls === 1 ? "" : "s"})`}>
         <circle cx={X(r.poll_avg)} cy={Y(r.actual)} r="7" class="hit" />
         <circle class="mark" cx={X(r.poll_avg)} cy={Y(r.actual)} r="3" fill="var(--ink-2)" fill-opacity="0.45" />
       </g>
     ))}
     {races.filter(wrong).map((r) => (
-      <g data-tip-value={`${label(r)}: result ${margin(r.actual)}`} data-tip-label={`${r.d} vs. ${r.r} · polls ${margin(r.poll_avg)} (${r.n_polls} polls) · polls picked the wrong winner`}>
+      <g data-tip-value={`${label(r)}: result ${margin(r.actual)}`} data-tip-label={`${r.d} vs. ${r.r} · polls ${margin(r.poll_avg)} (${r.n_polls} poll${r.n_polls === 1 ? "" : "s"}) · polls picked the wrong winner`}>
         <circle cx={X(r.poll_avg)} cy={Y(r.actual)} r="8" class="hit" />
         <circle cx={X(r.poll_avg)} cy={Y(r.actual)} r="5.5" fill="var(--surface)" />
         <circle class="mark" cx={X(r.poll_avg)} cy={Y(r.actual)} r="4" fill="var(--accent)" />

@@ -93,7 +93,7 @@ const cand = (c: any) => (c?.name ? c.name : "—");
 
 <script>
   import { say } from "../scripts/say.js";
-  import { RATINGS, margin } from "../scripts/words.js";
+  import { RATINGS, margin, percent } from "../scripts/words.js";
 
   const table = document.getElementById("house-table") as HTMLTableElement;
   const tbody = table.tBodies[0];
@@ -165,7 +165,7 @@ const cand = (c: any) => (c?.name ? c.name : "—");
   // Cells are rendered for Deluxe; other versions are painted from the row's
   // data attributes (rendering all three tripled the page).
   const LABEL: Record<string, string> = RATINGS;
-  const pctS = (p: number) => (p < 0.005 ? "<1%" : p > 0.995 ? ">99%" : `${Math.round(p * 100)}%`);
+  const pctS = (p: number) => percent(p < 0.005 ? "<1%" : p > 0.995 ? ">99%" : `${Math.round(p * 100)}%`);
   let painted = "deluxe";
   function paintCells() {
     const v = ver();

@@ -114,8 +114,8 @@ function wonDetail(sb, s) {
   const bits = [
     held ? say("{n} not up this year##seats, in a list of what a party's seats include", { n: int(held) }) : "",
     !caucus ? ""
-      : p === "D" ? say(caucus === 1 ? "{n} independent who caucus with Democrats" : "{n} independents who caucus with Democrats", v)
-        : say(caucus === 1 ? "{n} independent who caucus with Republicans" : "{n} independents who caucus with Republicans", v),
+      : p === "D" ? say(caucus === 1 ? "{n} independent who caucuses with Democrats" : "{n} independents who caucus with Democrats", v)
+        : say(caucus === 1 ? "{n} independent who caucuses with Republicans" : "{n} independents who caucus with Republicans", v),
     fixed ? say("{n} uncontested##seats, in a list of what a party's seats include", { n: int(fixed) }) : "",
     called ? say("{n} called##seats, in a list of what a party's seats include", { n: int(called) }) : "",
   ].filter(Boolean);
@@ -190,7 +190,7 @@ export function paintSeats(block, sb, data, N) {
     notUp && fixed ? say("Won or held includes {seats} not up this year and {n} uncontested.", included)
       : notUp ? say("Won or held includes {seats} not up this year.", included)
         : fixed ? say("Won or held includes {n} uncontested.", included) : "",
-    caucus ? say(caucus === 1 ? "The Democrats' {total} include {n} independent who caucus with them." : "The Democrats' {total} include {n} independents who caucus with them.", { total: fmtInt(count.dw), n: caucus }) : "",
+    caucus ? say(caucus === 1 ? "The Democrats' {total} include {n} independent who caucuses with them." : "The Democrats' {total} include {n} independents who caucus with them.", { total: fmtInt(count.dw), n: caucus }) : "",
     sb.usePre ? say("Too few simulations fit the calls so far, so the stripes use the forecast from before results.") : "",
   ].filter(Boolean);
   block.querySelector(".sb-note").textContent = note.join(" ");

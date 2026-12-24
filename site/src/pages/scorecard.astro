@@ -74,7 +74,7 @@ const scored = [...(sc?.races ?? [])].sort((a: any, b: any) => (a.p_winner ?? 1)
           <p class="section-note">The chance the headline forecast gave whoever won. A 30% candidate winning should happen about three times in ten; a scorecard full of them would mean the forecast was too sure.</p>
           <div class="table-scroll" style="max-height:720px;overflow:auto">
             <table class="data">
-              <thead><tr><th>Race</th><th>Winner</th><th class="num">Margin</th><th class="num">Forecast for the winner</th><th class="num">Called</th></tr></thead>
+              <thead><tr><th>Race</th><th>Winner</th><th class="num">Margin</th><th class="num">Forecast for the winner</th><th class="num">Called right</th></tr></thead>
               <tbody>
                 {scored.map((x: any) => {
                   const r = raceById(x.id);

@@ -9,7 +9,7 @@ import {
   races, raceById, pollsFor, stateRaces, VERSIONS, VERSION_NAMES, pD, raceRating,
   sideKey, sideLabel, partyTag, candShort, isIncumbent,
 } from "../../lib/model.js";
-import { pct, pct1, aPct, margin, fmtDate, fmtShortDate, fmtStamp, surname, inWords, url, PARTY_NAMES } from "../../lib/format.js";
+import { pct, pct1, aPct, margin, fmtDate, fmtShortDate, fmtStamp, surname, othersOn, inWords, url, PARTY_NAMES } from "../../lib/format.js";
 import { scorecard, meta, changes } from "../../lib/data.js";
 import Ago from "../../components/Ago.astro";
 import LiveRace from "../../components/LiveRace.astro";
@@ -70,6 +70,7 @@ if ((meta().phase ?? "forecast") === "forecast") {
   }
 }
 const others = stateRaces(r.state).filter((x: any) => x.id !== r.id);
+const alsoRan = othersOn(r);
 const money = (n: number) => (n >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `$${Math.round(n / 1e3)}K` : `$${n}`);
 const sumParts = inputs.fundamentals?.parts ?? null;
 const partNames: Record<string, string> = { lean: "Partisan lean", national: "National environment", incumbency: "Incumbency", fundraising: "Fundraising" };
@@ -150,7 +151,7 @@ const desc = fixed
       <p class="race-sum">
         <span class="chip na">Decided</span> This seat has no competitive general election: {r.r.name == null || r.d.name == null
           ? `no ${r.r.name == null ? "Republican" : "Democrat"} is on the ballot`
-          : "it is not contested between the two parties"}{r.others?.length ? `, so ${candShort(r.fixed === r.d.party ? r.d : r.r)} faces ${r.others.join(", ")}` : ""}. The model counts it as a certain {r.fixed} seat.
+          : "it is not contested between the two parties"}{alsoRan.length ? `, so ${candShort(r.fixed === r.d.party ? r.d : r.r)} faces ${alsoRan.join(", ")}` : ""}. The model counts it as a certain {r.fixed} seat.
       </p>
     )}
     <p class="updated">Forecast updated <Ago iso={meta().generated} /></p>
@@ -370,7 +371,7 @@ const desc = fixed
   )}
 
   <p class="small muted source">
-    {r.others?.length > 0 && <>Also on the ballot: {r.others.join("; ")}. </>}
+    {alsoRan.length > 0 && <>Also on the ballot: {alsoRan.join("; ")}. </>}
     {nVH === 0 ? (
       <>Candidates, polls and ratings from <a href={r.source?.url}>{r.source?.title ?? "Wikipedia"}</a>, revision {r.source?.revid}.</>
     ) : nVH < polls.length ? (

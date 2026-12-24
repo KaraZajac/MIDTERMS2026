@@ -12,8 +12,10 @@ export const file = format.url;
 /** Decimals the way the page's language writes them: "D+51.2" is "D+51,2" in German. */
 export const decimal = (text) =>
   text.replace(/\d+\.\d+/g, (x) => Number(x).toLocaleString(locale, { minimumFractionDigits: x.split(".")[1].length, useGrouping: false }));
-export const pct = (p, digits) => decimal(format.pct(p, digits));
-export const pct1 = (p) => decimal(format.pct1(p));
+/** The percent sign the way the page's language sets it: "62 %" in German, French, Russian and Ukrainian. */
+export const percent = (text) => (/^(?:de|fr|ru|uk)$/.test(locale) ? text.replace(/(\d)%/g, "$1\u00a0%") : text);
+export const pct = (p, digits) => percent(decimal(format.pct(p, digits)));
+export const pct1 = (p) => percent(decimal(format.pct1(p)));
 /** "D+3.4", "Kiley+0.2" or "Even" */
 export const margin = (m, dLabel, rLabel) => (m != null && Math.abs(m) < 0.05 ? say("Even##a margin: neither side is ahead") : decimal(format.margin(m, dLabel, rLabel)));
 

@@ -108,7 +108,7 @@ const cdf = JSON.stringify({ x: x.map((v) => +v.toFixed(2)), F: F.map((v) => +v.
 <script>
   import { say } from "../scripts/say.js";
   import { showTip, hideTip } from "../scripts/tooltip.js";
-  import { decimal } from "../scripts/words.js";
+  import { decimal, percent } from "../scripts/words.js";
   for (const plot of document.querySelectorAll<HTMLElement>("[data-cdf]")) {
     if (plot.dataset.wired) continue;
     plot.dataset.wired = "1";
@@ -128,10 +128,10 @@ const cdf = JSON.stringify({ x: x.map((v) => +v.toFixed(2)), F: F.map((v) => +v.
       line.classList.add("on");
       const better = v >= 0 ? 1 - F : F;
       const who = v >= 0 ? d.dn : d.rn;
-      if (Math.abs(v) < 0.05) showTip(`${((1 - F) * 100).toFixed(0)}% ${d.dn} · ${(F * 100).toFixed(0)}% ${d.rn}`, say("Win either way"), e.clientX, e.clientY);
+      if (Math.abs(v) < 0.05) showTip(percent(`${((1 - F) * 100).toFixed(0)}% ${d.dn} · ${(F * 100).toFixed(0)}% ${d.rn}`), say("Win either way"), e.clientX, e.clientY);
       else {
         showTip(
-          say("{share} of simulations##above the next line: Brown by 3.4 points or more", { share: `${(better * 100).toFixed(0)}%` }),
+          say("{share} of simulations##above the next line: Brown by 3.4 points or more", { share: percent(`${(better * 100).toFixed(0)}%`) }),
           say("{who} by {points} points or more##wins by that margin", { who, points: decimal(Math.abs(v).toFixed(1)) }),
           e.clientX,
           e.clientY,

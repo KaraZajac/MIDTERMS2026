@@ -132,15 +132,30 @@ export function fmtStamp(iso) {
   return `${date}, ${time} ET`;
 }
 
-/** Surname for compact labels: "Sherrod Brown" -> "Brown". */
+// Surnames of two words without a hyphen, which no rule can tell from a middle name.
+const DOUBLE = /(?:Avila Chevalier|Fetty Anderson|Gluesenkamp Perez|Leger Fern[aá]ndez|McClain Delaney|McDonald Rivet|Rodriguez Prilliman|Wasserman Schultz)$/;
+
+/** Surname for compact labels: "Sherrod Brown" -> "Brown", "Beth Van Duyne" -> "Van Duyne". */
 export function surname(name) {
   if (!name) return "";
   const parts = String(name).replace(/\s*\(.*?\)\s*/g, " ").trim().split(/\s+/);
-  const suffix = /^(jr\.?|sr\.?|ii|iii|iv)$/i;
-  let last = parts.at(-1);
-  if (suffix.test(last) && parts.length > 1) last = parts.at(-2);
-  return last;
+  if (parts.length > 1 && /^(?:jr\.?|sr\.?|ii|iii|iv)$/i.test(parts.at(-1))) parts.pop();
+  const two = parts.length > 2 && parts.join(" ").match(DOUBLE);
+  if (two) return two[0];
+  let at = parts.length - 1;
+  while (at > 1 && /^(?:van|von|de|del|della|der|den|di|da|du|des|la|le|st\.?|ten|ter)$/i.test(parts[at - 1])) at--;
+  return parts.slice(at).join(" ");
 }
+
+/** The others on a race's ballot. The list sometimes has one of the two
+ *  candidates again under another spelling ("Robert B. Charles (R)" beside
+ *  Bobby Charles), or a stand-in for a party's win: they are left out. */
+export const othersOn = (r) =>
+  (r.others ?? []).filter((o) => {
+    if (/^(?:Democratic|Republican) win\b/.test(o)) return false;
+    const party = /\(([^)]*)\)\s*$/.exec(o)?.[1];
+    return ![r.d, r.r].some((c) => c?.name && c.party === party && surname(c.name.replace(",", "")) === surname(o.replace(",", "")));
+  });
 
 export const PARTY_NAMES = { D: "Democrat", R: "Republican", IND: "Independent", I: "Independent", L: "Libertarian", G: "Green" };
 export const PARTY_SHORT = { D: "D", R: "R", IND: "Ind.", I: "Ind.", L: "Lib.", G: "Grn." };

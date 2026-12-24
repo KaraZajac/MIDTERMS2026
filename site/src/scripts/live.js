@@ -14,7 +14,7 @@
 // optional here: without them the page shows what it can.
 import { file, url } from "./words.js";
 import { say } from "./say.js";
-import { decimal, pct, pct1, sayNodes } from "./words.js";
+import { decimal, pct, pct1, percent, sayNodes } from "./words.js";
 import {
   h, ID, TITLE, BOARD, COUNTING, RUNOFF, SAME_PARTY, UPSET, DISPUTED, DISPUTE, SIDE, clock, day, dayClock, calledOn, et, stamp, n, int, fmtInt, reportingText, tag, credit, expectations,
   raceLink, winnerName, gainText, setSkew, schedule, closeClock, closingSource, nextClosing, closedCount, stale,
@@ -97,7 +97,7 @@ function oddsBar(segs, label) {
   );
 }
 // The likelier party's chance is the big figure; the other is set smaller.
-const fig = (p, other) => h("div", { class: n(p) < n(other) ? "hero-fig lesser" : "hero-fig" }, pct1(p).replace("%", ""), h("span", { class: "unit" }, "%"));
+const fig = (p, other) => h("div", { class: n(p) < n(other) ? "hero-fig lesser" : "hero-fig" }, pct1(p).replace(/\s*%/, ""), h("span", { class: "unit" }, "%"));
 
 // The same seat bar as /results/, smaller: seats won or held, then the races
 // not yet called by how strongly they lean, with the majority in the middle.
@@ -327,7 +327,7 @@ function raceBanner(box, data) {
           "div",
           { class: "live-vrow" },
           h("span", { class: "nm" }, name),
-          h("span", { class: "sh" }, decimal(`${(share * 100).toFixed(1)}%`)),
+          h("span", { class: "sh" }, percent(decimal(`${(share * 100).toFixed(1)}%`))),
           h("span", { class: "vt" }, fmtInt(x)),
           h("div", { class: "live-vbar", "aria-hidden": "true" }, h("span", { class: k || "x", style: `width:${(share * 100).toFixed(2)}%` })),
         ),

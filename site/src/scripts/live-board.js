@@ -5,7 +5,7 @@
 // (?chamber=house&show=flips&q=PA), so it can be linked and survives a reload.
 import { STATES, surname } from "../lib/format.js";
 import { say } from "./say.js";
-import { decimal, pct } from "./words.js";
+import { decimal, pct, percent } from "./words.js";
 import {
   h, ID, COUNTING, RUNOFF, TIED, UPSET, SAME_PARTY, DISPUTED, DISPUTE, SIDE, tag, calledOn, earlyReturns, reporting, reportingText,
   raceName, raceLink, sideName, sideLabel, winnerName, winnerParty, partyKey, wins, leads, uncontested, versus, forecastGave,
@@ -176,7 +176,7 @@ function shares(r, t2) {
   const v = r.votes && typeof r.votes === "object" ? r.votes : null;
   const total = v ? n(v.D) + n(v.R) + n(v.other) : 0;
   if (!t2?.length || total <= 0 || !t2.every((c) => n(c.votes) > 0 && n(c.votes) <= total)) return null;
-  return t2.map((c) => `${surname(c.name)} ${decimal(((100 * n(c.votes)) / total).toFixed(1))}%`).join(", ");
+  return t2.map((c) => `${surname(c.name)} ${percent(`${decimal(((100 * n(c.votes)) / total).toFixed(1))}%`)}`).join(", ");
 }
 function chance(r, N, id) {
   // The forecast is for our D-side against our R-side, which a first round isn't.

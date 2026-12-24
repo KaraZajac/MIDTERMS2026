@@ -10,7 +10,7 @@
 // One series per chart (no legend: the caption names it), a dashed 50% line,
 // a crosshair with the site's tooltip on hover, and every step as a table.
 import { say } from "./say.js";
-import { pct1, sayNodes } from "./words.js";
+import { pct1, percent, sayNodes } from "./words.js";
 import { h, CHAMBER, now, clock, closeClock, day, dayClock, et } from "./live-util.js";
 
 const HOUR = 3600000;
@@ -147,9 +147,9 @@ function draw(fig, name, steps, tEnd, settled) {
   const cross = h("div", { class: "chn-cross" });
   const dot = h("div", { class: "chn-dot" });
   const labels = [
-    ["100%", 0],
-    ["50%", 50],
-    ["0%", 100],
+    [percent("100%"), 0],
+    [percent("50%"), 50],
+    [percent("0%"), 100],
   ].map(([t, top]) => h("span", { class: "chn-y", style: `top:${top}%` }, t));
   const ticks = hourTicks(tEnd, settled).map((t) => h("span", { class: t === X0 ? "chn-x is-first" : t === tEnd ? "chn-x is-last" : "chn-x", style: `left:${(x(t) / W) * 100}%` }, closeClock(new Date(t).toISOString())));
   plot.replaceChildren(svg, ...labels, ...ticks, cross, dot);
