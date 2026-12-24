@@ -151,6 +151,10 @@ const FILE_SENTENCES = [
   ],
   [/^counts from secretaries of state; calls by civicAPI's decision desk$/i, say("counts from secretaries of state; calls by civicAPI's decision desk")],
   [
+    /^counts from secretaries of state; calls by civicAPI's decision desk; TN-01's count corrected for one county .* swapped$/i,
+    say("counts from secretaries of state; calls by civicAPI's decision desk; TN-01's count corrected for one county where civicAPI has the two candidates swapped"),
+  ],
+  [
     /^A seat changes hands when its winner's party differs .* by incumbent\.$/,
     say("A seat changes hands when its winner's party differs from the party holding it now: House seats by district number (the Clerk of the House's member list; a vacant seat counts for its last member's party), Senate seats and governorships by incumbent."),
   ],

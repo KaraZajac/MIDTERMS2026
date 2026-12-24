@@ -20,7 +20,6 @@ const SCORE_NAMES: Record<string, string> = {
 };
 const adj = summary().adjustments;
 const he = [...(adj.house_effects ?? [])].filter((x: any) => x.polls >= 5).sort((a: any, z: any) => Math.abs(z.points) - Math.abs(a.points)).slice(0, 20);
-const name = (p: string) => p.replace(/\b\w/g, (c) => c.toUpperCase());
 ---
 
 <Base title="Methods" description="How the MIDTERMS2026 forecast works — polls, fundamentals, expert ratings, the correlated simulation — and how its House fundamentals did out of sample in 2018 and 2022.">
@@ -59,7 +58,7 @@ const name = (p: string) => p.replace(/\b\w/g, (c) => c.toUpperCase());
           <p class="small ink-2" style="margin-top:12px">
             Brier score is the mean squared error of the probabilities (0 is perfect, 0.25 is a coin flip); log loss punishes
             confident misses harder. Mean error is the average miss on the margin: positive means Democrats beat the
-            model. The middle bins are thin (5 to 16 districts each), so their dots wander; the 2022 test ran
+            model. The middle bins are thin (4 to 16 districts each), so their dots wander; the 2022 test ran
             Democratic, the 2018 test Republican, and that symmetric miss is what the national-error term in the
             simulation is there to absorb.
           </p>
@@ -122,7 +121,8 @@ const name = (p: string) => p.replace(/\b\w/g, (c) => c.toUpperCase());
             </table>
           </div>
           <p class="small ink-2" style="margin-top:12px">
-            The blend beats either input alone, which is the case for Deluxe. Net of each cycle's shared miss, races scatter by
+            Both forecasts that use ratings beat polls alone, which is the case for Deluxe. Ratings alone have the best Brier
+            score; the blend has the best log loss, though only just. Net of each cycle's shared miss, races scatter by
             {" "}{sw.error.race_sd_after_year_mean.toFixed(1)} points. The cycle-level miss itself has a spread of about
             {" "}{sw.national_error.sd_estimate_midterm_like.toFixed(1)} points in midterm-like years
             {sdNat ? <> — so the simulation's national error is ±{sdNat} points</> : null}. Its sign isn't modeled: polls overstated the
@@ -189,7 +189,7 @@ const name = (p: string) => p.replace(/\b\w/g, (c) => c.toUpperCase());
           <table class="data">
             <thead><tr><th>Pollster</th><th class="num">Leans</th><th class="num">Polls</th></tr></thead>
             <tbody>
-              {he.map((x: any) => <tr><td>{name(x.pollster)}</td><td class="num">{margin(x.points)}</td><td class="num">{x.polls}</td></tr>)}
+              {he.map((x: any) => <tr><td>{x.pollster}</td><td class="num">{margin(x.points)}</td><td class="num">{x.polls}</td></tr>)}
             </tbody>
           </table>
         </div>
