@@ -47,6 +47,11 @@ check(cond.chambers.senate.p.D > p0, "winning Texas should raise P(D Senate)");
 console.log(`if Democrats win Texas: Senate P(D) ${cond.chambers.senate.p.D.toFixed(3)} ` +
   `(from ${p0.toFixed(3)}; ${cond.accepted} of ${cond.nSims} draws); init ${tInit} ms`);
 
+// calls that never happen together: no odds, rather than zeros and an undefined median
+const none = engine.run({ forced: { "senate:WY": "D", "senate:ID": "D", "senate:MA": "R" } });
+check(none.accepted === 0 && none.chambers.senate === null && none.races["senate:TX"] === null,
+  `no simulation matches: chambers and races should be null (accepted ${none.accepted})`);
+
 // the one-shot API agrees with the engine it wraps
 const one = simulate({ params: sim, n: 2000, seed: 3, forced: { "senate:TX": "D" } });
 check(one.races["senate:TX"] === 1 && one.accepted > 0, "simulate() one-shot with forced outcome");

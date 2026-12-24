@@ -215,8 +215,8 @@ with a year intercept absorbing the national environment:
 | residual sd | 6.08 | 5.25 | **5.69** |
 
 Out of sample (fit one year, predict the other given the actual national
-House vote): Brier 0.041 both ways; RMSE 7.1–7.2; but a **mean error of
-+4.6 / −3.8 points** — the year intercept sat 1.7 points below the national
+House vote): Brier 0.041 and 0.042; RMSE 7.05 and 7.24; but a **mean error
+of +4.6 / −3.8 points** — the year intercept sat 1.7 points below the national
 margin in 2018 and 2.5 above it in 2022. That instability is real
 (composition of uncontested seats, where each party over- or
 under-performs) and is why the simulator carries a House-wide translation
@@ -263,9 +263,10 @@ What it changed:
    five of six cycles from 2014 to 2024, and a leave-one-cycle-out test
    shows that shading every average halfway toward Republicans would have
    scored better in those years (Brier 0.048 vs 0.055) — even in 2018.
-   But the misses track context, not party: the large ones came with Trump
-   on the ballot (2016, 2020, 2024); midterms ran −4.1, +0.4, −2.4; and the
-   two contests polled under the current administration, the 2025 New
+   But the misses track context, not party: they were larger on average with
+   Trump on the ballot (−2.6, −7.2 and −5.0 in 2016, 2020 and 2024) than in
+   the midterms (−4.1, +0.4 and −2.4 in 2014, 2018 and 2022); and the two
+   contests polled under the current administration, the 2025 New
    Jersey and Virginia governorships, *under*stated Democrats by 8.8 and
    4.8 points. A correction fit to 2014–2024 would have made 2025 worse.
    The model therefore assumes no direction and widens instead; the
@@ -333,7 +334,7 @@ days out).
   unrated pollster.
 - **Senate and governor fundamentals are priors** (they carry little
   weight next to the polls), and the rating-to-margin map is calibrated to
-  published hit rates rather than fit here.
+  published hit rates, with only its scale fit here (§5).
 - **The national error is symmetric** — a choice, argued in §8b, not an
   oversight. Markets price Republicans higher than this model does in the
   close Senate races, consistent with expecting a 2016/2020-style miss.

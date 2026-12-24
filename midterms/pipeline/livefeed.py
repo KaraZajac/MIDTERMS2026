@@ -509,6 +509,8 @@ def main(out: str | None = None, previous: str | None = None, draws: int | None 
     if halved:
         doc["source"]["note"] += f"; {HALVED_NOTE}"
         print(f"  ! civicAPI: {len(halved)} New York races halved (its feed counts every vote twice)")
+    if any(r.get("corrected") for r in res.values()):
+        doc["source"]["note"] += f"; {civic.MISCOUNT_NOTE}"
     text = json.dumps(doc, separators=(",", ":"), ensure_ascii=False)
     path = Path(out) if out else SITE / "live.json"
     path.write_text(text)

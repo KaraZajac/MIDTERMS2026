@@ -43,7 +43,7 @@ def party_code(name: str) -> str:
         return "R"
     if "independent" in n:
         return "IND"
-    return n.upper()[:12] if n else ""
+    return n.upper()
 
 
 def general(tables: list[Table], prefix: str = "") -> list[Table]:

@@ -70,9 +70,16 @@ def frozen_forecast() -> tuple[dict, Path]:
 MAJORITY_RULE = {"GA"}            # statewide: runoff (Dec 1) below 50%
 RCV = {"ME", "AK"}                 # ranked-choice: first-round totals can mislead
 # Votes a results box has wrong, by its own page: (race, candidate, what the box
-# says) -> the votes. AL-05's has one digit off. The page's summary table and
-# infobox have 142,386, and only that fits the box's total and percentages.
-TYPOS = {("house:AL-05", "Dale Strong", 152386): 142386}
+# says) -> the votes. Only the votes on the right fit each box's own total and
+# percentages. NY-05's Total row has them too: the slip is in one of Marsh's two
+# party lines, which are added up here.
+TYPOS = {
+    ("house:AL-01", "Jerry Carl", 137025): 137578,
+    ("house:AL-01", "Clyde Jones", 94940): 95812,
+    ("house:AL-05", "Dale Strong", 152386): 142386,
+    ("house:NY-05", "George Marsh", 31114): 32117,
+    ("house:WI-07", "Fred Clark", 148172): 148669,
+}
 
 
 def needs_majority(rid: str, state: str) -> bool:

@@ -92,7 +92,9 @@ for December 12, finds Louisiana's two House runoffs. Terms: free
 for any use, *"Attribution is required for non-personal projects —
 please either link to civicapi.org or list our name somewhere."* Used
 only on election night, by `midterms live` (method §10); never a model
-input, and not the scorecard's source of results.
+input, and not the scorecard's source of results. One of its counts is
+corrected here, and live.json's credit line says so: TN-01, where it has
+Washington County's two candidates swapped (`civic.MISCOUNTS`).
 
 ### 8. Who holds each seat now, and when the polls close (election night)
 - **The Clerk of the House's member list** (`clerk.house.gov/xml/lists/MemberData.xml`,

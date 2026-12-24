@@ -56,7 +56,8 @@ Conventions:
   "joint": {"grid": {"house_D": {"senate_D": 0.765, "senate_R": 0.157},
                      "house_R": {"senate_D": 0.016, "senate_R": 0.055}}, "unclear": 0.007},
   "adjustments": {"population_shift": {"RV": -0.48}, "sponsor_lean": {"D": 2.07, "R": -1.94},
-                  "house_effects": [{"pollster": "activote", "points": -1.3, "polls": 25}]},
+                  "house_effects": [{"pollster": "ActiVote", "points": -1.3, "polls": 25}]},
+                                             // every pollster with 3+ polls, biggest effect first
   "counts": {…}                                   // races, polls, ratings, FEC matches
 }
 ```
@@ -243,7 +244,8 @@ the newer `generated`. Every string is plain text.
                               // fetched: when civicAPI was read; on the web server, when
                               // one search failed and its last answer (≤ 5 min old for the
                               // House and Senate, 30 for governors)
-                              // stood in, that answer's time, and note says which
+                              // stood in, that answer's time, and note says which.
+                              // note also says when a count was corrected here
   forecast: {snapshot, generated, of_record, version},
                               // the forecast conditioned: after the deadline, the
                               // forecast of record (of_record true)

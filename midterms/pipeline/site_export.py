@@ -28,12 +28,13 @@ from __future__ import annotations
 import csv
 import datetime
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import yaml
 
+from midterms.model.polls import canonical_pollster
 from midterms.model.simulate import QUANTILES, REGIONS
-from midterms.paths import CURATED, DATA, FORECAST, RACES, SITE
+from midterms.paths import CURATED, DATA, FORECAST, POLLS, RACES, SITE
 from midterms.pipeline.racepage import _norm
 from midterms.pipeline.states import STATES
 
@@ -183,10 +184,20 @@ def _joint(j: dict) -> dict:
             "unclear": _r(other, 4)}
 
 
+def pollster_names() -> dict[str, str]:
+    """The model's lower-case pollster key -> the name as the poll tables
+    spell it most often ('cbs news/yougov' -> 'CBS News/YouGov')."""
+    seen = defaultdict(Counter)
+    for name in ("races.csv", "generic.csv"):
+        for r in _csv(POLLS / name):
+            seen[canonical_pollster(r["pollster"])][r["pollster"]] += 1
+    return {k: c.most_common(1)[0][0] for k, c in seen.items()}
+
+
 def summary(fc: dict, meta: dict, cur: dict, averages: list[dict], ph: str) -> dict:
     head = fc["versions"][fc["headline"]]
     nat = fc["national"]
-    adj = fc["adjustments"]
+    adj, names = fc["adjustments"], pollster_names()
     gen_avgs = [{"source": a["source"], "d": _f(a["d"]), "r": _f(a["r"]),
                  "margin_raw": _r(_f(a["d"]) - _f(a["r"]), 2), "updated": a["updated"] or None,
                  "url": SOURCE_URLS.get(a["source"])}
@@ -214,8 +225,10 @@ def summary(fc: dict, meta: dict, cur: dict, averages: list[dict], ph: str) -> d
         "adjustments": {
             "population_shift": adj["population_shift"], "population_pairs": adj["population_pairs"],
             "sponsor_lean": adj["sponsor_lean"], "sponsor_polls": adj["sponsor_polls"],
-            "house_effects": [{"pollster": k, "points": v["points"], "polls": v["polls"]}
-                              for k, v in list(adj["house_effects"].items())[:40] if v["polls"] >= 3],
+            "house_effects": [{"pollster": names.get(k, k), "points": v["points"], "polls": v["polls"]}
+                              for k, v in sorted(adj["house_effects"].items(),
+                                                 key=lambda kv: (-abs(kv[1]["points"]), kv[0]))
+                              if v["polls"] >= 3],
         },
         "counts": meta.get("counts", {}),
     }

@@ -7,6 +7,33 @@ model and pipeline that produced it. Automated six-hourly refreshes
 
 ## Unreleased — final pre-election forecast
 
+### 2026-12-23 — three more wrong margins, a swapped county, and slips in the text (no model change)
+- After Alabama's 5th, every margin on the scorecard was checked against its
+  results box on Wikipedia. Three more boxes contradict their own total and
+  percentages, and are now read right (`score.TYPOS`):
+  - New York's 5th is D+61.7, not D+62.6. One of George Marsh's two party
+    lines has 30,197 votes; it should have 31,200.
+  - Alabama's 1st is R+17.9, not R+18.1. Both candidates' votes are short.
+  - Wisconsin's 7th is R+12.7, not R+12.8. Fred Clark's votes are 497 short.
+- Tennessee's 1st read R+31.7 on the results page and is now R+39.2, as on
+  the scorecard. civicAPI has Washington County's two candidates swapped.
+  `midterms live` swaps them back (`civic.MISCOUNTS`), and the credit line
+  says so.
+- No winner, grade or score changes.
+- Minor parties' names were cut at 12 characters ("LEGAL MARIJU"). The 53
+  candidates affected, in 38 races, now have them whole.
+- The methods page's table of house effects only ever drew on the first 40
+  pollsters in the alphabet. It now has the biggest effects among all 77 with
+  five polls or more, as described, under the pollsters' own names.
+- When no simulation matches the calls made, the simulator now returns no
+  odds. It returned zeros and an undefined median.
+- Three corrections in the method document:
+  - §8b said the polls' large misses came with Trump on the ballot, 2016
+    among them. That year's was −2.6, smaller than 2014's −4.1.
+  - §9 said the map from ratings to margins isn't fit here. Its scale is, as
+    §5 says.
+  - §8 now gives the House backtest's scores for each year.
+
 ### 2026-12-23 — one wrong margin on the scorecard (no model change)
 - Alabama's 5th read R+9.8 and is now R+6.4. The results box on Wikipedia's
   Alabama page gives Dale Strong 152,386 votes. Its own total and percentages

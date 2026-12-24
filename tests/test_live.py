@@ -403,6 +403,23 @@ class TestCivic(unittest.TestCase):
             {"name": "Troy Jackson", "votes": 0}, {"name": "Susan Collins", "votes": 0}]), RACES["senate:ME"])["status"],
             "awaiting")
 
+    def test_a_known_miscount_is_put_right(self):
+        """civicAPI has one TN-01 county's candidates swapped; once it's fixed there, nothing changes."""
+        race = {"id": "house:TN-01", "state": "TN", "d_cand": "Kristi Burke", "r_cand": "Diana Harshbarger"}
+
+        def count(d, r, race=race):
+            return civic.result(civic_race(province="TN", candidates=[
+                {"name": "Diana Harshbarger", "party": "Republican", "votes": r, "winner": True},
+                {"name": "Kristi Burke", "party": "Democratic", "votes": d, "winner": False},
+                {"name": "Billy Cody", "party": "Independent", "votes": 6556, "winner": False}]), race)
+        got = count(69207, 133592)
+        self.assertEqual((got["votes"], got["margin"], got["winner"], got["corrected"]),
+                         ({"D": 61682, "R": 141117, "other": 6556}, -39.2, "R", True))
+        self.assertEqual(sum(got["votes"].values()), 69207 + 133592 + 6556)      # moved, none added
+        got = count(61716, 141163)
+        self.assertEqual((got["votes"]["D"], "corrected" in got), (61716, False))
+        self.assertEqual(count(69207, 133592, {**race, "id": "house:TN-02"})["votes"]["D"], 69207)
+
     def test_georgia_runoff(self):
         c = civic_race(province="GA", percent_reporting=100, candidates=[
             {"name": "Jon Ossoff", "votes": 495}, {"name": "Mike Collins", "votes": 490},

@@ -486,7 +486,7 @@ races:
   label: AL-01
   winner: R
   winner_name: Jerry Carl
-  margin: -18.14
+  margin: -17.9
   p_winner: 0.9998
   p_d_side:
     lite: 0.0053
@@ -3582,7 +3582,7 @@ races:
   label: NY-05
   winner: D
   winner_name: Gregory Meeks
-  margin: 62.64
+  margin: 61.67
   p_winner: 1.0
   p_d_side:
     lite: 1.0
@@ -5406,7 +5406,7 @@ races:
   label: WI-07
   winner: R
   winner_name: Michael Alfonso
-  margin: -12.84
+  margin: -12.67
   p_winner: 0.9988
   p_d_side:
     lite: 0.0772

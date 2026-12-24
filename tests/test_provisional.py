@@ -88,6 +88,18 @@ class TestResolve(unittest.TestCase):
         box[0]["votes"] = 152386                                        # the same number anywhere else stands
         self.assertEqual(S.resolve("house:AL-04", m, box, "AL")["margin"], -9.75)
 
+    def test_every_corrected_box_adds_up(self):
+        """The boxes as Wikipedia had them on Dec 23: D-side, R-side, write-ins, the box's own total."""
+        boxes = {"house:AL-01": (("Clyde Jones", 94940), ("Jerry Carl", 137025), 191, 233581, -17.9),
+                 "house:AL-05": (("Andrew Sneed", 125311), ("Dale Strong", 152386), 294, 267991, -6.38),
+                 "house:NY-05": (("Gregory Meeks", 135446), ("George Marsh", 30197 + 917), 409, 167972, 61.67),
+                 "house:WI-07": (("Fred Clark", 148172), ("Michael Alfonso", 191822), 298, 340789, -12.67)}
+        self.assertEqual({rid for rid, _, _ in S.TYPOS}, set(boxes))
+        for rid, (d, r, rest, total, margin) in boxes.items():
+            m = {"d_cand": d[0], "d_side": "D", "r_cand": r[0], "r_side": "R"}
+            got = S.resolve(rid, m, [{"candidate": n, "votes": v} for n, v in (d, r, ("Write-in", rest))], rid[6:8])
+            self.assertEqual((got["d_votes"] + got["r_votes"] + rest, got["margin"]), (total, margin), rid)
+
     def test_the_house_article_settles_what_a_page_leaves_open(self):
         def cand(name, party, share):
             return {"candidate": name, "party_code": party, "votes": share}

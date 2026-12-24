@@ -30,6 +30,17 @@ class TestPolls(unittest.TestCase):
         self.assertAlmostEqual(adj.population["RV"], -2.0)
         self.assertEqual(adj.population_n["RV"], 10)
 
+    def test_exported_house_effects(self):
+        """The biggest first, by the pollsters' own names: the forecast file's keys are lower-case and alphabetical."""
+        import json
+        from midterms.paths import FORECAST, SITE
+        out = json.loads((SITE / "summary.json").read_text())["adjustments"]["house_effects"]
+        kept = [v for v in json.loads((FORECAST / "latest.json").read_text())["adjustments"]["house_effects"].values()
+                if v["polls"] >= 3]
+        self.assertEqual(sorted(x["points"] for x in out), sorted(v["points"] for v in kept))
+        self.assertEqual([abs(x["points"]) for x in out], sorted((abs(v["points"]) for v in kept), reverse=True))
+        self.assertIn("CBS News/YouGov", [x["pollster"] for x in out])
+
     def test_house_effect_recovered(self):
         # three honest pollsters at 0, one with a +4 lean, many races
         ps = []

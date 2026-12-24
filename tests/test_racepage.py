@@ -62,6 +62,11 @@ class TestRacePage(unittest.TestCase):
         inc = rp.incumbent(self.tables)
         self.assertEqual(inc, {"name": "Tim Walz", "names": ["Tim Walz"], "party_code": "D"})
 
+    def test_a_minor_partys_name_is_whole(self):
+        names = ("Legal Marijuana Now", "U.S. Taxpayers Party", "Working Class[a]", "Working Families", "", None)
+        self.assertEqual([rp.party_code(n) for n in names],
+                         ["LEGAL MARIJUANA NOW", "U.S. TAXPAYERS", "WORKING CLASS", "WF", "", ""])
+
     def test_two_incumbents_and_new_seats(self):
         two = ("<table><tr><td>Incumbent U.S. Representative<br>Al Green<br>Christian Menefee"
                "<br>Democratic</td></tr></table>")

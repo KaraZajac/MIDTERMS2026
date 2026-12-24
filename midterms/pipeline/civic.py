@@ -71,6 +71,18 @@ def party_code(label) -> str:
     return next((code for name, code in PARTY.items() if label.startswith(name)), "IND")
 
 
+# Votes civicAPI has wrong: (race, candidate, its count) -> the votes. TN-01 has
+# Washington County's two candidates swapped: Burke (D) 23,535, Harshbarger (R)
+# 16,010, in a county that voted R+24 for Senate, while Harshbarger won each of
+# the other eleven by two to one or more. Swapped back, both are within 46 votes
+# of Wikipedia's count.
+MISCOUNTS = {
+    ("house:TN-01", "Kristi Burke", 69207): 61682,
+    ("house:TN-01", "Diana Harshbarger", 133592): 141117,
+}
+MISCOUNT_NOTE = "TN-01's count corrected for one county where civicAPI has the two candidates swapped"
+
+
 def _votes(cand: dict) -> int:
     try:
         return int(cand.get("votes") or 0)
@@ -289,10 +301,12 @@ def result(c: dict, race: dict) -> dict:
                 i_r = hits[0]
     votes = {"D": 0, "R": 0, "other": 0}
     each = []                                            # every candidate's votes, in order
-    winners = []
+    winners, corrected = [], False
     for i, x in enumerate(cands):
         side = "D" if i == i_d else "R" if i == i_r else "other"
         v = _votes(x)
+        right = MISCOUNTS.get((race.get("id"), x.get("name"), v), v)
+        corrected, v = corrected or right != v, right
         votes[side] += v
         each.append(v)
         if x.get("winner") is True:
@@ -303,7 +317,7 @@ def result(c: dict, race: dict) -> dict:
         pct = 0.0
     total = sum(votes.values())
     out = {"civic_id": c.get("id"), "matched": {"D": i_d is not None, "R": i_r is not None},
-           "pct_reporting": round(pct, 1), "votes": votes}
+           "pct_reporting": round(pct, 1), "votes": votes, **({"corrected": True} if corrected else {})}
     if len(winners) == 1:
         out.update(status="called", winner=winners[0][0], winner_name=winners[0][1])
         if loose and winners[0][0] == "other":

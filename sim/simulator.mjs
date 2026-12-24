@@ -20,6 +20,7 @@
 //   out.accepted                // simulations consistent with `forced`
 //   out.chambers.senate.p.D     // P(Democratic control | everything above)
 //   out.races["senate:ME"]      // P(D-side wins Maine | everything above)
+//                               // no simulation matches (accepted 0): each of these is null
 //
 // Error structure per draw s and race r (as in Python):
 //   margin = mu_r + shift·λ_r + λ_r·national_s + region_s + state_s
@@ -214,6 +215,7 @@ export function createEngine(sim, { nSims = 5000, seed = 20261103 } = {}) {
     const out = { accepted, nSims, chambers: {}, races: {} };
     for (let i = 0; i < R; i++) out.races[races[i].id] = accepted ? wins[i] / accepted : null;
     for (const c of chamberNames) {
+      if (!accepted) { out.chambers[c] = null; continue; }
       const tal = tallies[c];
       const xs = [...tal.hist.keys()].sort((a, b) => a - b);
       const hist = xs.map((x) => [x, tal.hist.get(x) / Math.max(accepted, 1)]);
