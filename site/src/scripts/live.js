@@ -12,7 +12,7 @@
 // id pattern, never from URLs in the data. Fields added on election night
 // (held, party, flip, gains, losses, flips, polls_close, held_note, top_two) are all
 // optional here: without them the page shows what it can.
-import { url } from "./words.js";
+import { file, url } from "./words.js";
 import { say } from "./say.js";
 import { decimal, pct, pct1, sayNodes } from "./words.js";
 import {
@@ -27,7 +27,7 @@ import { renderGauges } from "./live-gauges.js";
 import { seatBlock, paintSeats } from "./live-seats.js";
 import { paintMaps } from "./live-maps.js";
 
-const SOURCES = [url("/live.json"), url("/live-build.json")];
+const SOURCES = [file("/live.json"), file("/live-build.json")];
 // Simulated nights (tests/fixtures/live/, fixture: true) render only on a local preview.
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 const EVERY = 30 * 1000;
@@ -59,7 +59,7 @@ let names = null;
 async function index() {
   if (!names) {
     try {
-      const r = await fetch(url("/race-index.json"));
+      const r = await fetch(file("/race-index.json"));
       if (r.ok) names = await r.json();
     } catch {}
   }

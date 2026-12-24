@@ -6,6 +6,8 @@ import { here, locale, say } from "./say.js";
 
 /** An address on this site, in the page's language. */
 export const url = (path) => here + format.url(path);
+/** A data file, which has one address for all languages. */
+export const file = format.url;
 
 /** Decimals the way the page's language writes them: "D+51.2" is "D+51,2" in German. */
 export const decimal = (text) =>
